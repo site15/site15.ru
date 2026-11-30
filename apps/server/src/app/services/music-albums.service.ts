@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { LandingMusicAlbumDto, LandingMusicAlbumsResponse } from './type';
+import { LandingMusicAlbumDto, LandingMusicAlbumsResponse, LandingMusicLabelDto } from './type';
 
 /**
  * Конфигурация музыкальных релизов лендинга.
@@ -9,6 +9,14 @@ import { LandingMusicAlbumDto, LandingMusicAlbumsResponse } from './type';
  * сервер, фронтенд получает список одним запросом и держит свой массив только
  * как fallback на случай недоступного бэкенда.
  *
+ * Модель каталога: релизов будет много, и это не только альбомы. Каждый сингл
+ * оформлен под отдельным псевдонимом (`projectAlias`), но все они сходят с одного
+ * лейбла (`imprint` = `LABEL.name`); часть релизов выходит под своим именем —
+ * тогда `projectAlias: null`, а `artist` совпадает с лейблом. Поэтому секция на
+ * лендинге — список релизов с фильтром по исполнителям, который дозирован по
+ * мере роста каталога: добавляется сингл = добавляется объект в массив, вёрстку
+ * менять не нужно.
+ *
  * Внешних запросов здесь нет и не планируется: счётчики прослушиваний площадки
  * публично не отдают (в отличие от видео, где RSS-фид YouTube даёт точные
  * просмотры), поэтому секция музыка — чистая раздача конфигурации.
@@ -16,22 +24,38 @@ import { LandingMusicAlbumDto, LandingMusicAlbumsResponse } from './type';
  * Площадки отобраны по признаку «реально встраивается iframe'ом»:
  *  - Яндекс Музыка — `music.yandex.ru/iframe/#/album/<id>` (фреймится, трек-лист подтягивается);
  *  - Spotify — `open.spotify.com/embed/album/<id>`;
- *  - SoundCloud — `w.soundcloud.com/player/?url=…/sets/<slug>` (там же открыто скачивание).
+ *  - SoundCloud — `w.soundcloud.com/player/?url=…/sets/<slug>` (там же открыто скачивание);
+ *  - для сингла ожидаем те же три формата; у SoundCloud это может быть
+ *    одиночный трек (`soundcloud.com/<user>/<title>`), а не сет — тогда в `embedUrl`
+ *    меняется `%2Fsets%2F<slug>` на `%2F<title>` без правок плеера.
  * VK Музыка в список плееров не вошла: `vk.com/audio?...&embed=1` отдаёт
  * `X-Frame-Options: deny`, так что остаётся ссылкой (в `links`).
  */
 @Injectable()
 export class MusicAlbumsService {
+  /** Общий лейбл всех релизов; `tagline` — подпись под шапкой секции «Музыка». */
+  private static readonly LABEL: LandingMusicLabelDto = {
+    name: 'EndyKaufman',
+    tagline:
+      'Инструментальная электроника и лоу-фай: сгенерировано через AI, отобрано и собрано вручную.',
+    description:
+      'Инструментальная электроника и лоу-фай: синглы выходят под псевдонимами, альбомы — под своим именем.',
+  };
+
   private static readonly ALBUMS: LandingMusicAlbumDto[] = [
     {
       slug: 'autumn-exe',
-      label: 'Альбом 1 · Музыка',
+      label: 'Альбом',
       shortTitle: 'Autumn Exe',
       techTags: 'Electronic · Downtempo · instrumental',
       title: 'Autumn Exe',
       artist: 'EndyKaufman',
+      releaseKind: 'album',
+      imprint: MusicAlbumsService.LABEL.name,
+      projectAlias: null,
+      projectNote: null,
       description:
-        'Тёмный лоу-фай без пения, сгенерированный через AI: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Дуга темпа от 53 до 162 BPM: от медленных треков к подвижным.',
+        'Тёмный лоу-фай без пения: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Дуга темпа от 53 до 162 BPM: от медленных треков к подвижным.',
       facts: '14 треков · 49 минут · 53→162 BPM',
       releaseDate: '2026-11-01',
       coverUrl: './music/autumn-exe/cover.jpg',
@@ -94,6 +118,6 @@ export class MusicAlbumsService {
 
   /** Просто конфигурация — без внешних ходов и кэшей. */
   getAllAlbums(): LandingMusicAlbumsResponse {
-    return { albums: MusicAlbumsService.ALBUMS };
+    return { albums: MusicAlbumsService.ALBUMS, label: MusicAlbumsService.LABEL };
   }
 }

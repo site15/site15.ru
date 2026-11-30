@@ -261,7 +261,7 @@
                     <a href="/" class="font-bold text-xl tracking-tighter uppercase hidden sm:block">site15.ru</a>
                 </div>
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-4">
+                <div class="hidden lg:flex flex-nowrap items-center space-x-2 xl:space-x-4 lg:text-sm xl:text-base">
                     <a href="#experience"
                         class="px-4 py-2 font-bold hover:bg-neo-green transition-colors border-2 border-transparent hover:border-neo-black">Опыт</a>
                     <a href="#projects"
@@ -271,7 +271,7 @@
                     <a href="#music"
                         class="px-4 py-2 font-bold hover:bg-neo-purple transition-colors border-2 border-transparent hover:border-neo-black">Музыка</a>
                     <a href="#about"
-                        class="px-4 py-2 font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">О себе</a>
+                        class="px-4 py-2 font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Как работаю</a>
                     <a href="#open-source-community"
                         class="px-4 py-2 font-bold hover:bg-neo-purple transition-colors border-2 border-transparent hover:border-neo-black">Open
                         Source</a>
@@ -281,7 +281,7 @@
                         class="px-4 py-2 bg-neo-black text-white font-bold hover:bg-neo-pink hover:text-neo-black hover:shadow-neo transition-all border-2 border-neo-black">Связаться</a>
                 </div>
                 <!-- Mobile Menu Button -->
-                <div class="md:hidden">
+                <div class="lg:hidden">
                     <button id="mobile-menu-btn"
                         class="p-2 neo-border bg-white active:shadow-neo-hover shadow-neo transition-all">
                         <i data-lucide="menu" class="w-6 h-6"></i>
@@ -291,12 +291,12 @@
         </div>
         <!-- Mobile Menu -->
         <div id="mobile-menu"
-            class="hidden md:hidden bg-neo-yellow border-t-2 border-neo-black p-4 space-y-2 absolute w-full">
+            class="hidden lg:hidden bg-neo-yellow border-t-2 border-neo-black p-4 space-y-2 absolute w-full">
             <a href="#experience" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Опыт</a>
             <a href="#projects" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Проекты</a>
             <a href="#videos" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-blue">Видео</a>
             <a href="#music" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-purple">Музыка</a>
-            <a href="#about" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">О себе</a>
+            <a href="#about" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Как работаю</a>
             <a href="#open-source-community"
                 class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-purple">Open Source</a>
             <a href="#skills" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Навыки</a>
@@ -316,63 +316,46 @@
     <section class="pt-20 pb-32 px-4 relative overflow-hidden">
         <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-8 z-10 reveal">
-                <div
-                    class="hidden inline-block px-4 py-1 mb-4 bg-neo-green neo-border font-mono font-bold text-sm shadow-neo-sm">
-                    OPEN TO WORK
-                </div>
                 <h1 class="text-6xl md:text-8xl font-black leading-[0.9] mb-6 uppercase tracking-tighter">
                     Ильшат <br>
                     <span class="text-stroke-2">Хамитов</span>
                 </h1>
                 <h2
-                    class="text-2xl md:text-3xl font-bold bg-neo-black text-white inline-block px-4 py-2 mb-4 transform -rotate-2">
-                    Senior Fullstack Engineer
+                    class="text-lg md:text-2xl font-bold bg-neo-black text-white inline-block px-4 py-2 mb-6 transform -rotate-2">
+                    Senior Fullstack Engineer · 21+ лет
                 </h2>
-                <div class="mb-8">
-                    <span
-                        class="inline-flex items-center gap-2 px-4 py-2 bg-neo-purple neo-border font-mono font-bold text-sm shadow-neo-sm transform rotate-1">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
-                        Spec-Driven Development · LLM-агенты
-                    </span>
-                </div>
+                <!-- Позиционирование: это личный сайт. Первое действие ведёт внутрь сайта, резюме и внешние профили
+                     стоят отдельной строкой внизу (полный набор бейджей остался в футере) — они нужны по запросу. -->
                 <p
-                    class="text-xl md:text-2xl font-medium max-w-2xl mb-10 leading-relaxed border-l-4 border-neo-pink pl-6">
-                    Fullstack / Backend Engineer. <br>
-                    Архитектура, код, развитие продуктов. В работе опираюсь на Spec-Driven Development (SDD) и LLM-агентов: сначала формализую требования и контракты в спеках, затем оркестрирую кодогенерацию и верифицирую результат. <br>
-                    <span class="font-mono text-sm mt-2 block opacity-75">Exp: 21+ лет</span>
+                    class="text-xl md:text-2xl font-medium max-w-2xl mb-5 leading-relaxed border-l-4 border-neo-pink pl-6">
+                    Личный сайт: тут мои проекты, видео про разработку и музыка.
+                    Резюме — отдельной ссылкой, если оно нужно.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#contact"
-                        class="px-8 py-4 bg-neo-pink neo-border font-black text-lg uppercase tracking-wider shadow-neo hover:shadow-neo-hover hover:translate-x-[5px] hover:translate-y-[5px] transition-all text-center">
-                        Связаться
+                <p
+                    class="font-mono text-sm max-w-2xl mb-10 leading-relaxed bg-neo-bg neo-border px-3 py-2 inline-block">
+                    Стек: Node.js, NestJS, Angular, PostgreSQL, GraphQL. Работаю через Spec-Driven Development
+                    и LLM-агентов.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                    <a href="#projects"
+                        class="px-8 py-4 bg-neo-green neo-border font-black text-lg uppercase tracking-wider shadow-neo hover:shadow-neo-hover hover:translate-x-[5px] hover:translate-y-[5px] transition-all text-center">
+                        Что тут
                     </a>
-                    <a href="https://github.com/EndyKaufman" target="_blank"
-                        class="px-8 py-4 bg-white neo-border font-black text-lg uppercase tracking-wider shadow-neo hover:shadow-neo-hover hover:translate-x-[5px] hover:translate-y-[5px] transition-all text-center flex items-center justify-center gap-2">
-                        <i data-lucide="github"></i> GitHub
+                    <a href="#videos"
+                        class="px-8 py-4 bg-neo-blue neo-border font-black text-lg uppercase tracking-wider shadow-neo hover:shadow-neo-hover hover:translate-x-[5px] hover:translate-y-[5px] transition-all text-center">
+                        Видео
+                    </a>
+                    <a href="#music"
+                        class="px-8 py-4 bg-neo-purple neo-border font-black text-lg uppercase tracking-wider shadow-neo hover:shadow-neo-hover hover:translate-x-[5px] hover:translate-y-[5px] transition-all text-center">
+                        Музыка
                     </a>
                 </div>
-                <!-- Thematic Badges -->
-                <div class="flex flex-wrap gap-2 mt-4">
-                    <a href="./harvard-resume-ru.html"
-                        class="px-3 py-1 bg-neo-black text-white text-xs font-bold neo-border shadow-neo hover:shadow-neo-hover transition-all text-center flex items-center gap-1">
-                        <i data-lucide="file-text" class="w-3 h-3"></i> Резюме
-                    </a>
-                    <a href="./harvard-resume.html"
-                        class="px-3 py-1 bg-neo-black text-white text-xs font-bold neo-border shadow-neo hover:shadow-neo-hover transition-all text-center flex items-center gap-1">
-                        <i data-lucide="file-text" class="w-3 h-3"></i> Resume EN
-                    </a>
-                    <a href="https://career.habr.com/endykaufman" target="_blank"
-                        class="px-3 py-1 bg-gray-500 text-white text-xs font-bold neo-border shadow-neo hover:shadow-neo-hover transition-all text-center">
-                        ХабрКарьера
-                    </a>
-                    <a href="https://hh.ru/resume/2615ca8cff019da3eb0039ed1f6732786f4533" target="_blank"
-                        class="px-3 py-1 bg-red-600 text-white text-xs font-bold neo-border shadow-neo hover:shadow-neo-hover transition-all text-center">
-                        HeadHunter
-                    </a>
-                    <a href="https://www.linkedin.com/in/ilshatkhamitov/" target="_blank"
-                        class="px-3 py-1 bg-blue-700 text-white text-xs font-bold neo-border shadow-neo hover:shadow-neo-hover transition-all text-center">
-                        LinkedIn
-                    </a>
+                <div class="font-mono text-xs">
+                    <a href="./harvard-resume-ru.html" class="underline font-bold hover:text-neo-pink">Резюме RU</a> ·
+                    <a href="./harvard-resume.html" class="underline font-bold hover:text-neo-pink">Resume EN</a> ·
+                    <a href="https://github.com/EndyKaufman" target="_blank"
+                        class="underline font-bold hover:text-neo-pink">GitHub</a> ·
+                    <a href="#contact" class="underline font-bold hover:text-neo-pink">Написать</a>
                 </div>
             </div>
             <!-- Avatar / Abstract Visual -->
@@ -401,8 +384,14 @@
     <!-- About Stats Section -->
     <section id="about" class="py-20 border-y-4 border-neo-black">
         <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-5xl font-black mb-12 uppercase text-center"><span class="bg-neo-green px-2">О себе</span> и
-                экспертиза</h2>
+            <h2 class="text-5xl font-black mb-4 uppercase text-center"><span class="bg-neo-green px-2">Как я работаю</span></h2>
+            <!-- Раздел про процесс, поэтому формулировки от первого лица («делаю», «проектирую»).
+                 Ссылки на видео и музыку идут одной строкой под заголовком — они связывают разделы. -->
+            <p class="text-center font-mono text-sm mb-12 max-w-3xl mx-auto leading-relaxed">
+                Как веду проект от спеки до прода. Тем же способом
+                веду <a href="#videos" class="underline font-bold hover:text-neo-pink">видео</a> и
+                <a href="#music" class="underline font-bold hover:text-neo-pink">музыку</a> — сначала требования, потом генерация, потом проверка.
+            </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Card 1 -->
                 <div class="p-8 neo-border bg-neo-bg shadow-neo hover:shadow-neo-hover transition-all reveal">
@@ -411,9 +400,8 @@
                     </div>
                     <h3 class="text-2xl font-bold mb-4">От идеи до стабильного продукта</h3>
                     <p class="font-mono text-sm leading-relaxed">
-                        Помогаю запускать и развивать продукты, а не просто писать код. Беру на себя технические
-                        решения, ответственность за результат и доведение задач до продакшена, даже когда требования
-                        меняются по ходу.
+                        Довожу проект до прода и держу его там: отвечаю за технические решения и за результат,
+                        доделываю задачи до конца — даже когда требования меняются по ходу.
                     </p>
                 </div>
                 <!-- Card 2 -->
@@ -424,9 +412,8 @@
                     </div>
                     <h3 class="text-2xl font-bold mb-4">Сильная техническая база без хаоса</h3>
                     <p class="font-mono text-sm leading-relaxed">
-                        Проектирую системы так, чтобы их можно было развивать годами: понятная архитектура, порядок в
-                        коде и базе данных, автоматизация и тесты. Это снижает количество ошибок и упрощает любые
-                        доработки в будущем.
+                        Проектирую так, чтобы систему можно было развивать годами: понятная архитектура, порядок в
+                        коде и базе данных, автоматизация и тесты. Ошибок меньше, любые доработки — дешевле.
                     </p>
                 </div>
                 <!-- Card 3 -->
@@ -434,11 +421,10 @@
                     <div class="w-12 h-12 bg-neo-black text-white flex items-center justify-center mb-4 neo-border">
                         <i data-lucide="users" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-4">Работа с командой и людьми</h3>
+                    <h3 class="text-2xl font-bold mb-4">Команда без конфликтов и перегруза</h3>
                     <p class="font-mono text-sm leading-relaxed">
-                        Умею выстраивать работу команды без конфликтов и перегруза. Объясняю сложные вещи простым
-                        языком, помогаю расти разработчикам и настраиваю процессы так, чтобы команда двигалась быстрее и
-                        увереннее.
+                        Строю работу команды так, чтобы она двигалась быстрее и увереннее: объясняю сложные вещи простым
+                        языком, помогаю разработчикам расти, настраиваю процессы без перегруза и драмы.
                     </p>
                 </div>
                 <!-- Card 4 -->
@@ -458,7 +444,11 @@
     <!-- Experience Section -->
     <section id="experience" class="py-24 px-4 relative">
         <div class="max-w-5xl mx-auto">
-            <h2 class="text-5xl font-black mb-16 uppercase stroke-text reveal">Опыт работы</h2>
+            <h2 class="text-5xl font-black mb-4 uppercase stroke-text reveal">Опыт работы</h2>
+            <!-- Формулировки здесь фактологические: где был и что делал. Полное резюме — внизу секции. -->
+            <p class="text-center font-mono text-sm mb-12 text-gray-700 -mt-2">
+                Где был и что делал — 21+ лет по местам. Полное резюме с деталями лежит внизу секции.
+            </p>
             <div class="space-y-12 relative">
                 <!-- Vertical Line -->
                 <div
@@ -680,16 +670,16 @@
             <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase text-center reveal">
                 <span
                     class="bg-neo-pink px-2 neo-border border-4 border-black inline-block transform -rotate-1">site15.ru</span>
-                — мои инженерные наработки из реальной работы
+                — инструменты, которыми пользуюсь сам
             </h2>
             <p class="text-center text-lg mb-8 font-mono"><span
-                    class="inline-block bg-neo-black text-white px-3 py-1 font-mono font-bold text-base">Наработки из реальной работы — с открытым кодом. Собираю их двумя способами.</span></p>
+                    class="inline-block bg-neo-black text-white px-3 py-1 font-mono font-bold text-base">Собрано для своих проектов и открыто: чтобы не изобретать одно и то же каждый раз. Собираю двумя способами.</span></p>
             <!-- Group 1: Классическая разработка -->
             <div class="text-center mb-8 mt-16 reveal order-3">
                 <h3 class="text-2xl md:text-3xl font-black uppercase mb-3">
                     <span class="bg-neo-blue px-2 neo-border border-4 border-black inline-block">Классическая разработка</span>
                 </h3>
-                <p class="font-mono text-sm text-gray-700">Библиотеки, утилиты и модули, написанные вручную в реальных проектах.</p>
+                <p class="font-mono text-sm text-gray-700">Библиотеки, утилиты и модули, написанные руками — для рабочих и своих проектов.</p>
             </div>
             <!-- Projects Grid: classic -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 order-4">
@@ -2172,7 +2162,7 @@
             <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase text-center reveal">
                 <span
                     class="bg-neo-blue px-2 neo-border border-4 border-black inline-block transform -rotate-1">Видео</span>
-                — серия «Fullstack с AI»
+                — цикл «Fullstack с AI»
             </h2>
             <p class="text-center text-lg mb-4 font-mono">
                 <span class="inline-block bg-neo-black text-white px-3 py-1 font-mono font-bold text-base">
@@ -2183,6 +2173,13 @@
                 NestJS + Angular + Prisma + PostgreSQL в Qoder IDE: архитектура, тесты, CI/CD, прод-запуск, OpenSpec и живой grammy-бот.
                 Каждая часть заканчивается работающим куском продукта — можно идти по порядку или открыть нужную.
             </p>
+            <!-- Цикл — отдельная сущность на бэкенде (VideoStatsService.CYCLES), выпуск ссылается на
+                 него через cycleId. Формат и описание пишутся на уровне цикла, а не части: циклы
+                 планируется разные, и подача в них отличается. Когда появится второй цикл, его список
+                 встанет отдельным блоком ниже — тексты этого блока подменяются данными из data.cycles. -->
+            <p class="text-center text-xs mb-4 font-mono text-neo-black/70" data-video-cycle-format>
+                Формат цикла: длинный выпуск = один шаг проекта, к каждой части подбираются короткие клипы по теме.
+            </p>
             <p class="text-center text-xs mb-12 font-mono text-gray-700">
                 Плеер сам берёт доступную площадку (YouTube / Rutube / VK), чип под видео переключает её вручную — выбор запоминается.
                 Ctrl/⌘+клик по чипу — открыть оригинал на платформе в новой вкладке.
@@ -2191,8 +2188,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
                 <!-- Sidebar: Video List -->
                 <div class="lg:col-span-4">
-                    <div class="font-mono text-xs font-bold uppercase text-neo-black mb-2 px-1">Список видео</div>
-                    <!-- Число пунктов серии растёт быстрее, чем высота колонки: список прокручивается внутри
+                    <div class="font-mono text-xs font-bold uppercase text-neo-black mb-2 px-1 flex items-center justify-between gap-2">
+                        <span>Части цикла</span>
+                        <span class="px-2 py-0.5 bg-neo-black text-white font-mono normal-case" data-video-cycle-title>Fullstack с AI</span>
+                    </div>
+                    <!-- Число пунктов цикла растёт быстрее, чем высота колонки: список прокручивается внутри
                          себя, чтобы плеер не уезжал за экран. Потолок разный по брейкпоинтам, потому что
                          различается и способ прокрутки. На десктопе список — узкая колонка (4/12), поэтому
                          overscroll-contain: колесо внутри списка не крутит страницу, плеер остаётся на месте.
@@ -2345,36 +2345,42 @@
             <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase text-center reveal">
                 <span
                     class="bg-neo-purple px-2 neo-border border-4 border-black inline-block transform rotate-1">Музыка</span>
-                — генерирую через AI
             </h2>
             <p class="text-center text-lg mb-4 font-mono">
-                <span class="inline-block bg-neo-black text-white px-3 py-1 font-mono font-bold text-base">
-                    Треки генерирую через AI, а отбор, порядок и релиз — мои: лоу-фай без вокала для долгих часов за клавиатурой.
+                <span class="inline-block bg-neo-black text-white px-3 py-1 font-mono font-bold text-base" data-music-label-tagline>
+                    Инструментальная электроника и лоу-фай: сгенерировано через AI, отобрано и собрано вручную.
                 </span>
             </p>
-            <p class="text-center text-sm mb-4 font-mono text-neo-black">
-                Дебютный Autumn Exe — 14 инструментальных треков, 49 минут, дуга темпа от 53 до 162 BPM: от медленных к подвижным,
-                чтобы работать длинными блоками. Вокала нет специально — чтобы не лез под мысли и не просил внимания.
-                Трек-лист и все витрины — на странице альбома.
-            </p>
             <p class="text-center text-xs mb-12 font-mono text-gray-700">
-                Играет доступная тебе площадка (Яндекс Музыка / Spotify / SoundCloud), чип под плеером переключает её вручную — выбор запоминается.
-                Если плеер молчит — просто выбери другую. Ctrl/⌘+клик по чипу — открыть релиз на площадке в новой вкладке.
+                Играет доступная тебе площадка (Яндекс Музыка / Spotify / SoundCloud), чип под плеером переключает её
+                вручную — выбор запоминается. Если плеер молчит, выбери другую; Ctrl/⌘+клик открывает релиз на площадке
+                в новой вкладке.
             </p>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
-                <!-- Sidebar: Album List -->
-                <div class="lg:col-span-4 space-y-3">
-                    <div class="font-mono text-xs font-bold uppercase text-neo-black mb-2 px-1">Список альбомов</div>
+                <!-- Catalog: релизы + фильтр по исполнителям -->
+                <div class="lg:col-span-4">
+                    <!-- Список и фильтр рендерятся из данных (GET /api/landing/albums), а не статикой:
+                         синглов будет много и у каждого свой псевдоним — добавляется релиз в конфиг
+                         на бэкенде, карточка появляется здесь сама. Кнопки получают data-music-nav с
+                         глобальным индексом в ALBUMS, поэтому switchAlbum корректен и при активном фильтре.
+                         Контейнер списка наследует инварианты скролла сайдбара видео: разный потолок высоты
+                         по брейкпоинтам, overscroll-contain только на lg, px-1/py-1 под ring-4 активной карточки. -->
+                    <div class="font-mono text-xs font-bold uppercase text-neo-black mb-2 px-1">Релизы</div>
+                    <div class="flex flex-wrap gap-2 mb-3 px-1" data-music-filters></div>
+                    <div data-music-catalog
+                        class="space-y-3 px-1 py-1 -mx-1 max-h-[26rem] lg:max-h-[40rem] overflow-y-auto overscroll-auto lg:overscroll-contain">
 
-                    <button type="button" tabindex="-1" data-music-nav="0" onclick="switchAlbum(0, event)"
-                        class="w-full text-left p-3 neo-border bg-neo-purple/20 hover:bg-neo-purple/40 transition-colors cursor-pointer block">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="px-2 py-0.5 bg-neo-purple neo-border font-mono font-bold text-xs">Альбом 1</span>
-                        </div>
-                        <div class="font-bold text-sm leading-snug">Autumn Exe — тёмный лоу-фай для долгих часов за клавиатурой</div>
-                        <div class="font-mono text-xs text-gray-700 mt-1">14 треков · 49 минут · 53→162 BPM</div>
-                    </button>
+                        <button type="button" tabindex="-1" data-music-nav="0" onclick="switchAlbum(0, event)"
+                            class="w-full text-left p-3 neo-border bg-neo-purple/20 hover:bg-neo-purple/40 transition-colors cursor-pointer block">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 bg-neo-purple neo-border font-mono font-bold text-xs">Альбом</span>
+                                <span class="font-mono text-xs text-gray-500 ml-auto">1 ноября 2026</span>
+                            </div>
+                            <div class="font-bold text-sm leading-snug">Autumn Exe — тёмный лоу-фай для долгих часов за клавиатурой</div>
+                            <div class="font-mono text-xs text-gray-700 mt-1">14 треков · 49 минут · 53→162 BPM</div>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Main Content: Cover + Player + Info -->
@@ -2382,11 +2388,16 @@
                     <article data-music-card class="neo-border bg-white shadow-neo p-4 md:p-6">
                         <div class="flex flex-wrap items-start gap-3 mb-3">
                             <img data-music-cover src="./music/autumn-exe/cover.jpg"
-                                alt="Обложка альбома Autumn Exe"
+                                alt="Обложка релиза Autumn Exe"
                                 class="w-20 h-20 md:w-24 md:h-24 object-cover neo-border flex-shrink-0">
                             <div class="min-w-0 flex-1">
-                                <div class="font-mono text-xs text-neo-black/70 font-bold uppercase" data-music-label>Альбом 1 · Музыка</div>
+                                <div class="font-mono text-xs text-neo-black/70 font-bold uppercase" data-music-label>Альбом</div>
                                 <div class="font-black text-xl leading-tight truncate" data-music-title>Autumn Exe</div>
+                                <!-- Имя на витрине берём из данных: у сингла это псевдоним проекта,
+                                     у альбома — основной артист. -->
+                                <div class="font-mono text-xs mt-1 flex flex-wrap items-center gap-1">
+                                    <span class="bg-neo-purple px-1.5 py-0.5 neo-border font-bold" data-music-artist>EndyKaufman</span>
+                                </div>
                                 <div class="font-mono text-xs text-neo-black/70 mt-1" data-music-facts>14 треков · 49 минут · 53→162 BPM</div>
                             </div>
                             <div class="flex items-center gap-2 ml-auto">
@@ -2434,9 +2445,12 @@
                         </div>
                     </article>
 
-                    <!-- Album Info -->
+                    <!-- Release Info -->
                     <div class="mt-4 p-4 neo-border bg-white shadow-neo-sm" data-music-info>
-                        <p class="font-mono text-sm text-gray-700 mb-3" data-music-description>Тёмный лоу-фай без пения, сгенерированный через AI: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Дуга темпа от 53 до 162 BPM: от медленных треков к подвижным.</p>
+                        <p class="font-mono text-sm text-gray-700 mb-3" data-music-description>Тёмный лоу-фай без пения: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Дуга темпа от 53 до 162 BPM: от медленных треков к подвижным.</p>
+                        <!-- Концепция проекта — строка есть только у релизов под псевдонимом;
+                             для альбома поля нет, строка остаётся скрытой. -->
+                        <p class="hidden font-mono text-xs text-neo-black/70 mb-3 border-l-4 border-neo-purple pl-3" data-music-project-note></p>
                         <div class="flex flex-wrap items-center gap-2">
                             <a href="./music/autumn-exe.html"
                                 class="px-4 py-2 bg-neo-black text-white font-bold text-xs uppercase neo-border hover:bg-neo-purple hover:text-neo-black transition-all inline-block">
@@ -2830,7 +2844,10 @@
             <div class="absolute top-0 left-0 w-8 h-8 border-r-4 border-b-4 border-black bg-neo-pink"></div>
             <div class="absolute bottom-0 right-0 w-8 h-8 border-l-4 border-t-4 border-black bg-neo-green"></div>
             <h2 class="text-5xl font-black mb-2 uppercase text-center">Связь</h2>
-            <p class="text-center font-mono mb-8 text-gray-600">Опишите задачу или вопрос. Чтобы ответить, укажите в сообщении, как с вами связаться — e-mail, Telegram или телефон, в любом виде.</p>
+            <!-- Тема свободная: полей «Компания» и «Должность» нет, писать можно по любому поводу.
+                 Контакт для ответа просим прямо в тексте, потому что форма анонимная и почта письма
+                 не возвращается. -->
+            <p class="text-center font-mono mb-8 text-gray-600">Пиши по любому поводу: проект, вопрос по коду, видео или музыка. Чтобы я мог ответить, укажи в сообщении, как с тобой связаться — e-mail, Telegram или телефон, в любом виде.</p>
             <form id="contactForm" class="space-y-6" onsubmit="handleSubmit(event)">
                 <div>
                     <label class="block font-bold mb-2 uppercase text-sm">Сообщение *</label>
@@ -3017,7 +3034,7 @@
                 vkId: '-241775994_456239022',
                 label: 'Часть 2 · Видео',
                 title: 'Строим Fullstack-проект с AI — Часть 2: Тестирование с AI и HeyAPI',
-                description: 'Продолжаем серию. Создаём тесты с помощью LLM, разбираем HeyAPI, E2E-тесты и постепенную генерацию кода с AI.',
+                description: 'Продолжаем цикл. Создаём тесты с помощью LLM, разбираем HeyAPI, E2E-тесты и постепенную генерацию кода с AI.',
                 detailUrl: './videos/part-2.html',
                 repoUrl: 'https://github.com/kaufman-bot/kaufman-bot',
                 ytHref: 'https://youtu.be/6pSWtGoyS6I',
@@ -3121,13 +3138,32 @@
             });
         }
 
+        /**
+         * Циклы приходят с бэкенда (VideoStatsService.CYCLES). Пока цикл один — его
+         * именем и форматом подписаны шапка списка и строка под питчем; статические
+         * тексты в разметке остаются fallback'ом на случай недоступного API. Когда
+         * появится второй цикл, его выпуски встанут отдельным списком ниже.
+         */
+        function applyCycles(cycles) {
+            var cycle = cycles && cycles[0];
+            if (!cycle) return;
+            var title = document.querySelector('[data-video-cycle-title]');
+            if (title && cycle.title) title.textContent = cycle.title;
+            var format = document.querySelector('[data-video-cycle-format]');
+            if (format && cycle.format) format.textContent = 'Формат цикла: ' + cycle.format;
+        }
+
         /** Загрузить видео + статистику с бэкенда. */
         function loadVideosFromBackend() {
             // fetchJsonWithTimeout (utils.js) ограничивает ожидание и уже вернул
             // распарсенный JSON либо null — зависший бэкенд не держит запрос.
             fetchJsonWithTimeout(API_BASE + '/landing/videos')
                 .then(function (data) {
-                    if (!data || !data.videos || !data.videos.length) return;
+                    if (!data) return;
+                    // Циклы применяем независимо от видео: список выпусков может и не прийти,
+                    // а подписи цикла (шапка списка, строка формата) нужны уже сейчас.
+                    applyCycles(data.cycles);
+                    if (!data.videos || !data.videos.length) return;
                     backendLoaded = true;
                     data.videos.forEach(function (item, i) {
                         var v = item.video;
@@ -3309,10 +3345,16 @@
     })();
     </script>
     <script>
-    // Multi-album sidebar + iframe-плееры площадок (Яндекс Музыка / Spotify / SoundCloud).
+    // Каталог релизов: карточки + фильтр по исполнителям + iframe-плееры площадок
+    // (Яндекс Музыка / Spotify / SoundCloud).
     // Источник истины — бэкенд (GET /api/landing/albums); массив ниже — fallback
     // на случай, если бэкенд ещё не поднялся. Счётчиков прослушиваний тут нет
     // сознательно: площадки их публично не отдают.
+    //
+    // Модель релиза: сингл выходит под отдельным псевдонимом (projectAlias),
+    // релиз под своим именем — без него (projectAlias = null). Все релизы
+    // идут с одного лейбла (imprint), поэтому список и фильтр строятся из данных:
+    // новый сингл = новый объект в конфиге на бэкенде, вёрстка не меняется.
     (function () {
         var API_BASE = window.location.href.indexOf('localhost') !== -1
             ? 'http://localhost:3000/api'
@@ -3324,16 +3366,23 @@
             soundcloud: 'bg-neo-pink hover:bg-neo-yellow'
         };
 
-        // Fallback — на случай, если бэкенд ещё не поднялся.
+        // Лейбл — общий для всех релизов; приход data.label с бэкенда перебивает fallback.
+        var LABEL = { name: 'EndyKaufman' };
+
         var ALBUMS = [
             {
                 slug: 'autumn-exe',
-                label: 'Альбом 1 · Музыка',
+                label: 'Альбом',
                 shortTitle: 'Autumn Exe',
                 title: 'Autumn Exe',
                 artist: 'EndyKaufman',
+                releaseKind: 'album',
+                releaseDate: '2026-11-01',
+                imprint: 'EndyKaufman',
+                projectAlias: null,
+                projectNote: null,
                 facts: '14 треков · 49 минут · 53→162 BPM',
-                description: 'Тёмный лоу-фай без пения, сгенерированный через AI: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Дуга темпа от 53 до 162 BPM: от медленных треков к подвижным.',
+                description: 'Тёмный лоу-фай без пения: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Дуга темпа от 53 до 162 BPM: от медленных треков к подвижным.',
                 coverUrl: './music/autumn-exe/cover.jpg',
                 detailUrl: './music/autumn-exe.html',
                 embeds: [
@@ -3363,13 +3412,163 @@
         ];
 
         var currentAlbum = 0;
+        // Фильтр каталога по имени на витрине: '' — все релизы.
+        var currentArtist = '';
 
+        /** Кто указан на витрине: псевдоним сингла или основной артист. */
+        function artistOf(album) {
+            return album.projectAlias || album.artist || LABEL.name;
+        }
+
+        /** Релиз под своим именем — без псевдонима; тогда имя на витрине совпадает с лейблом. */
+        function isSelfRelease(album) {
+            return !album.projectAlias;
+        }
+
+        function kindOf(album) {
+            return album.releaseKind === 'single' ? 'Сингл' : 'Альбом';
+        }
+
+        var MONTHS_RU = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+            'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+        /** ISO-дату (2026-11-01) выводим по-человечески; уже готовую строку отдаём как есть. */
+        function formatDate(value) {
+            var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+            if (!parts) return value || '';
+            return parseInt(parts[3], 10) + ' ' + MONTHS_RU[parseInt(parts[2], 10) - 1] + ' ' + parts[1];
+        }
+
+        /** Текст-узлы создаём через textContent: названия и описания приходят из конфига. */
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
+        }
+
+        function visibleIndexes() {
+            var out = [];
+            ALBUMS.forEach(function (album, i) {
+                if (!currentArtist || artistOf(album) === currentArtist) out.push(i);
+            });
+            return out;
+        }
+
+        /**
+         * Подсветка выбранной карточки в статичной разметке — работает только пока
+         * каталог не отрендерен из данных (например, при битом JS).
+         */
         function updateSidebarActive(index) {
             document.querySelectorAll('[data-music-nav]').forEach(function (btn) {
                 var i = parseInt(btn.getAttribute('data-music-nav'), 10);
                 btn.classList.toggle('ring-4', i === index);
                 btn.classList.toggle('ring-neo-black', i === index);
             });
+        }
+
+        /** Ряд фильтров: по чипу на исполнителя + «Все релизы». При одном имени ряд не нужен. */
+        function renderFilters() {
+            var box = document.querySelector('[data-music-filters]');
+            if (!box) return;
+            box.innerHTML = '';
+
+            var names = [];
+            ALBUMS.forEach(function (album) {
+                var name = artistOf(album);
+                if (names.indexOf(name) === -1) names.push(name);
+            });
+            if (names.length < 2) {
+                // Один исполнитель — фильтровать нечего; ряд не должен оставлять пустое место.
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+
+            function chip(label, value) {
+                var b = el('button', 'px-2 py-1 neo-border font-mono text-xs font-bold transition-colors cursor-pointer '
+                    + (currentArtist === value ? 'bg-neo-black text-white' : 'bg-white hover:bg-neo-pink'), label);
+                b.type = 'button';
+                b.tabIndex = -1;
+                b.setAttribute('data-music-filter', value);
+                b.addEventListener('click', function () { applyFilter(value); });
+                return b;
+            }
+
+            box.appendChild(chip('Все релизы', ''));
+            names.forEach(function (name) {
+                var count = ALBUMS.filter(function (a) { return artistOf(a) === name; }).length;
+                box.appendChild(chip(name + ' (' + count + ')', name));
+            });
+        }
+
+        /**
+         * Список релизов: карточка = обложка, тип (сингл/альбом), дата, название и
+         * строка-факт. Имя исполнителя подписываем только под псевдонимом — своё имя
+         * уже видно в карточке справа. data-music-nav держит глобальный индекс в
+         * ALBUMS, поэтому активный релиз корректен и при включенном фильтре.
+         */
+        function renderCatalog() {
+            var box = document.querySelector('[data-music-catalog]');
+            if (!box || !ALBUMS.length) return;
+            box.innerHTML = '';
+
+            visibleIndexes().forEach(function (i) {
+                var album = ALBUMS[i];
+                var kind = kindOf(album);
+
+                var btn = el('button', 'w-full text-left p-3 neo-border transition-colors cursor-pointer block '
+                    + (i === currentAlbum ? 'bg-neo-purple/20 ring-4 ring-neo-black' : 'bg-white hover:bg-neo-purple/20'));
+                btn.type = 'button';
+                btn.tabIndex = -1;
+                btn.setAttribute('data-music-nav', String(i));
+                btn.addEventListener('click', function (ev) { window.switchAlbum(i, ev); });
+
+                var head = el('div', 'flex items-center gap-2 mb-1');
+                head.appendChild(el('span', 'px-2 py-0.5 '
+                    + (kind === 'Сингл' ? 'bg-neo-green' : 'bg-neo-purple')
+                    + ' neo-border font-mono font-bold text-xs', kind));
+                if (artistOf(album) !== LABEL.name) {
+                    head.appendChild(el('span', 'font-mono text-xs text-gray-700', artistOf(album)));
+                }
+                if (album.releaseDate) {
+                    head.appendChild(el('span', 'font-mono text-xs text-gray-500 ml-auto', formatDate(album.releaseDate)));
+                }
+
+                var body = el('div', 'min-w-0 flex-1');
+                body.appendChild(head);
+                body.appendChild(el('div', 'font-bold text-sm leading-snug', album.shortTitle || album.title));
+                if (album.facts) {
+                    body.appendChild(el('div', 'font-mono text-xs text-gray-700 mt-1', album.facts));
+                }
+
+                var row = el('div', 'flex items-start gap-3');
+                if (album.coverUrl) {
+                    var img = el('img', 'w-10 h-10 object-cover neo-border flex-shrink-0');
+                    img.src = album.coverUrl;
+                    img.alt = '';
+                    row.appendChild(img);
+                }
+                row.appendChild(body);
+                btn.appendChild(row);
+                box.appendChild(btn);
+            });
+        }
+
+        /** Смена фильтра: если активный релиз скрылся, включаем первый видимый, чтобы плеер совпадал со списком. */
+        function applyFilter(name) {
+            currentArtist = name;
+            var visible = visibleIndexes();
+            var release = document.querySelector('[data-music-card]');
+            var releaseChanged = visible.indexOf(currentAlbum) === -1;
+            var releaseLock = lockScroll();
+            if (releaseChanged) {
+                currentAlbum = visible[0];
+            }
+            renderFilters();
+            renderCatalog();
+            if (releaseChanged && currentAlbum != null && release) renderAlbum(currentAlbum);
+            setTimeout(releaseLock, 500);
         }
 
         /** Чипы рисуются из embeds альбома: у следующего релиза набор площадок может быть другим. */
@@ -3407,13 +3606,22 @@
             var cover = card.querySelector('[data-music-cover]');
             if (cover && album.coverUrl) {
                 cover.setAttribute('src', album.coverUrl);
-                cover.alt = 'Обложка альбома ' + album.title;
+                cover.alt = 'Обложка релиза ' + album.title;
             }
 
             var label = card.querySelector('[data-music-label]');
-            if (label) label.textContent = album.label;
+            if (label) label.textContent = album.label || kindOf(album);
             var title = card.querySelector('[data-music-title]');
             if (title) { title.textContent = album.title; title.title = album.title; }
+
+            // Имя на витрине: псевдоним сингла или основной артист (тогда цвет лейбла).
+            var artistChip = card.querySelector('[data-music-artist]');
+            if (artistChip) {
+                artistChip.textContent = artistOf(album);
+                artistChip.className = 'px-1.5 py-0.5 neo-border font-bold '
+                    + (isSelfRelease(album) ? 'bg-neo-purple' : 'bg-neo-green');
+            }
+
             var facts = card.querySelector('[data-music-facts]');
             if (facts) facts.textContent = album.facts;
 
@@ -3423,10 +3631,19 @@
             if (info) {
                 var desc = info.querySelector('[data-music-description]');
                 if (desc) desc.textContent = album.description;
+                var note = info.querySelector('[data-music-project-note]');
+                if (note) {
+                    note.textContent = album.projectNote || '';
+                    note.classList.toggle('hidden', !album.projectNote);
+                }
                 var link = info.querySelector('a');
                 if (link) link.setAttribute('href', album.detailUrl);
             }
 
+            // Каталог и фильтр перерисовываются вместе с выбором: активная карточка
+            // подсвечивается классами при рендере, отдельный проход не нужен.
+            renderFilters();
+            renderCatalog();
             updateSidebarActive(index);
 
             // Плеер сам подберёт площадку: сохранённый выбор или первую из списка.
@@ -3466,12 +3683,23 @@
             setTimeout(release, 500);
         };
 
-        /** Подтянуть альбомы с бэкенда; если ответ пустой или сеть упала — остаётся fallback. */
+        /** Подтянуть релизы и данные лейбла с бэкенда; если ответ пустой или сеть упала — остаётся fallback. */
         function loadAlbumsFromBackend() {
             fetchJsonWithTimeout(API_BASE + '/landing/albums')
                 .then(function (data) {
                     if (!data || !data.albums || !data.albums.length) return;
                     ALBUMS = data.albums;
+                    if (data.label && data.label.name) {
+                        LABEL = data.label;
+                        // Подпись под шапкой секции живёт в конфиге лейбла, чтобы не расходилась с бэкендом.
+                        if (LABEL.tagline) {
+                            document.querySelectorAll('[data-music-label-tagline]').forEach(function (taglineEl) {
+                                taglineEl.textContent = LABEL.tagline;
+                            });
+                        }
+                    }
+                    // После подмены каталога выбранный релиз мог исчезнуть.
+                    if (currentAlbum >= ALBUMS.length) currentAlbum = 0;
                     renderAlbum(currentAlbum);
                 })
                 .catch(function () { /* бэкенд недоступен — работаем на fallback */ });
@@ -3496,7 +3724,18 @@
             if (!container || !window.TAG_DATA) return;
             const tags = [...window.TAG_DATA].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
             const buildLinks = () => tags.map(t => '<a href="./resume.html#tag-' + encodeURIComponent(t.name) + '">' + t.name + '</a>').join(' • ');
-            container.innerHTML = buildLinks() + ' • ' + buildLinks();
+            // Эти пункты ведут внутрь страницы, поэтому их нет в TAG_DATA: массив общий
+            // с облаком тегов резюме и менять его под это не нужно.
+            const siteLinks = [
+                ['#projects', 'инструменты для своих проектов'],
+                ['#videos', 'видео: цикл «Fullstack с AI»'],
+                ['#music', 'музыка: EndyKaufman']
+            ].map(function (pair) {
+                return '<a href="' + pair[0] + '">' + pair[1] + '</a>';
+            }).join(' • ');
+            // Половины обязаны быть одинаковыми: цикл анимации сдвигает ленту ровно на 50%.
+            const half = siteLinks + ' • ' + buildLinks();
+            container.innerHTML = half + ' • ' + half;
         })();
     </script>
 

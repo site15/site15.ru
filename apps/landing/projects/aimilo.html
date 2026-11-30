@@ -261,31 +261,34 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <div class="flex-shrink-0 flex items-center gap-2">
-                    <a href="../" class="w-8 h-8 bg-neo-black text-neo-yellow flex items-center justify-center font-bold text-xl neo-border">
+                    <a href="../"
+                        class="w-8 h-8 bg-neo-black text-neo-yellow flex items-center justify-center font-bold text-xl neo-border">
                         <img src="../ezhik.jpg" alt="Profile Photo" class="w-full h-full object-cover">
                     </a>
                     <a href="../" class="font-bold text-xl tracking-tighter uppercase hidden sm:block">site15.ru</a>
                 </div>
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-4">
-                    <a href="../#about"
-                        class="px-4 py-2 font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">О
-                        себе</a>
-                    <a href="../#projects"
-                        class="px-4 py-2 font-bold hover:bg-neo-pink transition-colors border-2 border-transparent hover:border-neo-black">15
-                        Проектов</a>
+                <div class="hidden lg:flex flex-nowrap items-center space-x-2 xl:space-x-4 lg:text-sm xl:text-base">
                     <a href="../#experience"
                         class="px-4 py-2 font-bold hover:bg-neo-green transition-colors border-2 border-transparent hover:border-neo-black">Опыт</a>
-                    <a href="../#skills"
-                        class="px-4 py-2 font-bold hover:bg-neo-blue transition-colors border-2 border-transparent hover:border-neo-black">Навыки</a>
+                    <a href="../#projects"
+                        class="px-4 py-2 font-bold hover:bg-neo-pink transition-colors border-2 border-transparent hover:border-neo-black">Проекты</a>
+                    <a href="../#videos"
+                        class="px-4 py-2 font-bold hover:bg-neo-blue transition-colors border-2 border-transparent hover:border-neo-black">Видео</a>
+                    <a href="../#music"
+                        class="px-4 py-2 font-bold hover:bg-neo-purple transition-colors border-2 border-transparent hover:border-neo-black">Музыка</a>
+                    <a href="../#about"
+                        class="px-4 py-2 font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Как работаю</a>
                     <a href="../#open-source-community"
                         class="px-4 py-2 font-bold hover:bg-neo-purple transition-colors border-2 border-transparent hover:border-neo-black">Open
                         Source</a>
+                    <a href="../#skills"
+                        class="px-4 py-2 font-bold hover:bg-neo-blue transition-colors border-2 border-transparent hover:border-neo-black">Навыки</a>
                     <a href="../#contact"
                         class="px-4 py-2 bg-neo-black text-white font-bold hover:bg-neo-pink hover:text-neo-black hover:shadow-neo transition-all border-2 border-neo-black">Связаться</a>
                 </div>
                 <!-- Mobile Menu Button -->
-                <div class="md:hidden">
+                <div class="lg:hidden">
                     <button id="mobile-menu-btn"
                         class="p-2 neo-border bg-white active:shadow-neo-hover shadow-neo transition-all">
                         <i data-lucide="menu" class="w-6 h-6"></i>
@@ -295,30 +298,32 @@
         </div>
         <!-- Mobile Menu -->
         <div id="mobile-menu"
-            class="hidden md:hidden bg-neo-yellow border-t-2 border-neo-black p-4 space-y-2 absolute w-full">
-            <a href="../#about" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">О себе</a>
-            <a href="../#projects" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">15 Проектов</a>
+            class="hidden lg:hidden bg-neo-yellow border-t-2 border-neo-black p-4 space-y-2 absolute w-full">
             <a href="../#experience" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Опыт</a>
-            <a href="../#skills" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Навыки</a>
+            <a href="../#projects" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Проекты</a>
+            <a href="../#videos" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-blue">Видео</a>
+            <a href="../#music" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-purple">Музыка</a>
+            <a href="../#about" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Как работаю</a>
             <a href="../#open-source-community"
                 class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-purple">Open Source</a>
+            <a href="../#skills" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Навыки</a>
             <a href="../#contact" class="block px-4 py-2 font-bold neo-border bg-neo-black text-white">Связаться</a>
         </div>
     </nav>
     <section class="py-24 px-4 bg-neo-pink/10 border-b-4 border-neo-black" style="padding-bottom: 0px !important;">
         <div class="max-w-7xl mx-auto">
             <nav class="mb-8">
-                <div class="container mx-auto px-20">
-                    <ul class="flex items-center justify-center">
-                        <li><a href="/" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Главная</a></li>
-                        <li><a href="/index.html#projects" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Проекты</a></li>
+                <div class="container mx-auto px-4 sm:px-20">
+                    <ul class="flex flex-wrap items-center justify-center">
+                        <li><a href="../" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Главная</a></li>
+                        <li><a href="../#projects" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Проекты</a></li>
                         <li class="px-4 py-2 bg-neo-pink text-neo-black font-bold">Aimilo</li>
                     </ul>
                 </div>
             </nav>
 
             <div class="text-center mb-12">
-                <h1 class="text-5xl font-black uppercase mb-4 text-neo-black">Aimilo</h1>
+                <h1 class="text-3xl md:text-5xl font-black uppercase mb-4 text-neo-black break-words">Aimilo</h1>
                 <p class="inline-block px-4 py-1 mb-4 bg-neo-green neo-border font-mono font-bold text-sm shadow-neo-sm">Платформа персонального AI-контента: персонализированные открытки, анимации и песни через обычный чат без регистрации.</p>
             </div>
         </div>

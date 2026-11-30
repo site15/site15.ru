@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsOptional, IsString, IsNotEmpty, IsDefined, IsInt } from 'class-validator';
+import { IsOptional, IsString, IsNotEmpty, IsDefined, IsInt, IsIn } from 'class-validator';
 
 export interface AllStats {
   githubStats: GithubStats;
@@ -428,6 +428,29 @@ export class LandingVideoStatsResponse {
   vk?: VideoChannelStatsDto | null;
 }
 
+/**
+ * Цикл видео — группа выпусков одного формата. Циклы планируется вести
+ * разные (от «Fullstack с AI» до будущих), поэтому формат и подача описаны
+ * именно здесь, а не в каждом выпуске.
+ */
+export class LandingVideoCycleDto {
+  @ApiProperty({ example: 'fullstack-ai', description: 'Ключ цикла; на него ссылается LandingVideoDto.cycleId' })
+  @IsString()
+  id!: string;
+
+  @ApiProperty({ example: 'Fullstack с AI', description: 'Название цикла' })
+  @IsString()
+  title!: string;
+
+  @ApiProperty({ description: 'Что внутри цикла и зачем он — одна строка' })
+  @IsString()
+  description!: string;
+
+  @ApiProperty({ description: 'Формат выпусков: длительность, подача (у разных циклов разный)' })
+  @IsString()
+  format!: string;
+}
+
 /** Конфигурация одного видео лендинга (ID-шники площадок + ссылки + мета). */
 export class LandingVideoDto {
   @ApiPropertyOptional({ description: 'YouTube video ID' })
@@ -452,6 +475,10 @@ export class LandingVideoDto {
   @ApiProperty({ description: 'Короткое название части' })
   @IsString()
   shortTitle!: string;
+
+  @ApiProperty({ example: 'fullstack-ai', description: 'Ключ цикла, к которому относится выпуск' })
+  @IsString()
+  cycleId!: string;
 
   @ApiProperty({ description: 'Стек/теги части' })
   @IsString()
@@ -524,6 +551,13 @@ export class LandingVideoWithStatsDto {
 export class LandingVideosResponse {
   @ApiProperty({ type: () => LandingVideoWithStatsDto, isArray: true })
   videos!: LandingVideoWithStatsDto[];
+
+  @ApiProperty({
+    type: () => LandingVideoCycleDto,
+    isArray: true,
+    description: 'Циклы выпусков; порядок здесь = порядок показа на лендинге',
+  })
+  cycles!: LandingVideoCycleDto[];
 }
 
 /* ---------------- Metric history (landing trend badges) ---------------- */
@@ -621,13 +655,34 @@ export class LandingMusicEmbedDto {
   height?: number | null;
 }
 
-/** Конфигурация одного альбома лендинга: мета + плееры + ссылки + трек-лист. */
+/**
+ * Тип релиза на лейбле. `single` — одна песня (у каждого сингла свой псевдоним),
+ * `album` — сборник треков под одним именем.
+ */
+export type LandingMusicReleaseKind = 'album' | 'single';
+
+/** Общий лейбл релизов — шапка секции «Музыка», а не конкретного релиза. */
+export class LandingMusicLabelDto {
+  @ApiProperty({ example: 'EndyKaufman', description: 'Название лейбла на витринах' })
+  @IsString()
+  name!: string;
+
+  @ApiProperty({ description: 'Строка-подпись под шапкой секции «Музыка»' })
+  @IsString()
+  tagline!: string;
+
+  @ApiProperty({ description: 'Как устроены релизы: сингл = свой псевдоним, часть — под своим именем' })
+  @IsString()
+  description!: string;
+}
+
+/** Конфигурация одного релиза лендинга: мета + плееры + ссылки + трек-лист. */
 export class LandingMusicAlbumDto {
-  @ApiProperty({ example: 'autumn-exe', description: 'slug — ключ альбома в URL детальной страницы' })
+  @ApiProperty({ example: 'autumn-exe', description: 'slug — ключ релиза в URL детальной страницы' })
   @IsString()
   slug!: string;
 
-  @ApiProperty({ description: 'Метка в сайдбаре (напр. «Альбом 1 · Музыка»)' })
+  @ApiProperty({ example: 'Альбом', description: 'Метка в списке релизов: тип релиза на витрине' })
   @IsString()
   label!: string;
 
@@ -639,15 +694,39 @@ export class LandingMusicAlbumDto {
   @IsString()
   techTags!: string;
 
-  @ApiProperty({ description: 'Заголовок альбома' })
+  @ApiProperty({ description: 'Заголовок релиза' })
   @IsString()
   title!: string;
 
-  @ApiProperty({ example: 'EndyKaufman' })
+  @ApiProperty({ example: 'EndyKaufman', description: 'Имя исполнителя, под которым релиз лежит на витринах' })
   @IsString()
   artist!: string;
 
-  @ApiProperty({ description: 'Описание альбома для карточки и детальной страницы' })
+  @ApiProperty({ enum: ['album', 'single'], description: 'Тип релиза: сингл или альбом' })
+  @IsIn(['album', 'single'])
+  releaseKind!: LandingMusicReleaseKind;
+
+  @ApiProperty({ example: 'EndyKaufman', description: 'Общий лейбл релиза (импринт)' })
+  @IsString()
+  imprint!: string;
+
+  @ApiPropertyOptional({
+    description: 'Псевдоним, под которым вышел релиз; null — под своим именем',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsString()
+  projectAlias?: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Концепция проекта — одна строка для карточки релиза',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsString()
+  projectNote?: string | null;
+
+  @ApiProperty({ description: 'Описание релиза для карточки и детальной страницы' })
   @IsString()
   description!: string;
 
@@ -655,7 +734,7 @@ export class LandingMusicAlbumDto {
   @IsString()
   facts!: string;
 
-  @ApiProperty({ example: '2026-11-01', description: 'Дата, которую показывают площадки' })
+  @ApiProperty({ example: '2026-11-01', description: 'Дата релиза в ISO; на витрине форматируется по-русски' })
   @IsString()
   releaseDate!: string;
 
@@ -686,4 +765,7 @@ export class LandingMusicAlbumDto {
 export class LandingMusicAlbumsResponse {
   @ApiProperty({ type: () => LandingMusicAlbumDto, isArray: true })
   albums!: LandingMusicAlbumDto[];
+
+  @ApiProperty({ type: () => LandingMusicLabelDto, description: 'Общий лейбл — шапка секции' })
+  label!: LandingMusicLabelDto;
 }

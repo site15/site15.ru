@@ -13,6 +13,7 @@ import { withReadTimeout } from './read-timeout.utils';
 import { StatsWorkerLauncher } from './stats-worker-launcher';
 import {
   LandingVideoDto,
+  LandingVideoCycleDto,
   LandingVideosResponse,
   LandingVideoWithStatsDto,
   LandingVideoStatsResponse,
@@ -213,6 +214,21 @@ export class VideoStatsService implements OnApplicationBootstrap {
   ];
 
   /**
+   * Циклы выпусков. Сейчас один — «Fullstack с AI»; планируются и другие,
+   * а у них формат и подача будут отличаться, поэтому описание формата живёт
+   * здесь, а не в каждом выпуске. Порядок массива = порядок показа на лендинге.
+   */
+  private static readonly CYCLES: LandingVideoCycleDto[] = [
+    {
+      id: 'fullstack-ai',
+      title: 'Fullstack с AI',
+      description: 'Путь реального проекта по шагам: от пустой папки до продакшена.',
+      // Строка читается как продолжение подписи «Формат цикла: …» на лендинге, поэтому со строчной.
+      format: 'длинный выпуск = один шаг проекта, к каждой части подбираются короткие клипы по теме',
+    },
+  ];
+
+  /**
    * Конфигурация видео лендинга. ID-шники площадок, ссылки, описания —
    * всё живёт здесь; фронтенд получает единым запросом вместе со статистикой.
    */
@@ -223,6 +239,7 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkId: '-241775994_456239017',
       label: 'Часть 1 · Видео',
       shortTitle: 'Часть 1',
+      cycleId: 'fullstack-ai',
       techTags: 'NestJS · Angular · Prisma · PostgreSQL',
       title: 'Строим настоящий Fullstack-проект с AI — Часть 1: Создание проекта',
       description:
@@ -240,10 +257,11 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkId: '-241775994_456239022',
       label: 'Часть 2 · Видео',
       shortTitle: 'Часть 2',
+      cycleId: 'fullstack-ai',
       techTags: 'LLM · HeyAPI · E2E · Swagger',
       title: 'Строим Fullstack-проект с AI — Часть 2: Тестирование с AI и HeyAPI',
       description:
-        'Продолжаем серию. Создаём тесты с помощью LLM, разбираем HeyAPI, E2E-тесты и постепенную генерацию кода с AI.',
+        'Продолжаем цикл. Создаём тесты с помощью LLM, разбираем HeyAPI, E2E-тесты и постепенную генерацию кода с AI.',
       detailUrl: './videos/part-2.html',
       repoUrl: 'https://github.com/kaufman-bot/kaufman-bot',
       ytHref: 'https://youtu.be/6pSWtGoyS6I',
@@ -257,6 +275,7 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkId: '-241775994_456239023',
       label: 'Часть 3 · Видео',
       shortTitle: 'Часть 3',
+      cycleId: 'fullstack-ai',
       techTags: 'GitHub Actions · CI/CD · MCP · Jest',
       title: 'Настраиваем CI/CD с AI | GitHub Actions, тесты, MCP и скилл онбординга — Fullstack с AI — Часть 3',
       description:
@@ -274,6 +293,7 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkId: '-241775994_456239038',
       label: 'Часть 4 · Видео',
       shortTitle: 'Часть 4',
+      cycleId: 'fullstack-ai',
       techTags: 'PM2 · Playwright · E2E · GitHub Actions',
       title: 'Запускаем прод с AI | start:prod, PM2, фронт внутри бэкенда и e2e — Fullstack с AI — Часть 4',
       description:
@@ -291,6 +311,7 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkId: '-241775994_456239049',
       label: 'Часть 5 · Видео',
       shortTitle: 'Часть 5',
+      cycleId: 'fullstack-ai',
       techTags: 'OpenSpec · Telegram · Plugin System · SSE',
       title: 'OpenSpec, мок-сервер Telegram и плагинная система — Fullstack с AI — Часть 5',
       description:
@@ -308,6 +329,7 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkId: '-241775994_456239063',
       label: 'Часть 6 · Видео',
       shortTitle: 'Часть 6',
+      cycleId: 'fullstack-ai',
       techTags: 'OpenSpec · Grammy · Telegram · Webhooks',
       title: 'AI подключает реальный Telegram | кнопки, пресеты, скиллы и grammy — Fullstack с AI — Часть 6',
       description:
@@ -325,6 +347,7 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkId: '-241775994_456239084',
       label: 'Часть 7 · Видео',
       shortTitle: 'Часть 7',
+      cycleId: 'fullstack-ai',
       techTags: 'OpenSpec · Telegram · Reply · Taxi Plugin',
       title: 'AI пишет плагин такси | источник, reply, цены и маршруты — Fullstack с AI — Часть 7',
       description:
@@ -421,7 +444,7 @@ export class VideoStatsService implements OnApplicationBootstrap {
         return { video, youtubeStats, rutubeStats, vkStats, shortsStats };
       }),
     );
-    return { videos };
+    return { videos, cycles: VideoStatsService.CYCLES };
   }
 
   /**

@@ -218,29 +218,34 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <div class="flex-shrink-0 flex items-center gap-2">
-                    <a href="../" class="w-8 h-8 bg-neo-black text-neo-yellow flex items-center justify-center font-bold text-xl neo-border">
+                    <a href="../"
+                        class="w-8 h-8 bg-neo-black text-neo-yellow flex items-center justify-center font-bold text-xl neo-border">
                         <img src="../ezhik.jpg" alt="Profile Photo" class="w-full h-full object-cover">
                     </a>
                     <a href="../" class="font-bold text-xl tracking-tighter uppercase hidden sm:block">site15.ru</a>
                 </div>
-                <div class="hidden md:flex space-x-4">
-                    <a href="../#about"
-                        class="px-4 py-2 font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">О
-                        себе</a>
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex flex-nowrap items-center space-x-2 xl:space-x-4 lg:text-sm xl:text-base">
+                    <a href="../#experience"
+                        class="px-4 py-2 font-bold hover:bg-neo-green transition-colors border-2 border-transparent hover:border-neo-black">Опыт</a>
                     <a href="../#projects"
                         class="px-4 py-2 font-bold hover:bg-neo-pink transition-colors border-2 border-transparent hover:border-neo-black">Проекты</a>
                     <a href="../#videos"
                         class="px-4 py-2 font-bold hover:bg-neo-blue transition-colors border-2 border-transparent hover:border-neo-black">Видео</a>
                     <a href="../#music"
                         class="px-4 py-2 font-bold hover:bg-neo-purple transition-colors border-2 border-transparent hover:border-neo-black">Музыка</a>
-                    <a href="../#experience"
-                        class="px-4 py-2 font-bold hover:bg-neo-green transition-colors border-2 border-transparent hover:border-neo-black">Опыт</a>
+                    <a href="../#about"
+                        class="px-4 py-2 font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Как работаю</a>
+                    <a href="../#open-source-community"
+                        class="px-4 py-2 font-bold hover:bg-neo-purple transition-colors border-2 border-transparent hover:border-neo-black">Open
+                        Source</a>
                     <a href="../#skills"
                         class="px-4 py-2 font-bold hover:bg-neo-blue transition-colors border-2 border-transparent hover:border-neo-black">Навыки</a>
                     <a href="../#contact"
                         class="px-4 py-2 bg-neo-black text-white font-bold hover:bg-neo-pink hover:text-neo-black hover:shadow-neo transition-all border-2 border-neo-black">Связаться</a>
                 </div>
-                <div class="md:hidden">
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
                     <button id="mobile-menu-btn"
                         class="p-2 neo-border bg-white active:shadow-neo-hover shadow-neo transition-all">
                         <i data-lucide="menu" class="w-6 h-6"></i>
@@ -248,13 +253,16 @@
                 </div>
             </div>
         </div>
+        <!-- Mobile Menu -->
         <div id="mobile-menu"
-            class="hidden md:hidden bg-neo-yellow border-t-2 border-neo-black p-4 space-y-2 absolute w-full">
-            <a href="../#about" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">О себе</a>
+            class="hidden lg:hidden bg-neo-yellow border-t-2 border-neo-black p-4 space-y-2 absolute w-full">
+            <a href="../#experience" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Опыт</a>
             <a href="../#projects" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Проекты</a>
             <a href="../#videos" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-blue">Видео</a>
             <a href="../#music" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-purple">Музыка</a>
-            <a href="../#experience" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Опыт</a>
+            <a href="../#about" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Как работаю</a>
+            <a href="../#open-source-community"
+                class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-purple">Open Source</a>
             <a href="../#skills" class="block px-4 py-2 font-bold neo-border bg-white hover:bg-neo-green">Навыки</a>
             <a href="../#contact" class="block px-4 py-2 font-bold neo-border bg-neo-black text-white">Связаться</a>
         </div>
@@ -264,7 +272,7 @@
     <section class="hero-media py-24 px-4 bg-neo-purple/10 border-b-4 border-neo-black" style="padding-bottom: 0px !important; --hero-media-url: url('../banner_pale_strip.jpg');">
         <div class="max-w-7xl mx-auto">
             <nav class="mb-8">
-                <div class="container mx-auto px-20">
+                <div class="container mx-auto px-4 sm:px-20">
                     <ul class="flex items-center justify-center flex-wrap">
                         <li><a href="../" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Главная</a></li>
                         <li><a href="../#videos" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Видео</a></li>
@@ -274,7 +282,7 @@
             </nav>
 
             <div class="text-center mb-12">
-                <div class="inline-block px-3 py-1 mb-4 bg-neo-purple neo-border font-mono font-bold text-sm shadow-neo-sm">Серия: Часть 7</div>
+                <div class="inline-block px-3 py-1 mb-4 bg-neo-purple neo-border font-mono font-bold text-sm shadow-neo-sm">Цикл «Fullstack с AI» · Часть 7</div>
                 <h1 class="text-3xl md:text-5xl font-black uppercase mb-4 text-neo-black leading-tight">AI пишет плагин такси<br>источник, reply, цены и маршруты</h1>
                 <p class="inline-block px-4 py-1 mb-4 bg-neo-yellow neo-border font-mono font-bold text-sm shadow-neo-sm">Часть 7 — источник сообщения, reply-логика и плагин такси</p>
             </div>
@@ -352,7 +360,7 @@
             <!-- Описание -->
             <article class="p-6 neo-border bg-white shadow-neo-sm reveal">
                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="file-text" class="w-6 h-6 text-neo-purple"></i> Описание</h2>
-                <p class="mb-4">Продолжаем серию «Строим настоящий Fullstack-проект с AI с нуля до продакшена».</p>
+                <p class="mb-4">Продолжаем цикл «Строим настоящий Fullstack-проект с AI с нуля до продакшена».</p>
 
                 <p class="mb-4">В первых шести частях мы создали основу KaufmanBot, написали тесты, настроили CI/CD, запустили продакшн, разобрались с <strong>OpenSpec</strong> и довели mock-сервер Telegram до интерактива. В этой части закрываем боль поддержки и начинаем плагин такси.</p>
 
@@ -376,7 +384,7 @@
                     <li>Принцип смены: сначала делаем процесс вручную, потом автоматизируем</li>
                 </ul>
 
-                <p class="mb-4">Это седьмая часть серии, в которой мы постепенно развиваем KaufmanBot и приближаем его к полноценному production-проекту.</p>
+                <p class="mb-4">Это седьмая часть цикла, в которой мы постепенно развиваем KaufmanBot и приближаем его к полноценному production-проекту.</p>
             </article>
 
             <!-- Стек технологий -->
@@ -405,9 +413,15 @@
                 </div>
             </article>
 
-            <!-- Серия -->
+            <!-- Цикл -->
             <article class="p-6 neo-border bg-white shadow-neo-sm reveal">
-                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="list-video" class="w-6 h-6 text-neo-purple"></i> Серия видео</h2>
+                <h2 class="text-2xl font-bold mb-2 flex items-center gap-2"><i data-lucide="list-video" class="w-6 h-6 text-neo-purple"></i> Цикл «Fullstack с AI»</h2>
+                <!-- Цикл — сущность на бэкенде (VideoStatsService.CYCLES), формат описан там же:
+                     выпуски одного цикла подаются одинаково, у будущих циклов формат свой. -->
+                <p class="font-mono text-xs text-neo-black/70 mb-4 leading-relaxed">
+                    Длинный выпуск = один шаг проекта, к каждой части подбираются короткие клипы по теме.
+                    Циклы будут разные, и формат у каждого свой — новые циклы появятся отдельными списками ниже.
+                </p>
                 <ul class="space-y-2">
                     <li class="flex items-center gap-2">
                         <span class="px-2 py-1 bg-neo-green neo-border font-mono font-bold text-xs">Часть 1</span>
