@@ -678,7 +678,11 @@ export class LandingMusicLabelDto {
 
 /** Конфигурация одного релиза лендинга: мета + плееры + ссылки + трек-лист. */
 export class LandingMusicAlbumDto {
-  @ApiProperty({ example: 'autumn-exe', description: 'slug — ключ релиза в URL детальной страницы' })
+  @ApiProperty({
+    example: 'autumn-exe',
+    description:
+      'slug — ключ релиза в адресе его детальной страницы (./music/<slug>.html) и папке обложки; у сингла строится от названия песни, у страницы группы свой ключ — artistSlug',
+  })
   @IsString()
   slug!: string;
 
@@ -726,6 +730,15 @@ export class LandingMusicAlbumDto {
   @IsString()
   projectNote?: string | null;
 
+  @ApiPropertyOptional({
+    description: 'Slug страницы группы на лендинге (./music/artists/<slug>.html); null — у релизов без группы',
+    nullable: true,
+    example: 'qanatsiz',
+  })
+  @IsOptional()
+  @IsString()
+  artistSlug?: string | null;
+
   @ApiProperty({ description: 'Описание релиза для карточки и детальной страницы' })
   @IsString()
   description!: string;
@@ -760,6 +773,11 @@ export class LandingMusicAlbumDto {
   @ApiPropertyOptional({ type: () => LandingMusicTrackDto, isArray: true, description: 'Трек-лист' })
   @IsOptional()
   tracks?: LandingMusicTrackDto[] | null;
+
+  @ApiPropertyOptional({ description: 'Подпись релиза; нет — берётся LABEL.tagline', nullable: true })
+  @IsOptional()
+  @IsString()
+  tagline?: string | null;
 }
 
 export class LandingMusicAlbumsResponse {

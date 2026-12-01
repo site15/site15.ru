@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autumn Exe — альбом EndyKaufman: тёмный лоу-фай для работы за клавиатурой | site15.ru</title>
     <meta name="description"
-        content="Autumn Exe — 14 инструментальных треков, 49 минут тёмного лоу-фая без пения, сгенерированного через AI. Дуга темпа от 53 до 162 BPM. Трек-лист, плееры Яндекс Музыки, Spotify и SoundCloud, ссылки на все витрины.">
+        content="Autumn Exe — 14 инструментальных треков, 49 минут тёмного лоу-фая без пения, сгенерированного через AI. Трек-лист, плееры Яндекс Музыки, Spotify и SoundCloud, ссылки на все витрины.">
 
     <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Autumn Exe — EndyKaufman · 14 треков, 49 минут тёмного лоу-фая">
     <meta property="og:description"
-        content="Фоновый лоу-фай без пения для долгих часов за клавиатурой. Трек-лист, BPM-дуга 53→162 и плееры трёх площадок.">
+        content="Фоновый лоу-фай без пения для долгих часов за клавиатурой. Трек-лист и плееры трёх площадок.">
     <meta property="og:url" content="https://site15.ru/music/autumn-exe.html">
     <meta property="og:image" content="https://site15.ru/music/autumn-exe/cover.jpg">
     <meta property="og:site_name" content="Ilshat Khamitov Portfolio">
@@ -207,8 +207,7 @@
         }
 
         table.tracklist td.num,
-        table.tracklist td.dur,
-        table.tracklist td.bpm {
+        table.tracklist td.dur {
             font-family: 'JetBrains Mono', monospace;
             white-space: nowrap;
         }
@@ -306,9 +305,11 @@
                     </p>
                     <p class="mb-6 max-w-2xl p-4 neo-border bg-white shadow-neo-sm">
                         Тёмный лоу-фай без пения, сгенерированный через AI. Это музыка для долгих часов за клавиатурой: под неё пишут код,
-                        учатся, работают и дочитывают вечер. Она остаётся фоном и не просит внимания — дуга темпа
-                        от 53 до 162 BPM ведёт от медленных треков к подвижным.
+                        учатся, работают и дочитывают вечер. Она остаётся фоном и не просит внимания, а треки идут от медленных к подвижным.
                     </p>
+                    <!-- Темп, тональности и каталожные номера (UPC/ISRC) на страницу не идут: на выбор
+                         «слушать или нет» они не влияют. BPM остался в данных источника истины —
+                         tracks[] в MusicAlbumsService. -->
                     <div class="flex flex-wrap justify-center md:justify-start gap-2 font-mono text-xs font-bold">
                         <span class="px-3 py-1 bg-neo-yellow neo-border">lo-fi</span>
                         <span class="px-3 py-1 bg-neo-green neo-border">downtempo</span>
@@ -372,7 +373,7 @@
 
             <p class="text-center text-xs font-mono text-white/60 mt-4">
                 ЛКМ по чипу — сменить площадку здесь, Ctrl/⌘+клик — открыть релиз на площадке. Выбор запоминается.
-                VK Музыка и остальные витрины не встраиваются iframe'ом — они списком ниже.
+                VK Музыка и остальные витрины — списком ниже.
             </p>
         </div>
     </section>
@@ -382,9 +383,7 @@
         <div class="max-w-5xl mx-auto">
             <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 reveal"><i data-lucide="list-music" class="w-6 h-6 text-neo-purple"></i> Трек-лист</h2>
             <p class="font-mono text-sm text-gray-700 mb-6">
-                Порядок — дуга темпа от спокойных к подвижным. Длительности — ffprobe по мастер-файлам, BPM — замер
-                каталога. Без округления альбом идёт 49:11; строки таблицы округлены до секунды, поэтому в сумме дают
-                49:15.
+                Порядок — от спокойных треков к подвижным: можно включить сначала и слушать подряд, не выбирая.
             </p>
             <div class="neo-border bg-white shadow-neo p-4 md:p-6 overflow-x-auto">
                 <table class="tracklist font-mono text-sm">
@@ -393,24 +392,23 @@
                             <th class="w-10">№</th>
                             <th>Название</th>
                             <th class="w-20 text-right">Время</th>
-                            <th class="w-16 text-right">BPM</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td class="num">1</td><td>Golden Autumn Reprise</td><td class="dur text-right">3:49</td><td class="bpm text-right">53</td></tr>
-                        <tr><td class="num">2</td><td>The Warmth</td><td class="dur text-right">3:30</td><td class="bpm text-right">55</td></tr>
-                        <tr><td class="num">3</td><td>Daylight Warmth</td><td class="dur text-right">3:34</td><td class="bpm text-right">76</td></tr>
-                        <tr><td class="num">4</td><td>Golden Autumn Woods</td><td class="dur text-right">3:25</td><td class="bpm text-right">78</td></tr>
-                        <tr><td class="num">5</td><td>Stronger Current</td><td class="dur text-right">3:30</td><td class="bpm text-right">78</td></tr>
-                        <tr><td class="num">6</td><td>Fading Warmth</td><td class="dur text-right">3:19</td><td class="bpm text-right">78</td></tr>
-                        <tr><td class="num">7</td><td>Quiet Warmth</td><td class="dur text-right">3:19</td><td class="bpm text-right">85</td></tr>
-                        <tr><td class="num">8</td><td>Note by Note</td><td class="dur text-right">3:35</td><td class="bpm text-right">85</td></tr>
-                        <tr><td class="num">9</td><td>Deep Current</td><td class="dur text-right">3:43</td><td class="bpm text-right">85</td></tr>
-                        <tr><td class="num">10</td><td>Autumn Nights</td><td class="dur text-right">3:40</td><td class="bpm text-right">152</td></tr>
-                        <tr><td class="num">11</td><td>Volga Mist Reprise</td><td class="dur text-right">3:18</td><td class="bpm text-right">157</td></tr>
-                        <tr><td class="num">12</td><td>Volga Mist</td><td class="dur text-right">3:09</td><td class="bpm text-right">157</td></tr>
-                        <tr><td class="num">13</td><td>Evening Warmth</td><td class="dur text-right">3:19</td><td class="bpm text-right">157</td></tr>
-                        <tr><td class="num">14</td><td>Restless Heart</td><td class="dur text-right">4:05</td><td class="bpm text-right">162</td></tr>
+                        <tr><td class="num">1</td><td>Golden Autumn Reprise</td><td class="dur text-right">3:49</td></tr>
+                        <tr><td class="num">2</td><td>The Warmth</td><td class="dur text-right">3:30</td></tr>
+                        <tr><td class="num">3</td><td>Daylight Warmth</td><td class="dur text-right">3:34</td></tr>
+                        <tr><td class="num">4</td><td>Golden Autumn Woods</td><td class="dur text-right">3:25</td></tr>
+                        <tr><td class="num">5</td><td>Stronger Current</td><td class="dur text-right">3:30</td></tr>
+                        <tr><td class="num">6</td><td>Fading Warmth</td><td class="dur text-right">3:19</td></tr>
+                        <tr><td class="num">7</td><td>Quiet Warmth</td><td class="dur text-right">3:19</td></tr>
+                        <tr><td class="num">8</td><td>Note by Note</td><td class="dur text-right">3:35</td></tr>
+                        <tr><td class="num">9</td><td>Deep Current</td><td class="dur text-right">3:43</td></tr>
+                        <tr><td class="num">10</td><td>Autumn Nights</td><td class="dur text-right">3:40</td></tr>
+                        <tr><td class="num">11</td><td>Volga Mist Reprise</td><td class="dur text-right">3:18</td></tr>
+                        <tr><td class="num">12</td><td>Volga Mist</td><td class="dur text-right">3:09</td></tr>
+                        <tr><td class="num">13</td><td>Evening Warmth</td><td class="dur text-right">3:19</td></tr>
+                        <tr><td class="num">14</td><td>Restless Heart</td><td class="dur text-right">4:05</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -432,17 +430,17 @@
                 <a href="https://open.spotify.com/album/3lel7yF3XSAZ52yPaXLP9O" target="_blank" rel="noopener noreferrer"
                     class="block p-4 neo-border bg-neo-green font-bold hover:shadow-neo transition-all"><i data-lucide="audio-lines" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>Spotify<span class="block font-mono text-xs font-normal mt-1 break-all text-neo-black">open.spotify.com/album/3lel7yF3XSAZ52yPaXLP9O</span><span class="block font-mono text-xs font-normal text-neo-black">альбом · плеер выше</span></a>
                 <a href="https://soundcloud.com/endykaufman/sets/autumn-exe" target="_blank" rel="noopener noreferrer"
-                    class="block p-4 neo-border bg-neo-pink font-bold hover:shadow-neo transition-all"><i data-lucide="cloud" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>SoundCloud<span class="block font-mono text-xs font-normal mt-1 break-all text-neo-black">soundcloud.com/endykaufman/sets/autumn-exe</span><span class="block font-mono text-xs font-normal text-neo-black">сет из 14 треков · выложен отдельно от доставки, треки открыты на скачивание</span></a>
+                    class="block p-4 neo-border bg-neo-pink font-bold hover:shadow-neo transition-all"><i data-lucide="cloud" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>SoundCloud<span class="block font-mono text-xs font-normal mt-1 break-all text-neo-black">soundcloud.com/endykaufman/sets/autumn-exe</span><span class="block font-mono text-xs font-normal text-neo-black">сет из 14 треков · треки можно скачать</span></a>
                 <a href="https://vk.ru/music/album/-2000922681_29922681" target="_blank" rel="noopener noreferrer"
-                    class="block p-4 neo-border bg-neo-blue font-bold hover:shadow-neo transition-all"><i data-lucide="square-play" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>VK Музыка<span class="block font-mono text-xs font-normal mt-1 break-all text-neo-black">vk.ru/music/album/-2000922681_29922681</span><span class="block font-mono text-xs font-normal text-neo-black">альбом · iframe площадка не отдаёт</span></a>
+                    class="block p-4 neo-border bg-neo-blue font-bold hover:shadow-neo transition-all"><i data-lucide="square-play" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>VK Музыка<span class="block font-mono text-xs font-normal mt-1 break-all text-neo-black">vk.ru/music/album/-2000922681_29922681</span><span class="block font-mono text-xs font-normal text-neo-black">альбом</span></a>
                 <a href="https://music.apple.com/us/album/autumn-exe/6829883972" target="_blank" rel="noopener noreferrer"
                     class="block p-4 neo-border bg-white font-bold hover:shadow-neo transition-all"><i data-lucide="smartphone" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>Apple Music<span class="block font-mono text-xs font-normal mt-1 break-all text-gray-700">music.apple.com/us/album/autumn-exe/6829883972</span><span class="block font-mono text-xs font-normal text-gray-700">14 songs, 49 minutes</span></a>
                 <a href="https://zvuk.com/release/53754548" target="_blank" rel="noopener noreferrer"
                     class="block p-4 neo-border bg-white font-bold hover:shadow-neo transition-all"><i data-lucide="volume-2" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>Звук<span class="block font-mono text-xs font-normal mt-1 break-all text-gray-700">zvuk.com/release/53754548</span><span class="block font-mono text-xs font-normal text-gray-700">релиз</span></a>
                 <a href="https://music.mts.ru/artist/26871345/albums/44782986" target="_blank" rel="noopener noreferrer"
-                    class="block p-4 neo-border bg-white font-bold hover:shadow-neo transition-all"><i data-lucide="radio" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>MTS Music<span class="block font-mono text-xs font-normal mt-1 break-all text-gray-700">music.mts.ru/artist/26871345/albums/44782986</span><span class="block font-mono text-xs font-normal text-gray-700">альбом · id совпадают с Яндекс Музыкой</span></a>
+                    class="block p-4 neo-border bg-white font-bold hover:shadow-neo transition-all"><i data-lucide="radio" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>MTS Music<span class="block font-mono text-xs font-normal mt-1 break-all text-gray-700">music.mts.ru/artist/26871345/albums/44782986</span><span class="block font-mono text-xs font-normal text-gray-700">альбом</span></a>
                 <a href="https://www.deezer.com/album/1136724141" target="_blank" rel="noopener noreferrer"
-                    class="block p-4 neo-border bg-white font-bold hover:shadow-neo transition-all"><i data-lucide="waves" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>Deezer<span class="block font-mono text-xs font-normal mt-1 break-all text-gray-700">deezer.com/album/1136724141</span><span class="block font-mono text-xs font-normal text-gray-700">14 треков · UPC 859750162762</span></a>
+                    class="block p-4 neo-border bg-white font-bold hover:shadow-neo transition-all"><i data-lucide="waves" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>Deezer<span class="block font-mono text-xs font-normal mt-1 break-all text-gray-700">deezer.com/album/1136724141</span><span class="block font-mono text-xs font-normal text-gray-700">альбом</span></a>
                 <a href="https://music.amazon.co.uk/albums/B0HQ54HF1R" target="_blank" rel="noopener noreferrer"
                     class="block p-4 neo-border bg-white font-bold hover:shadow-neo transition-all"><i data-lucide="shopping-bag" class="w-4 h-4 mr-1.5 inline-block align-text-bottom"></i>Amazon Music<span class="block font-mono text-xs font-normal mt-1 break-all text-gray-700">music.amazon.co.uk/albums/B0HQ54HF1R</span><span class="block font-mono text-xs font-normal text-gray-700">альбом (UK)</span></a>
                 <a href="https://www.qobuz.com/ca-en/album/autumn-exe-endykaufman/kdqwirz3pan0w" target="_blank" rel="noopener noreferrer"
@@ -489,7 +487,6 @@
                 <p class="mb-4">
                     Звучит она там, где нужен длинный ровный ритм работы: код, учёба, долгий вечер с книгой. Тёмная
                     и тихая настолько, что не лезет под слова, и достаточно стабильная, чтобы держать сессию.
-                    Тональности — преимущественно A♭ и E♭ мажор, два трека в C минор.
                 </p>
                 <p>
                     Выпущен 1 ноября 2026. ℗ &amp; © 2026 EndyKaufman.
@@ -499,13 +496,10 @@
                 <div class="p-4 neo-border bg-neo-purple/30 shadow-neo-sm font-mono text-sm">
                     <div class="font-black uppercase text-xs mb-2">Факты</div>
                     <ul class="space-y-1">
-                        <li>14 треков · 49:11</li>
-                        <li>53 → 162 BPM</li>
+                        <li>14 треков · 49 минут</li>
                         <li>Electronic · Downtempo</li>
                         <li>Без вокала</li>
                         <li>AI-генерация</li>
-                        <li>UPC 859750162762</li>
-                        <li>ISRC QT66C2683976…989</li>
                     </ul>
                 </div>
                 <div class="p-4 neo-border bg-white shadow-neo-sm font-mono text-sm">
@@ -529,9 +523,25 @@
                         <span class="px-2 py-1 bg-neo-purple neo-border font-mono font-bold text-xs">Альбом</span>
                         <span class="font-bold">Autumn Exe — 14 треков, 49 минут · 1 ноября 2026</span>
                     </li>
+                    <li class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-1 bg-neo-green neo-border font-mono font-bold text-xs">Сингл</span>
+                        <span class="font-bold"><a href="./bure-yorage.html" class="underline">Бүре йөрәге</a> — <a href="./artists/qanatsiz.html" class="underline">группа Канатсыз</a> · 30 ноября 2026</span>
+                    </li>
+                    <li class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-1 bg-neo-green neo-border font-mono font-bold text-xs">Сингл</span>
+                        <span class="font-bold"><a href="./har-ken-matur.html" class="underline">Һәр Көн Матур</a> — <a href="./artists/yaz-cile.html" class="underline">группа Яз Җиле</a> · 30 ноября 2026</span>
+                    </li>
+                    <li class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-1 bg-neo-green neo-border font-mono font-bold text-xs">Сингл</span>
+                        <span class="font-bold"><a href="./meng-tapqir-qaytam.html" class="underline">Мең тапкыр кайтам</a> — <a href="./artists/yort-qoyasy.html" class="underline">группа Йорт Кояшы</a> · 30 ноября 2026</span>
+                    </li>
+                    <li class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-1 bg-neo-green neo-border font-mono font-bold text-xs">Сингл</span>
+                        <span class="font-bold"><a href="./bez-da-bar.html" class="underline">Без дә бар</a> — <a href="./artists/ekran-arti.html" class="underline">группа Экран Арты</a> · 1 декабря 2026</span>
+                    </li>
                 </ul>
                 <p class="font-mono text-xs text-neo-black/70 mt-4 leading-relaxed">
-                    Синглы будут выходить под отдельными псевдонимами. Все релизы — в
+                    Синглы выходят под именами своих групп, у каждой группы — своя страница. Все релизы — в
                     <a href="../#music" class="font-bold underline">секции «Музыка»</a> на главной,
                     список ведётся с бэкенда и пополняется в день выхода.
                 </p>
@@ -544,7 +554,7 @@
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
             <div class="text-center md:text-left">
                 <h4 class="font-black text-2xl uppercase mb-2">site15.ru</h4>
-                <p class="font-mono text-sm text-gray-400">© 2026 Все права защищены (или нет).</p>
+                <p class="font-mono text-sm text-gray-400">© 2026 Все права защищены.</p>
             </div>
             <div class="flex flex-col items-center md:items-end font-mono text-sm gap-2">
                 <div class="flex flex-wrap justify-center md:justify-end gap-2">

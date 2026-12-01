@@ -17,6 +17,11 @@ import { LandingMusicAlbumDto, LandingMusicAlbumsResponse, LandingMusicLabelDto 
  * мере роста каталога: добавляется сингл = добавляется объект в массив, вёрстку
  * менять не нужно.
  *
+ * У релизов, у которых есть своя сценическая группа, заполнен `artistSlug` —
+ * по нему карточка ведёт на страницу группы (`./music/artists/<slug>.html`,
+ * статическая страница лендинга). Альбом, вышедший под своим именем, такой
+ * страницы не имеет: там `artistSlug: null`, и ссылка в карточке скрывается.
+ *
  * Внешних запросов здесь нет и не планируется: счётчики прослушиваний площадки
  * публично не отдают (в отличие от видео, где RSS-фид YouTube даёт точные
  * просмотры), поэтому секция музыка — чистая раздача конфигурации.
@@ -36,10 +41,8 @@ export class MusicAlbumsService {
   /** Общий лейбл всех релизов; `tagline` — подпись под шапкой секции «Музыка». */
   private static readonly LABEL: LandingMusicLabelDto = {
     name: 'EndyKaufman',
-    tagline:
-      'Инструментальная электроника и лоу-фай: сгенерировано через AI, отобрано и собрано вручную.',
-    description:
-      'Инструментальная электроника и лоу-фай: синглы выходят под псевдонимами, альбомы — под своим именем.',
+    tagline: 'Инструментальная электроника и лоу-фай: сгенерировано через AI, отобрано и собрано вручную.',
+    description: 'Инструментальная электроника и лоу-фай: синглы выходят под псевдонимами, альбомы — под своим именем.',
   };
 
   private static readonly ALBUMS: LandingMusicAlbumDto[] = [
@@ -54,9 +57,12 @@ export class MusicAlbumsService {
       imprint: MusicAlbumsService.LABEL.name,
       projectAlias: null,
       projectNote: null,
+      artistSlug: null,
+      // BPM и тональности в видимых строках не показывают: по ним фон не выбирают.
+      // Темп каждого трека остаётся в данных — tracks[].bpm.
       description:
-        'Тёмный лоу-фай без пения: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Дуга темпа от 53 до 162 BPM: от медленных треков к подвижным.',
-      facts: '14 треков · 49 минут · 53→162 BPM',
+        'Тёмный лоу-фай без пения: 14 инструментальных треков, 49 минут. Это музыка для долгих часов за клавиатурой — под неё пишут код, учатся и дочитывают вечер. Треки идут от медленных к подвижным.',
+      facts: '14 треков · 49 минут',
       releaseDate: '2026-11-01',
       coverUrl: './music/autumn-exe/cover.jpg',
       detailUrl: './music/autumn-exe.html',
@@ -113,6 +119,249 @@ export class MusicAlbumsService {
         { n: 13, title: 'Evening Warmth', duration: '3:19', bpm: 157 },
         { n: 14, title: 'Restless Heart', duration: '4:05', bpm: 162 },
       ],
+      tagline: MusicAlbumsService.LABEL.tagline,
+    },
+    {
+      slug: 'bure-yorage',
+      label: 'Сингл',
+      shortTitle: 'Бүре йөрәге',
+      techTags: 'Rock · Tatar vocal · 168 BPM',
+      title: 'Бүре йөрәге',
+      artist: 'Канатсыз',
+      releaseKind: 'single',
+      imprint: MusicAlbumsService.LABEL.name,
+      projectAlias: 'Qanatsız',
+      projectNote: 'Волк внутри — не метафора, а цена защиты.',
+      artistSlug: 'qanatsiz',
+      description:
+        'Татарский J-rock про волка внутри: его приходится выпустить, чтобы защитить любимую. Спето прямо, без иронии.',
+      facts: '4:19 · татарский J-rock',
+      releaseDate: '2026-11-30',
+      coverUrl: './music/bure-yorage/cover.jpg',
+      detailUrl: './music/bure-yorage.html',
+      embeds: [
+        {
+          provider: 'yandex',
+          label: 'Яндекс Музыка',
+          embedUrl: 'https://music.yandex.ru/iframe/#/album/45100711',
+          href: 'https://music.yandex.ru/album/45100711',
+          height: 280,
+        },
+        {
+          provider: 'spotify',
+          label: 'Spotify',
+          embedUrl: 'https://open.spotify.com/embed/track/2CT0F8GHOGYC0hwtYzcmz7',
+          href: 'https://open.spotify.com/track/2CT0F8GHOGYC0hwtYzcmz7',
+          height: 152,
+        },
+        {
+          provider: 'deezer',
+          label: 'Deezer',
+          embedUrl: 'https://widget.deezer.com/widget/dark/album/1151477171',
+          href: 'https://www.deezer.com/album/1151477171',
+          height: 400,
+        },
+        {
+          provider: 'apple',
+          label: 'Apple Music',
+          embedUrl: 'https://embed.music.apple.com/us/album/6837577217',
+          href: 'https://music.apple.com/us/album/6837577217',
+          height: 400,
+        },
+      ],
+      // В links — витрины, которые не встают плеером на страницу; embeds и links
+      // не дублируют друг друга.
+      links: [
+        { label: 'VK Музыка', href: 'https://vk.ru/audio-2001173766_157173766' },
+        { label: 'Звук', href: 'https://zvuk.com/track/191385412' },
+        { label: 'Amazon Music', href: 'https://music.amazon.co.uk/tracks/B0HSBXYHC2/' },
+        { label: 'Qobuz', href: 'https://www.qobuz.com/ca-en/album/-/hnu6jzmgo5xv7' },
+        { label: 'MTS Music', href: 'https://music.mts.ru/artist/27023327/albums/45100711/158638538' },
+        { label: 'YouTube Music', href: 'https://www.youtube.com/watch?v=B2p7oqmYRFU' },
+        { label: 'Все витрины (band.link)', href: 'https://band.link/BureYorage' },
+      ],
+      tracks: [{ n: 1, title: 'Бүре йөрәге', duration: '4:19', bpm: 168 }],
+      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
+    },
+    {
+      slug: 'har-ken-matur',
+      label: 'Сингл',
+      shortTitle: 'Һәр Көн Матур',
+      techTags: 'Alternative R&B · Tatar vocal · 86 BPM',
+      title: 'Һәр Көн Матур',
+      artist: 'Яз Җиле',
+      releaseKind: 'single',
+      imprint: MusicAlbumsService.LABEL.name,
+      projectAlias: 'Yaz Cile',
+      projectNote: 'Четыре сезона спорят, кто лучше; вывод — плохой погоды нет.',
+      artistSlug: 'yaz-cile',
+      description:
+        'Татарский альт-R&B про четыре сезона: они спорят, чья пора лучше, а спор кончается выводом — плохой погоды не бывает.',
+      facts: '4:16 · татарский альт-R&B',
+      releaseDate: '2026-11-30',
+      coverUrl: './music/har-ken-matur/cover.jpg',
+      detailUrl: './music/har-ken-matur.html',
+      embeds: [
+        {
+          provider: 'yandex',
+          label: 'Яндекс Музыка',
+          embedUrl: 'https://music.yandex.ru/iframe/#/album/45100674',
+          href: 'https://music.yandex.ru/album/45100674',
+          height: 280,
+        },
+        {
+          provider: 'spotify',
+          label: 'Spotify',
+          embedUrl: 'https://open.spotify.com/embed/track/0Jdzmlv9nmpilsmidfvDOr',
+          href: 'https://open.spotify.com/track/0Jdzmlv9nmpilsmidfvDOr',
+          height: 152,
+        },
+        {
+          provider: 'deezer',
+          label: 'Deezer',
+          embedUrl: 'https://widget.deezer.com/widget/dark/album/1151464401',
+          href: 'https://www.deezer.com/album/1151464401',
+          height: 400,
+        },
+        {
+          provider: 'apple',
+          label: 'Apple Music',
+          embedUrl: 'https://embed.music.apple.com/us/album/6837576656',
+          href: 'https://music.apple.com/us/album/6837576656',
+          height: 400,
+        },
+      ],
+      links: [
+        { label: 'VK Музыка', href: 'https://vk.ru/audio-2001173712_157173712' },
+        { label: 'Звук', href: 'https://zvuk.com/track/191385325' },
+        { label: 'Amazon Music', href: 'https://music.amazon.co.uk/tracks/B0HSBTJ81Y/' },
+        { label: 'Qobuz', href: 'https://www.qobuz.com/ca-en/album/-/zxa9skfpvehys' },
+        { label: 'MTS Music', href: 'https://music.mts.ru/artist/27023326/albums/45100674/158638507' },
+        { label: 'YouTube Music', href: 'https://www.youtube.com/watch?v=mRXe8cNdS7U' },
+        { label: 'Все витрины (band.link)', href: 'https://band.link/HarKenMatur' },
+      ],
+      tracks: [{ n: 1, title: 'Һәр Көн Матур', duration: '4:16', bpm: 86 }],
+      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
+    },
+    {
+      slug: 'meng-tapqir-qaytam',
+      label: 'Сингл',
+      shortTitle: 'Мең тапкыр кайтам',
+      techTags: 'Orchestral · Tatar vocal · 76 BPM',
+      title: 'Мең тапкыр кайтам',
+      artist: 'Йорт Кояшы',
+      releaseKind: 'single',
+      imprint: MusicAlbumsService.LABEL.name,
+      projectAlias: 'Yort Qoyaşı',
+      projectNote: 'Тысяча попыток вернуть её — не потому что легко.',
+      artistSlug: 'yort-qoyasy',
+      description:
+        'Татарская оркестровая баллада: герой умеет вернуться во времени, чтобы уберечь её, и возвращается тысячу раз — не потому что легко, а потому что любовь настоящая.',
+      facts: '4:52 · оркестровая баллада',
+      releaseDate: '2026-11-30',
+      coverUrl: './music/meng-tapqir-qaytam/cover.jpg',
+      detailUrl: './music/meng-tapqir-qaytam.html',
+      embeds: [
+        {
+          provider: 'yandex',
+          label: 'Яндекс Музыка',
+          embedUrl: 'https://music.yandex.ru/iframe/#/album/45125459',
+          href: 'https://music.yandex.ru/album/45125459',
+          height: 280,
+        },
+        {
+          provider: 'spotify',
+          label: 'Spotify',
+          embedUrl: 'https://open.spotify.com/embed/track/4iSK20RgGxIC75KrAzacXc',
+          href: 'https://open.spotify.com/track/4iSK20RgGxIC75KrAzacXc',
+          height: 152,
+        },
+        {
+          provider: 'deezer',
+          label: 'Deezer',
+          embedUrl: 'https://widget.deezer.com/widget/dark/album/1153006111',
+          href: 'https://www.deezer.com/album/1153006111',
+          height: 400,
+        },
+        {
+          provider: 'apple',
+          label: 'Apple Music',
+          embedUrl: 'https://embed.music.apple.com/us/album/6838317558',
+          href: 'https://music.apple.com/us/album/6838317558',
+          height: 400,
+        },
+      ],
+      links: [
+        { label: 'VK Музыка', href: 'https://vk.ru/audio-2001268473_157268473' },
+        { label: 'Звук', href: 'https://zvuk.com/track/191502126' },
+        { label: 'Amazon Music', href: 'https://music.amazon.co.uk/tracks/B0HSLTZS22/' },
+        { label: 'Qobuz', href: 'https://www.qobuz.com/ca-en/album/-/oihjxhl8t7kuy' },
+        { label: 'MTS Music', href: 'https://music.mts.ru/artist/27033085/albums/45125459/158703781' },
+        { label: 'YouTube Music', href: 'https://www.youtube.com/watch?v=upYrIiLXzQo' },
+        { label: 'Все витрины (band.link)', href: 'https://band.link/MengTapqirQaytam' },
+      ],
+      tracks: [{ n: 1, title: 'Мең тапкыр кайтам', duration: '4:52', bpm: 76 }],
+      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
+    },
+    {
+      slug: 'bez-da-bar',
+      label: 'Сингл',
+      shortTitle: 'Без дә бар',
+      techTags: 'Dance-pop · Tatar vocal · 122 BPM',
+      title: 'Без дә бар',
+      artist: 'Экран Арты',
+      releaseKind: 'single',
+      imprint: MusicAlbumsService.LABEL.name,
+      projectAlias: 'Ekran Artı',
+      projectNote: 'Поколение, которое живёт онлайн и хочет, чтобы его услышали.',
+      artistSlug: 'ekran-arti',
+      description:
+        'Татарский dance-pop группы Экран Арты: улыбка на экране и непогода внутри, припев-кричалка «мы тоже здесь», который тянут много голосов.',
+      facts: '3:07 · татарский dance-pop',
+      // Дата релиза — 01.12.2026 (§Релиз листа); статус площадки — Live с того же дня.
+      releaseDate: '2026-12-01',
+      coverUrl: './music/bez-da-bar/cover.jpg',
+      detailUrl: './music/bez-da-bar.html',
+      embeds: [
+        {
+          provider: 'yandex',
+          label: 'Яндекс Музыка',
+          embedUrl: 'https://music.yandex.ru/iframe/#/album/45100598',
+          href: 'https://music.yandex.ru/album/45100598',
+          height: 280,
+        },
+        {
+          provider: 'spotify',
+          label: 'Spotify',
+          embedUrl: 'https://open.spotify.com/embed/track/3oPG21U5oCRBLvwiLbI6CS',
+          href: 'https://open.spotify.com/track/3oPG21U5oCRBLvwiLbI6CS',
+          height: 152,
+        },
+        {
+          provider: 'deezer',
+          label: 'Deezer',
+          embedUrl: 'https://widget.deezer.com/widget/dark/album/1151477231',
+          href: 'https://www.deezer.com/album/1151477231',
+          height: 400,
+        },
+        {
+          provider: 'apple',
+          label: 'Apple Music',
+          embedUrl: 'https://embed.music.apple.com/us/album/6837577365',
+          href: 'https://music.apple.com/us/album/6837577365',
+          height: 400,
+        },
+      ],
+      // Звук и Qobuz на 01.12 адреса не принесены — как появятся, лягут сюда же.
+      links: [
+        { label: 'VK Музыка', href: 'https://vk.ru/audio-2001173812_157173812_3ba1aa915747de3db5' },
+        { label: 'Amazon Music', href: 'https://music.amazon.co.uk/tracks/B0HSBNZPYQ/' },
+        { label: 'MTS Music', href: 'https://music.mts.ru/artist/27023323/albums/45100598/158638426' },
+        { label: 'YouTube Music', href: 'https://www.youtube.com/watch?v=qhwJXhOpKGQ' },
+        { label: 'Все витрины (band.link)', href: 'https://band.link/BezDaBar' },
+      ],
+      tracks: [{ n: 1, title: 'Без дә бар', duration: '3:07', bpm: 122 }],
+      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
     },
   ];
 
