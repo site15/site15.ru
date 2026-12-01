@@ -3,21 +3,21 @@
  *
  * Some visitors (notably from Russia) cannot reach YouTube. On first visit
  * we probe YouTube and mount either the YouTube or the Rutube player. The
- * user can always override the choice by clicking a platform chip — the
+ * user can always override the choice by clicking a platform chip - the
  * manual selection is persisted in localStorage for the next visits.
  */
 (function () {
     'use strict';
 
     // YouTube в России троттлится, но Google-домены (ytimg.com) часто остаются
-    // доступны, поэтому проверять нужно именно youtube.com — грузим служебный
+    // доступны, поэтому проверять нужно именно youtube.com - грузим служебный
     // iframe с реальным embed-URL и ждём события load. Если за время таймаута
-    // iframe не загрузился (Roskomnadzor-троттлинг/DNS-block) — считаем,
+    // iframe не загрузился (Roskomnadzor-троттлинг/DNS-block) - считаем,
     // что YouTube недоступен и переходим на Rutube.
     var PROBE_TIMEOUT_MS = 3500;
     var STORAGE_PREFIX = 'site15:video:';
     var PROVIDER_LABELS = { youtube: 'YouTube', rutube: 'Rutube', vk: 'VK Видео' };
-    // Как в form.js: на локальном хостинге сервер на 3000 порту, иначе — прод.
+    // Как в form.js: на локальном хостинге сервер на 3000 порту, иначе - прод.
     var API_BASE = window.location.href.indexOf('localhost') !== -1
         ? 'http://localhost:3000/api'
         : 'https://site15.ru/api';
@@ -88,7 +88,7 @@
             frame.style.cssText =
                 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;border:0;visibility:hidden;';
             frame.onload = function () {
-                // `load` срабатывает и на error-page — поэтому дополнительно
+                // `load` срабатывает и на error-page - поэтому дополнительно
                 // пробуем прочитать contentWindow (бросит XSS в нормальном
                 // случае, но при сетевой ошибке вернётся пустой about:blank).
                 try {
@@ -183,7 +183,7 @@
             } else if (provider === 'youtube') {
                 text = 'Играет YouTube (авто)';
             } else {
-                text = 'YouTube недоступен — играет Rutube';
+                text = 'YouTube недоступен - играет Rutube';
             }
             badge.textContent = text;
             badge.classList.remove('hidden', 'bg-neo-yellow', 'bg-neo-green', 'bg-neo-purple');
@@ -240,7 +240,7 @@
 
     // Актуальные id-шники читаем из DOM в момент события: после switchVideo
     // атрибуты контейнера меняются, и «устаревшие» обработчики становятся
-    // безвредны — они отработают с теми же данными, что и новые.
+    // безвредны - они отработают с теми же данными, что и новые.
     function currentIds(card) {
         var container = card.querySelector('[data-youtube-id][data-rutube-id]');
         return {
@@ -253,7 +253,7 @@
     function bindCardControls(card) {
         Array.prototype.forEach.call(card.querySelectorAll('[data-video-platform]'), function (el) {
             el.addEventListener('click', function (ev) {
-                // Ctrl/Cmd/Shift/Alt/average-click — штатное поведение браузера
+                // Ctrl/Cmd/Shift/Alt/average-click - штатное поведение браузера
                 // (открыть в новой вкладке), ничего не делаем.
                 if (ev.defaultPrevented) return;
                 if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
@@ -295,9 +295,9 @@
     }
 
     /**
-   * Ключ истории метрики для чипа площадки — тот же формат, что пишет бэкенд
+   * Ключ истории метрики для чипа площадки - тот же формат, что пишет бэкенд
    * (video-stats.service.ts: level2 = `provider:videoId`, level3 = `views|likes`).
-   * Главная метрика чипа — просмотры, по ним и рисуем тренд.
+   * Главная метрика чипа - просмотры, по ним и рисуем тренд.
    */
     function videoTrendKey(provider, ids) {
         var videoId = provider === 'youtube' ? ids.youtubeId
@@ -322,8 +322,8 @@
     /**
    * Просмотры/лайки берутся с нашего бэкенда (/api/landing/video-stats):
    * он ходит к площадкам сервер-side (CORS не даёт напрямую), кэширует в БД
-   * на час (чтобы не словить бан) и пишет историю — тренд по видео.
-   * Если данных нет — показываем 0, чтобы чипы не выглядели пустыми.
+   * на час (чтобы не словить бан) и пишет историю - тренд по видео.
+   * Если данных нет - показываем 0, чтобы чипы не выглядели пустыми.
    */
     function loadVideoStats(card, ids, gen) {
         var params = [];
@@ -342,7 +342,7 @@
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (data) {
                 if (!data) data = {};
-                // Пока летел запрос, видео могли переключить — не рисуем чужие счётчики.
+                // Пока летел запрос, видео могли переключить - не рисуем чужие счётчики.
                 if (gen !== undefined && card._videoGen !== gen) return;
                 Object.keys(slots).forEach(function (provider) {
                     var stats = data[provider] || {};
@@ -354,7 +354,7 @@
                 });
             })
             .catch(function () {
-                // Бэкенд недоступен — всё равно показываем нули.
+                // Бэкенд недоступен - всё равно показываем нули.
                 Object.keys(slots).forEach(function (provider) {
                     slots[provider].textContent = '\u00B7 0 \uD83D\uDC41\uFE0F 0 \uD83D\uDC4D';
                     slots[provider].classList.remove('hidden');
@@ -388,7 +388,7 @@
         renderState(card, card._videoState, ids);
 
         probeYouTubeOnce(ids.youtubeId).then(function (youtubeOk) {
-            // Если карточку уже переинициализировали (switchVideo) — не трогаем.
+            // Если карточку уже переинициализировали (switchVideo) - не трогаем.
             if (card._videoGen !== myGen) return;
             // Пользователь мог успеть нажать чип пока шло пробирование.
             if (card._videoState && card._videoState.source === 'manual') return;

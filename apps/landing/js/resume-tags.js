@@ -140,7 +140,7 @@
       // If URL already contains hash, use it as-is; otherwise append target as hash
       const finalUrl = item.url.includes('#') ? item.url : item.url + (item.target ? '#' + item.target : '');
 
-      // Same page — just scroll
+      // Same page - just scroll
       if (window.location.pathname === new URL(finalUrl, window.location.origin).pathname) {
         const hash = finalUrl.split('#')[1];
         if (hash) {
@@ -190,7 +190,7 @@
     const hash = window.location.hash.slice(1);
     if (!hash) return;
 
-    // Handle #tag-TAGNAME hash — auto-open tag modal
+    // Handle #tag-TAGNAME hash - auto-open tag modal
     if (hash.startsWith('tag-')) {
       const tagName = decodeURIComponent(hash.slice(4));
       const tag = TAG_DATA.find((t) => t.name === tagName);

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Запасные значения: с ними страница рисуется сразу, до всякого ответа бэкенда.
   // Ответ API накладывается поверх этого объекта (mergeStatsObjects), поэтому здесь
-  // должны жить реальные числа площадок, а не нули — иначе при недоступном бэкенде
+  // должны жить реальные числа площадок, а не нули - иначе при недоступном бэкенде
   // плашки показывают «0 звезд» вместо правдоподобных значений.
   const FALLBACK_ALL_STATS = {
     githubStats: {
@@ -165,8 +165,8 @@ document.addEventListener('DOMContentLoaded', function () {
   let allStats = mergeStatsObjects(FALLBACK_ALL_STATS, {});
 
   /**
-   * Сколько ждём /api/landing/stats. Больше — уже «сервер висит», а не «данные едут»:
-   * бэкенд отвечает на чтения лендинга за секунды, остальное — недоступная БД.
+   * Сколько ждём /api/landing/stats. Больше - уже «сервер висит», а не «данные едут»:
+   * бэкенд отвечает на чтения лендинга за секунды, остальное - недоступная БД.
    */
   const STATS_FETCH_TIMEOUT_MS = 8000;
 
@@ -191,8 +191,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     } finally {
       // Часть плашек перерисовывается через innerHTML/textContent, вместе с
-      // содержимым затираются и тренд-круглешки — ставим их заново (история уже
-      // в кэше stats-trend, поэтому повторных запросов не будет). В finally —
+      // содержимым затираются и тренд-круглешки - ставим их заново (история уже
+      // в кэше stats-trend, поэтому повторных запросов не будет). В finally -
       // чтобы бейджи вернулись, даже если один из апдейеров упал на данных.
       if (window.statsTrend && typeof window.statsTrend.init === 'function') {
         window.statsTrend.init(document);
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // Первую отрисовку делаем сразу из запасных значений — так плашки показаны
+  // Первую отрисовку делаем сразу из запасных значений - так плашки показаны
   // всегда, независимо от того, дождёмся мы ответа бэкенда или нет.
   updateHtml();
 
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ? 'http://localhost:3000/api/landing/stats'
     : 'https://site15.ru/api/landing/stats';
 
-  // fetchJsonWithTimeout не бросает: любая неудача — это null.
+  // fetchJsonWithTimeout не бросает: любая неудача - это null.
   fetchJsonWithTimeout(statsUrl, STATS_FETCH_TIMEOUT_MS).then((data) => {
     const incoming = data && data.allStats;
     if (!incoming) {

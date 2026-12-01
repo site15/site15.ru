@@ -33,7 +33,7 @@ window.TAG_DATA = [
       { text: 'AI-платформа Aimilo: типобезопасная fullstack-разработка', url: '/projects/aimilo.html', type: 'проект' },
       { text: 'Миграция legacy JavaScript-кода на TypeScript с сохранением совместимости', exp: 'exp-ilink' },
       {
-        text: 'Перевод части работы с БД с TypeORM на Prisma — обнаружение и исправление проблем благодаря типобезопасности',
+        text: 'Перевод части работы с БД с TypeORM на Prisma - обнаружение и исправление проблем благодаря типобезопасности',
         exp: 'exp-joyvoo',
       },
       { text: 'Игровая платформа: modular monolith, code generation, E2E-тесты', exp: 'exp-gaming' },
@@ -81,13 +81,13 @@ window.TAG_DATA = [
       },
       { text: 'AI-платформа Aimilo: PostgreSQL + Prisma ORM', url: '/projects/aimilo.html', type: 'проект' },
       {
-        text: 'Оптимизация транзакций, блокировок, connection pool и индексов — увеличение нагрузки в ~350×',
+        text: 'Оптимизация транзакций, блокировок, connection pool и индексов - увеличение нагрузки в ~350×',
         exp: 'exp-joyvoo',
       },
       { text: 'Миграции БД, воспроизводимый deployment-процесс', exp: 'exp-ilink' },
       { text: 'Криптовалютная биржа: проектирование и оптимизация структуры БД', exp: 'exp-tutu' },
       { text: 'Сложная бизнес-логика в хранимых процедурах (Oracle PL/SQL)', exp: 'exp-komtek' },
-      { text: 'Ранний опыт: ЦТМ — PHP/PostgreSQL для нефтяных организаций', exp: 'exp-ctm' },
+      { text: 'Ранний опыт: ЦТМ - PHP/PostgreSQL для нефтяных организаций', exp: 'exp-ctm' },
       {
         text: 'RAG-система: PostgreSQL + pgvector для векторного поиска',
         url: '/projects/rag-system.html',
@@ -113,7 +113,7 @@ window.TAG_DATA = [
       { text: 'Криптовалютная биржа: frontend на Angular, dependency injection и мультипровайдинг', exp: 'exp-tutu' },
       { text: 'Разработка frontend-модулей веб-сервиса подбора персонала', exp: 'exp-pomogatel' },
       { text: 'Разработка frontend для медицинских информационных систем', exp: 'exp-komtek' },
-      { text: 'Ранний опыт: фриланс — backend на Django, frontend на Angular', exp: 'exp-freelance3' },
+      { text: 'Ранний опыт: фриланс - backend на Django, frontend на Angular', exp: 'exp-freelance3' },
       {
         text: 'ngx-dynamic-form-builder: динамические формы с валидациями (118 звёзд)',
         url: '/projects/ngx-dynamic-form-builder.html',
@@ -374,7 +374,7 @@ window.TAG_DATA = [
     color: 'neo-yellow',
     items: [
       {
-        text: 'Криптовалютная платёжная платформа: BTC, DOGE, ETH, TRON — архитектура из 7 сервисов',
+        text: 'Криптовалютная платёжная платформа: BTC, DOGE, ETH, TRON - архитектура из 7 сервисов',
         exp: 'exp-ilink',
       },
       { text: 'Электронная биржа криптовалют с собственной блокчейн-инфраструктурой', exp: 'exp-tutu' },
@@ -589,42 +589,42 @@ window.TAG_DATA = [
         target: 'open-source-community',
       },
       {
-        text: 'NestJS RU — крупнейшее русскоязычное сообщество по NestJS',
+        text: 'NestJS RU - крупнейшее русскоязычное сообщество по NestJS',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
       {
-        text: 'NestJS Basic, NestJS Random — дополнительные сообщества по NestJS',
+        text: 'NestJS Basic, NestJS Random - дополнительные сообщества по NestJS',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
       {
-        text: 'Prisma RU — сообщество по ORM Prisma',
+        text: 'Prisma RU - сообщество по ORM Prisma',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
       {
-        text: 'TypeORM RU — сообщество по ORM TypeORM',
+        text: 'TypeORM RU - сообщество по ORM TypeORM',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
       {
-        text: 'NestJS Jobs — доска объявлений для NestJS-разработчиков',
+        text: 'NestJS Jobs - доска объявлений для NestJS-разработчиков',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
       {
-        text: 'NX Dev RU — сообщество по NX Monorepo',
+        text: 'NX Dev RU - сообщество по NX Monorepo',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
       {
-        text: 'Angular Universal RU — сообщество по Angular SSR',
+        text: 'Angular Universal RU - сообщество по Angular SSR',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
       {
-        text: 'Kaufman Log — канал-дневник Fullstack-разработчика',
+        text: 'Kaufman Log - канал-дневник Fullstack-разработчика',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
@@ -653,11 +653,11 @@ window.TAG_DATA = [
     color: 'neo-orange',
     items: [
       {
-        text: 'Dev.to — технические статьи и руководства на английском',
+        text: 'Dev.to - технические статьи и руководства на английском',
         url: '/#open-source-community',
         target: 'open-source-community',
       },
-      { text: 'Habr — 28 статей на русском языке', url: '/#open-source-community', target: 'open-source-community' },
+      { text: 'Habr - 28 статей на русском языке', url: '/#open-source-community', target: 'open-source-community' },
     ],
   },
   {
@@ -837,7 +837,7 @@ window.TAG_DATA = [
       { text: 'Криптовалютная биржа ТУТУ.ТВ: GitLab CI/CD + Kubernetes', exp: 'exp-tutu' },
       { text: 'Веб-платформы: CI/CD через GitLab в Kubernetes', exp: 'exp-highload' },
       { text: 'Joyvoo: автоматический deployment через GitLab CI/CD', exp: 'exp-joyvoo' },
-      { text: 'Ранний опыт: ЦТМ — Git, GitLab CI/CD', exp: 'exp-ctm' },
+      { text: 'Ранний опыт: ЦТМ - Git, GitLab CI/CD', exp: 'exp-ctm' },
     ],
   },
 ];

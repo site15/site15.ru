@@ -47,10 +47,10 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Context and Duration -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="clock" class="w-6 h-6 text-neo-pink"></i> Контекст и длительность работы</h2>
-                                <p class="mb-4">Проект <strong>Rucken</strong> не имел чёткой даты начала и конца — он развивался <strong>параллельно с реальной работой</strong>.</p>
+                                <p class="mb-4">Проект <strong>Rucken</strong> не имел чёткой даты начала и конца - он развивался <strong>параллельно с реальной работой</strong>.</p>
                                 <p class="mb-4">В общей сложности:</p>
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
-                                    <li>активная разработка заняла <strong>примерно 2–3 года</strong>,</li>
+                                    <li>активная разработка заняла <strong>примерно 2-3 года</strong>,</li>
                                     <li>существовало <strong>несколько итераций и версий</strong>,</li>
                                     <li>часть истории коммитов не сохранилась, так как решения переезжали между проектами и репозиториями.</li>
                                 </ul>
@@ -121,7 +121,7 @@ window.openProjectDetailsModal = function (id) {
                                     <li>генератор при повторном запуске:</li>
                                     <ul class="list-disc pl-6 mb-2 ml-6 space-y-1">
                                         <li>сканирует существующие файлы,</li>
-                                        <li>если находит <strong>маркер ручной модификации</strong> — файл не трогает,</li>
+                                        <li>если находит <strong>маркер ручной модификации</strong> - файл не трогает,</li>
                                     </ul>
                                     <li>маркер явно показывает:</li>
                                     <ul class="list-disc pl-6 mb-2 ml-6 space-y-1">
@@ -157,9 +157,9 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Key Conclusions -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="brain" class="w-6 h-6 text-neo-purple"></i> Главные выводы по генерации</h2>
-                                <p class="mb-4">После 2–3 лет работы с этим подходом я пришёл к важным выводам:</p>
+                                <p class="mb-4">После 2-3 лет работы с этим подходом я пришёл к важным выводам:</p>
 
-                                <h3 class="text-xl font-bold mb-3 mt-4">✔️ Генерация кода — это хорошо, когда:</h3>
+                                <h3 class="text-xl font-bold mb-3 mt-4">✔️ Генерация кода - это хорошо, когда:</h3>
                                 <ul class="list-disc pl-6 mb-6 space-y-2">
                                     <li>нужно <strong>быстро создать много однотипного кода</strong>,</li>
                                     <li>проект находится в фазе активного роста,</li>
@@ -210,9 +210,9 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Final Result -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="file-text" class="w-6 h-6 text-neo-blue"></i> Финальный итог</h2>
-                                <p class="mb-6"><strong>Rucken</strong> — это:</p>
+                                <p class="mb-6"><strong>Rucken</strong> - это:</p>
                                 <ul class="list-disc pl-6 mb-6 space-y-2">
-                                    <li>2–3 года инженерной практики,</li>
+                                    <li>2-3 года инженерной практики,</li>
                                     <li>десятки архитектурных решений,</li>
                                     <li>реальные ошибки и реальные выводы,</li>
                                     <li>опыт, который невозможно получить из теории.</li>
@@ -248,7 +248,7 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Overall Idea -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="target" class="w-6 h-6 text-neo-blue"></i> Общая идея</h2>
-                                <p class="mb-4"><strong>KaufmanBot</strong> — исследовательский и архитектурный проект, цель которого была:</p>
+                                <p class="mb-4"><strong>KaufmanBot</strong> - исследовательский и архитектурный проект, цель которого была:</p>
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
                                     <li>изучить и продемонстрировать <strong>мультипровайдинг в NestJS</strong></li>
                                     <li>построить <strong>плагинную архитектуру</strong> для Telegram-бота</li>
@@ -259,7 +259,7 @@ window.openProjectDetailsModal = function (id) {
 
                             <!-- Key Architectural Idea -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
-                                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="layers-3" class="w-6 h-6 text-neo-green"></i> Ключевая архитектурная идея — мультипровайдинг</h2>
+                                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="layers-3" class="w-6 h-6 text-neo-green"></i> Ключевая архитектурная идея - мультипровайдинг</h2>
                                 <p class="mb-4">Я привык к мультипровайдингу в Angular и хотел получить аналогичное поведение в NestJS.<br>Так как NestJS не поддерживает это из коробки, я написал отдельную библиотеку:</p>
                                 <p class="mb-4 font-mono text-sm bg-gray-100 p-3"><a href="https://github.com/EndyKaufman/nestjs-custom-injector" target="_blank" class="text-neo-black font-bold underline">nestjs-custom-injector</a></p>
                                 <p class="mb-4">Что она даёт:</p>
@@ -288,36 +288,36 @@ window.openProjectDetailsModal = function (id) {
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="code" class="w-6 h-6 text-neo-yellow"></i> Примеры плагинов (сжато)</h2>
 
                                 <h3 class="text-xl font-bold mb-3 mt-4">Системные плагины</h3>
-                                <p class="mb-2"><strong>Отладка</strong> — управление debug-режимом<br>
+                                <p class="mb-2"><strong>Отладка</strong> - управление debug-режимом<br>
                                 Команды: debug on/off/state/help, отладка включить/выключить<br>
                                 Поддержка RU / EN и синонимов</p>
 
-                                <p class="mb-2"><strong>Короткие команды</strong> — сокращённые алиасы для длинных команд<br>
+                                <p class="mb-2"><strong>Короткие команды</strong> - сокращённые алиасы для длинных команд<br>
                                 Команды: scmd state/help, кмд состояние/помощь</p>
 
-                                <p class="mb-2"><strong>Работа в группах</strong> — поддержка сценариев в групповых чатах<br>
+                                <p class="mb-2"><strong>Работа в группах</strong> - поддержка сценариев в групповых чатах<br>
                                 Команды: groups help/meet, группы помощь/знакомство</p>
 
-                                <p class="mb-4"><strong>Переключение языка</strong> — управление локалью пользователя<br>
+                                <p class="mb-4"><strong>Переключение языка</strong> - управление локалью пользователя<br>
                                 Команды: my locale, change locale to ru, мой язык</p>
 
                                 <h3 class="text-xl font-bold mb-3">Пользовательские и групповые плагины</h3>
-                                <p class="mb-2"><strong>Конвертер валют</strong> — конвертация валют с контекстом<br>
+                                <p class="mb-2"><strong>Конвертер валют</strong> - конвертация валют с контекстом<br>
                                 Команды: convert 1 usd to eur, ещё / дальше</p>
 
-                                <p class="mb-2"><strong>Генератор фактов</strong> — случайные факты с продолжением<br>
+                                <p class="mb-2"><strong>Генератор фактов</strong> - случайные факты с продолжением<br>
                                 Команды: get fact(s), дай факт(ы), ещё / дальше</p>
 
-                                <p class="mb-2"><strong>Генератор цитат</strong> — случайные цитаты<br>
+                                <p class="mb-2"><strong>Генератор цитат</strong> - случайные цитаты<br>
                                 Команды: get quote(s), дай цитату, ещё / дальше</p>
 
-                                <p class="mb-2"><strong>Генератор шуток</strong> — случайные шутки<br>
+                                <p class="mb-2"><strong>Генератор шуток</strong> - случайные шутки<br>
                                 Команды: get joke(s), пошути, рассмеши, ещё / дальше</p>
 
-                                <p class="mb-2"><strong>Первое знакомство</strong> — многошаговый сценарий с сохранением состояния<br>
+                                <p class="mb-2"><strong>Первое знакомство</strong> - многошаговый сценарий с сохранением состояния<br>
                                 Команды: meet start/reset/help, знакомство начать</p>
 
-                                <p class="mb-4"><strong>Демо-заказ такси</strong> — пошаговый сценарий с несколькими экранами<br>
+                                <p class="mb-4"><strong>Демо-заказ такси</strong> - пошаговый сценарий с несколькими экранами<br>
                                 Команды: get taxi, дай такси</p>
                             </article>
 
@@ -489,7 +489,7 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Conclusion -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-neo-yellow"></i> Итог</h2>
-                                <p class="mb-4"><strong>KaufmanBot</strong> — это:</p>
+                                <p class="mb-4"><strong>KaufmanBot</strong> - это:</p>
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
                                     <li>архитектурный эксперимент</li>
                                     <li>демонстрация расширения DI NestJS</li>
@@ -513,7 +513,7 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Introduction -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="target" class="w-6 h-6 text-neo-blue"></i> Моя fullstack-платформа для NestJS</h2>
-                                <p class="mb-4"><strong>NestJS-mod</strong> — это мой инженерный проект и активная платформа для разработки backend- и fullstack-приложений на NestJS.</p>
+                                <p class="mb-4"><strong>NestJS-mod</strong> - это мой инженерный проект и активная платформа для разработки backend- и fullstack-приложений на NestJS.</p>
                                 <p class="mb-4">Это не эксперимент и не учебная библиотека, а живой инструмент, который я использую как в личных проектах, так и на работе. Проект решает проблему разрозненной архитектуры, хаотичных подходов в разных командах и высоких затрат на масштабирование приложений.</p>
                                 <p class="mb-4">NestJS-mod подходит для продуктовых и B2B-команд, где важны единый подход, воспроизводимое качество и предсказуемость архитектурных решений.</p>
                             </article>
@@ -534,14 +534,14 @@ window.openProjectDetailsModal = function (id) {
                             <!-- How the Project Was Born -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="lightbulb" class="w-6 h-6 text-neo-yellow"></i> Как появился проект</h2>
-                                <p class="mb-4">Я всегда старался строить общие архитектурные решения на базе существующих возможностей фреймворков. Но столкнувшись с ограничениями DI в NestJS, я создал кастомную реализацию подключения провайдеров. Параллельно я работал в команде, где писали платформенные решения — обёртки над NestJS и Node.js библиотеками, решающие проблемы разношерстного кода в проектах и командах организации.</p>
+                                <p class="mb-4">Я всегда старался строить общие архитектурные решения на базе существующих возможностей фреймворков. Но столкнувшись с ограничениями DI в NestJS, я создал кастомную реализацию подключения провайдеров. Параллельно я работал в команде, где писали платформенные решения - обёртки над NestJS и Node.js библиотеками, решающие проблемы разношерстного кода в проектах и командах организации.</p>
                                 <p class="mb-4">Там я увидел, какие задачи реально решают такие платформы:</p>
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
                                     <li>единый способ подключения env и конфигураций для модулей</li>
                                     <li>стандартизация архитектуры и снижение хаоса между проектами</li>
                                     <li>автоматическая генерация документации по структуре проекта через декораторы</li>
                                 </ul>
-                                <p class="mb-4">Имея многолетний опыт проектирования NestJS-приложений, я видел, что подобную платформу можно реализовать иначе — проще, гибче и ближе к реальной разработке. Так и родился <strong>NestJS-mod</strong>.</p>
+                                <p class="mb-4">Имея многолетний опыт проектирования NestJS-приложений, я видел, что подобную платформу можно реализовать иначе - проще, гибче и ближе к реальной разработке. Так и родился <strong>NestJS-mod</strong>.</p>
                             </article>
 
                             <!-- Development Approach -->
@@ -554,7 +554,7 @@ window.openProjectDetailsModal = function (id) {
                                     <li>безопасный рефакторинг возможен в любой момент</li>
                                     <li>развитие идёт по мере появления реальной потребности</li>
                                 </ul>
-                                <p class="mb-4">Проект — практический инструмент, а не эталон «красивого» кода.</p>
+                                <p class="mb-4">Проект - практический инструмент, а не эталон «красивого» кода.</p>
                             </article>
 
                             <!-- Architectural Core -->
@@ -580,7 +580,7 @@ window.openProjectDetailsModal = function (id) {
                                     <li>Интеграции с логированием, health-checks и markdown-отчётами</li>
                                     <li>Production-ready подход «из коробки»</li>
                                 </ul>
-                                <p class="mb-4">По сути, NestJS-mod — это полноценная fullstack-платформа, концептуально близкая к моему прежнему проекту Rucken, но с другим подходом к реализации.</p>
+                                <p class="mb-4">По сути, NestJS-mod - это полноценная fullstack-платформа, концептуально близкая к моему прежнему проекту Rucken, но с другим подходом к реализации.</p>
                             </article>
 
                             <!-- Migrations and Databases -->
@@ -604,15 +604,15 @@ window.openProjectDetailsModal = function (id) {
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="package" class="w-6 h-6 text-neo-yellow"></i> Экосистема</h2>
 
                                 <h3 class="text-xl font-bold mb-3 mt-4">Core</h3>
-                                <p class="mb-2"><strong>nestjs-mod</strong> — ядро и архитектурные утилиты</p>
+                                <p class="mb-2"><strong>nestjs-mod</strong> - ядро и архитектурные утилиты</p>
 
                                 <h3 class="text-xl font-bold mb-3">Contrib</h3>
-                                <p class="mb-2"><strong>nestjs-mod-contrib</strong> — дополнительные библиотеки, создаваемые по необходимости</p>
+                                <p class="mb-2"><strong>nestjs-mod-contrib</strong> - дополнительные библиотеки, создаваемые по необходимости</p>
 
                                 <h3 class="text-xl font-bold mb-3">Шаблоны</h3>
-                                <p class="mb-2"><strong>nestjs-mod-fullstack</strong> — production-ready fullstack boilerplate (NestJS + Angular)</p>
-                                <p class="mb-2"><strong>nestjs-mod-sso</strong> — пример SSO и webhook-интеграций</p>
-                                <p class="mb-4"><strong>nestjs-mod-example</strong> — демонстрационное приложение</p>
+                                <p class="mb-2"><strong>nestjs-mod-fullstack</strong> - production-ready fullstack boilerplate (NestJS + Angular)</p>
+                                <p class="mb-2"><strong>nestjs-mod-sso</strong> - пример SSO и webhook-интеграций</p>
+                                <p class="mb-4"><strong>nestjs-mod-example</strong> - демонстрационное приложение</p>
                             </article>
 
                             <!-- Practical Application -->
@@ -636,13 +636,13 @@ window.openProjectDetailsModal = function (id) {
                                     <li>консольная утилита для работы с платформой</li>
                                     <li>генераторы frontend-кода</li>
                                 </ul>
-                                <p class="mb-4">NestJS-mod — это мой основной долгоживущий pet-проект.</p>
+                                <p class="mb-4">NestJS-mod - это мой основной долгоживущий pet-проект.</p>
                             </article>
 
                             <!-- Conclusion -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-neo-green"></i> Итог</h2>
-                                <p class="mb-4"><strong>NestJS-mod</strong> — это не просто обёртка над NestJS и не учебная библиотека.</p>
+                                <p class="mb-4"><strong>NestJS-mod</strong> - это не просто обёртка над NestJS и не учебная библиотека.</p>
                                 <p class="mb-4">Это практическая, активно используемая платформа, отражающая мой подход к архитектуре:</p>
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
                                     <li>прагматично</li>
@@ -665,7 +665,7 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Introduction -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="target" class="w-6 h-6 text-neo-blue"></i> Короткое описание</h2>
-                                <p class="mb-4"><strong>ngx-dynamic-form-builder</strong> — это моя <strong>библиотека для Angular</strong>, созданная для динамического построения форм. Она позволяет генерировать структуры FormGroup на основе классов и метаданных, используя Angular FormBuilder вместе с class-transformer и class-validator. Поддерживаются мультиязычные сообщения об ошибках.</p>
+                                <p class="mb-4"><strong>ngx-dynamic-form-builder</strong> - это моя <strong>библиотека для Angular</strong>, созданная для динамического построения форм. Она позволяет генерировать структуры FormGroup на основе классов и метаданных, используя Angular FormBuilder вместе с class-transformer и class-validator. Поддерживаются мультиязычные сообщения об ошибках.</p>
                                 <p class="mb-4">Библиотека обеспечивает типобезопасное создание динамических форм на основе классов с декораторами, поддержку валидаций и мультиязычных сообщений.</p>
                                 <p class="mb-4">Ссылка на репозиторий: <a href="https://github.com/EndyKaufman/ngx-dynamic-form-builder" target="_blank" class="text-blue-600 underline">https://github.com/EndyKaufman/ngx-dynamic-form-builder</a></p>
                             </article>
@@ -673,7 +673,7 @@ window.openProjectDetailsModal = function (id) {
                             <!-- Package Info -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="package" class="w-6 h-6 text-neo-green"></i> Пакет на npm</h2>
-                                <p class="mb-4"><strong>ngx-dynamic-form-builder</strong>, версия 2.4.1 с поддержкой Angular 12–14.</p>
+                                <p class="mb-4"><strong>ngx-dynamic-form-builder</strong>, версия 2.4.1 с поддержкой Angular 12-14.</p>
                             </article>
 
                             <!-- Creation History -->
@@ -767,13 +767,13 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="calendar" class="w-6 h-6 text-neo-purple"></i> Этапы разработки библиотеки</h2>
                                 <ul class="list-disc pl-6 space-y-2">
-                                    <li><strong>2018</strong> — начальный функционал (v0.x)<br>
+                                    <li><strong>2018</strong> - начальный функционал (v0.x)<br>
                                     Генератор форм без жёсткой привязки к Angular 9+, базовая поддержка class-transformer и валидаций.</li>
-                                    <li><strong>2019–2021</strong> — развитие API<br>
+                                    <li><strong>2019-2021</strong> - развитие API<br>
                                     Улучшение поддержки валидаций и вложенных структур.</li>
-                                    <li><strong>2022</strong> — крупное переписывание API (v2.0)<br>
+                                    <li><strong>2022</strong> - крупное переписывание API (v2.0)<br>
                                     Полностью переписанный код, частичная обратная совместимость, строгий контроль @Expose/@Exclude.</li>
-                                    <li><strong>2023</strong> — стабильная версия 2.4.1<br>
+                                    <li><strong>2023</strong> - стабильная версия 2.4.1<br>
                                     Поддержка Angular 16 и Nx16, интеграция тестов, улучшения обработки ошибок.</li>
                                 </ul>
                             </article>
@@ -792,32 +792,32 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                                         <tbody class="bg-white divide-y divide-gray-200">
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Инициализация библиотеки</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~1–2 месяца</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~1-2 месяца</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">MVP динамических форм</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~3–4 месяца</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~3-4 месяца</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Интеграция class-transformer / class-validator</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~2–3 месяца</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~2-3 месяца</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Полный рефакторинг под Angular 13+</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~3–4 месяца</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~3-4 месяца</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Поддержка i18n и мультиязка</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~1–2 месяца</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~1-2 месяца</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Рефакторинг и тестирование</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~2–3 месяца</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">~2-3 месяца</td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
-                                <p class="mb-4">В сумме: <strong>около 12–18 месяцев активной разработки</strong>, включая major-рефакторинг и интеграцию типов/валидаций.</p>
+                                <p class="mb-4">В сумме: <strong>около 12-18 месяцев активной разработки</strong>, включая major-рефакторинг и интеграцию типов/валидаций.</p>
                             </article>
 
                             <!-- Current Usage -->
@@ -844,7 +844,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                             <!-- Conclusion -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-neo-pink"></i> Итог</h2>
-                                <p class="mb-4"><strong>ngx-dynamic-form-builder</strong> — моя библиотека для Angular, обеспечивающая <strong>типобезопасное создание динамических форм на основе классов с декораторами</strong>, поддержку валидаций и мультиязычных сообщений.</p>
+                                <p class="mb-4"><strong>ngx-dynamic-form-builder</strong> - моя библиотека для Angular, обеспечивающая <strong>типобезопасное создание динамических форм на основе классов с декораторами</strong>, поддержку валидаций и мультиязычных сообщений.</p>
                                 <p class="mb-4">Она выделяется своей модельно-ориентированной архитектурой и тесной интеграцией с серверными DTO, упрощая жизнь фронтенд-разработчику.</p>
                             </article>
                         </div>
@@ -854,7 +854,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
     // Special content for nest-permissions-seed project
     projectDetailsContent.innerHTML = `
                     <div class="prose max-w-none">
-                        <h1 class="text-4xl font-black uppercase mb-6 text-pink-700">\`nest-permissions-seed\` — шаблон (бойлерплейт) проекта на NestJS</h1>
+                        <h1 class="text-4xl font-black uppercase mb-6 text-pink-700">\`nest-permissions-seed\` - шаблон (бойлерплейт) проекта на NestJS</h1>
 
                         <div class="space-y-6">
                             <!-- Context -->
@@ -872,13 +872,13 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
 
                                 <p class="mb-4">Я искал информацию в интернете и собрал <strong>шаблонный проект (бойлерплейт)</strong>, который начал использовать, чтобы показывать, <strong>как нужно писать на NestJS</strong>.</p>
 
-                                <p class="mb-4">Сейчас эти все практики не актуальны, мои подходы поменялись, но проект всё ещё полезен для новичков, так как демонстрирует <strong>основы NestJS без переусложнений</strong> — всё сделано в лоб.</p>
+                                <p class="mb-4">Сейчас эти все практики не актуальны, мои подходы поменялись, но проект всё ещё полезен для новичков, так как демонстрирует <strong>основы NestJS без переусложнений</strong> - всё сделано в лоб.</p>
                             </article>
 
                             <!-- Purpose -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="flag" class="w-6 h-6 text-neo-green"></i> Назначение проекта</h2>
-                                <p class="mb-4"><code>nest-permissions-seed</code> — это <strong>демо-шаблон / boilerplate</strong>:</p>
+                                <p class="mb-4"><code>nest-permissions-seed</code> - это <strong>демо-шаблон / boilerplate</strong>:</p>
 
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
                                     <li>Показывает базовую архитектуру <strong>NestJS приложения</strong></li>
@@ -898,18 +898,18 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                                 <p class="mb-4">Проект минималистичный, типичный для NestJS, но упрощённый для обучения:</p>
 
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
-                                    <li><strong>src/</strong> — исходный код приложения
+                                    <li><strong>src/</strong> - исходный код приложения
                                         <ul class="list-disc pl-6 mb-2 space-y-1">
-                                            <li><strong>modules/</strong> — модули (<code>permissions</code>, <code>auth</code>, <code>users</code>)</li>
-                                            <li><strong>guards/</strong> — Guards для проверки ролей и разрешений</li>
-                                            <li><strong>entities/</strong> — сущности базы данных (User, Role, Permission)</li>
-                                            <li><strong>services/</strong> — бизнес-логика и работа с данными</li>
-                                            <li><strong>controllers/</strong> — REST API контроллеры</li>
+                                            <li><strong>modules/</strong> - модули (<code>permissions</code>, <code>auth</code>, <code>users</code>)</li>
+                                            <li><strong>guards/</strong> - Guards для проверки ролей и разрешений</li>
+                                            <li><strong>entities/</strong> - сущности базы данных (User, Role, Permission)</li>
+                                            <li><strong>services/</strong> - бизнес-логика и работа с данными</li>
+                                            <li><strong>controllers/</strong> - REST API контроллеры</li>
                                         </ul>
                                     </li>
-                                    <li><strong>config/</strong> — настройки приложения и JWT</li>
-                                    <li><strong>scripts/</strong> — миграции и инициализация базы</li>
-                                    <li><strong>main.ts</strong> — точка входа приложения</li>
+                                    <li><strong>config/</strong> - настройки приложения и JWT</li>
+                                    <li><strong>scripts/</strong> - миграции и инициализация базы</li>
+                                    <li><strong>main.ts</strong> - точка входа приложения</li>
                                 </ul>
 
                                 <p class="mb-4">Проект сделан <strong>наглядно и просто</strong>, без лишних абстракций.</p>
@@ -940,12 +940,12 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                                     <li>Клонировать репозиторий:<br>
                                         <code class="bg-gray-100 p-1">git clone --recursive https://github.com/EndyKaufman/nest-permissions-seed.git</code></li>
                                     <li>Установить Node.js ≥6 и NPM ≥3</li>
-                                    <li><code>npm install</code> — установка зависимостей</li>
+                                    <li><code>npm install</code> - установка зависимостей</li>
                                     <li>Скопировать <code>_env</code> в <code>.env</code> и настроить окружение</li>
-                                    <li><code>npm run schema:sync</code> — создать таблицы базы данных</li>
-                                    <li><code>npm run migrate:run</code> — выполнить миграции</li>
-                                    <li><code>npm run start:prod</code> — запустить продакшн-сервер<br>
-                                        (<code>npm run start:watch</code> — dev-сервер)</li>
+                                    <li><code>npm run schema:sync</code> - создать таблицы базы данных</li>
+                                    <li><code>npm run migrate:run</code> - выполнить миграции</li>
+                                    <li><code>npm run start:prod</code> - запустить продакшн-сервер<br>
+                                        (<code>npm run start:watch</code> - dev-сервер)</li>
                                     <li>Swagger: <a href="https://nest-permissions-seed.herokuapp.com/swagger" target="_blank" class="text-blue-600 underline">https://nest-permissions-seed.herokuapp.com/swagger</a></li>
                                 </ol>
                             </article>
@@ -964,29 +964,29 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                                         <tbody class="bg-white divide-y divide-gray-200">
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Инициация проекта и настройка NestJS</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2–4 часа</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2-4 часа</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Реализация модели Permissions + Guards</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4–8 часов</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4-8 часов</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">JWT авторизация и seed-данные</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3–6 часов</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3-6 часов</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Настройка Swagger и база данных</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2–5 часов</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2-5 часов</td>
                                             </tr>
                                             <tr>
                                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Тестирование, документация, примеры</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2–4 часа</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2-4 часа</td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
 
-                                <p class="mb-4"><strong>Итого:</strong> ~12–27 <strong>человекочасов</strong> для опытного разработчика.</p>
+                                <p class="mb-4"><strong>Итого:</strong> ~12-27 <strong>человекочасов</strong> для опытного разработчика.</p>
                             </article>
 
                             <!-- Relevance -->
@@ -994,7 +994,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="zap" class="w-6 h-6 text-neo-purple"></i> Актуальность</h2>
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
                                     <li>Сейчас эти все практики не актуальны, мои подходы поменялись</li>
-                                    <li>Проект ориентирован на <strong>новичков</strong> — демонстрирует основы NestJS без переусложнений</li>
+                                    <li>Проект ориентирован на <strong>новичков</strong> - демонстрирует основы NestJS без переусложнений</li>
                                     <li>Всё сделано максимально просто, как <strong>шаблон/бойлерплейт</strong>, чтобы наглядно показать структуру и подходы</li>
                                     <li>Отличная стартовая точка для изучения и дальнейшего расширения</li>
                                 </ul>
@@ -1003,7 +1003,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                             <!-- Conclusion -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-neo-yellow"></i> Итог</h2>
-                                <p class="mb-4"><code>nest-permissions-seed</code> — это <strong>боилерплейт / шаблон проекта</strong>, созданный для обучения и быстрого старта на NestJS. Он показывает базовую архитектуру, работу с permissions, Guards и JWT, предоставляя готовый пример для дальнейшего использования.</p>
+                                <p class="mb-4"><code>nest-permissions-seed</code> - это <strong>боилерплейт / шаблон проекта</strong>, созданный для обучения и быстрого старта на NestJS. Он показывает базовую архитектуру, работу с permissions, Guards и JWT, предоставляя готовый пример для дальнейшего использования.</p>
                             </article>
                         </div>
                     </div>
@@ -1019,7 +1019,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                             <!-- Main Idea -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="target" class="w-6 h-6 text-neo-blue"></i> Основная идея</h2>
-                                <p class="mb-4">Это <strong>мой форк оригинального генератора typegraphql-prisma</strong>, который я использую для <strong>быстрой генерации CRUD‑бэкенда на GraphQL</strong>.</p>
+                                <p class="mb-4">Это <strong>мой форк оригинального генератора typegraphql-prisma</strong>, который я использую для <strong>быстрой генерации CRUD-бэкенда на GraphQL</strong>.</p>
 
                                 <p class="mb-4">Оригинальный генератор перестал корректно работать с определённой версией <strong>NestJS</strong>: автор NestJS интегрировал части TypeGraphQL, что <strong>сломало обратную совместимость с декораторами</strong>. В итоге весь туллинг оригинального проекта перестал работать или работает частично.</p>
 
@@ -1057,7 +1057,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="lightbulb" class="w-6 h-6 text-neo-purple"></i> Мои рекомендации</h2>
                                 <ul class="list-disc pl-6 mb-4 space-y-2">
-                                    <li>Генератор удобно использовать на этапе <strong>MVP проекта</strong>, чтобы быстро получить рабочие CRUD‑эндпоинты.</li>
+                                    <li>Генератор удобно использовать на этапе <strong>MVP проекта</strong>, чтобы быстро получить рабочие CRUD-эндпоинты.</li>
                                     <li>Перед релизом: пройтись по всем эндпоинтам, <strong>ограничить вариации запросов и права доступа</strong>, чтобы обезопасить базу.</li>
                                     <li>Поддерживать форк актуальным относительно <strong>NestJS и Prisma</strong>, чтобы интеграция оставалась стабильной.</li>
                                 </ul>
@@ -1104,8 +1104,8 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                                         <h3 class="text-xl font-bold mb-3">5. Опции для пропуска генерации методов и полей резолверов</h3>
                                         <ul class="list-disc pl-6 mb-2 space-y-1">
                                             <li>Настраиваются списки методов и свойств для генерации:</li>
-                                            <li><code>emitActions</code> — методы CRUD и агрегирования (<code>findUnique, findMany, createOne…</code>)</li>
-                                            <li><code>emitPropertyMethods</code> — методы работы с полями сущностей (<code>create, connectOrCreate, upsert…</code>)</li>
+                                            <li><code>emitActions</code> - методы CRUD и агрегирования (<code>findUnique, findMany, createOne…</code>)</li>
+                                            <li><code>emitPropertyMethods</code> - методы работы с полями сущностей (<code>create, connectOrCreate, upsert…</code>)</li>
                                         </ul>
                                     </div>
 
@@ -1113,11 +1113,11 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                                         <h3 class="text-xl font-bold mb-3">6. Интеграция с Dataloader для вложенных объектов</h3>
                                         <ul class="list-disc pl-6 mb-2 space-y-1">
                                             <li>Настройки:</li>
-                                            <li><code>useDataloaderForResolveFields</code> — использовать Dataloader для сущностей</li>
-                                            <li><code>useDataloaderForAllResolveFields</code> — использовать Dataloader для массивов сущностей</li>
-                                            <li><code>useDataloaderMaxBatchSize</code> — ограничение на размер батча (<code>Infinity</code> по умолчанию)</li>
-                                            <li><code>useDataloaderBatchScheduleFnDelay</code> — задержка для решения проблемы с nextTick</li>
-                                            <li><code>useDataloaderCache</code> — включение/выключение кеширования ключей</li>
+                                            <li><code>useDataloaderForResolveFields</code> - использовать Dataloader для сущностей</li>
+                                            <li><code>useDataloaderForAllResolveFields</code> - использовать Dataloader для массивов сущностей</li>
+                                            <li><code>useDataloaderMaxBatchSize</code> - ограничение на размер батча (<code>Infinity</code> по умолчанию)</li>
+                                            <li><code>useDataloaderBatchScheduleFnDelay</code> - задержка для решения проблемы с nextTick</li>
+                                            <li><code>useDataloaderCache</code> - включение/выключение кеширования ключей</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -1138,7 +1138,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                             <!-- Important Note -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-6 h-6 text-neo-red"></i> Важное замечание</h2>
-                                <p class="mb-4">Это <strong>моя библиотека‑инструмент</strong>, а не полноценное приложение. Основная роль — <strong>автоматическая генерация типов и CRUD‑резолверов</strong>, без бизнес-логики. Использовать её безопасно можно на этапе прототипирования, а перед продакшеном следует провести ревью всех сгенерированных эндпоинтов.</p>
+                                <p class="mb-4">Это <strong>моя библиотека-инструмент</strong>, а не полноценное приложение. Основная роль - <strong>автоматическая генерация типов и CRUD-резолверов</strong>, без бизнес-логики. Использовать её безопасно можно на этапе прототипирования, а перед продакшеном следует провести ревью всех сгенерированных эндпоинтов.</p>
                             </article>
                         </div>
                     </div>
@@ -1147,16 +1147,16 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
     // Special content for class-validator-multi-lang project
     projectDetailsContent.innerHTML = `
                     <div class="prose max-w-none">
-                        <h1 class="text-4xl font-black uppercase mb-6 text-pink-700">class‑validator‑multi‑lang: Презентация проекта</h1>
+                        <h1 class="text-4xl font-black uppercase mb-6 text-pink-700">class-validator-multi-lang: Презентация проекта</h1>
                         <p class="text-xl italic mb-8">Мой форк библиотеки для NestJS</p>
 
                         <div class="space-y-6">
                             <!-- Essence -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="target" class="w-6 h-6 text-neo-blue"></i> Суть проекта</h2>
-                                <p class="mb-4">Во всех моих проектах на <strong>NestJS</strong> я активно использую <strong>class‑validator</strong> для валидации DTO и моделей. Основная проблема: стандартная библиотека возвращает ошибки только на английском языке.</p>
+                                <p class="mb-4">Во всех моих проектах на <strong>NestJS</strong> я активно использую <strong>class-validator</strong> для валидации DTO и моделей. Основная проблема: стандартная библиотека возвращает ошибки только на английском языке.</p>
 
-                                <p class="mb-4">Чтобы решить эту задачу, я создал <strong>форк class‑validator с поддержкой многоязычных сообщений об ошибках</strong>, с возможностью <strong>кастомизации и локализации ошибок на русский язык</strong>.</p>
+                                <p class="mb-4">Чтобы решить эту задачу, я создал <strong>форк class-validator с поддержкой многоязычных сообщений об ошибках</strong>, с возможностью <strong>кастомизации и локализации ошибок на русский язык</strong>.</p>
 
                                 <p class="mb-4">Изначально я оформил изменения в виде <strong>pull request к оригинальной библиотеке</strong>, но несмотря на положительные отзывы сообщества, PR был <strong>отклонён</strong>. В итоге я опубликовал <strong>форк в npm</strong> как отдельный пакет, чтобы использовать его в своих проектах.</p>
                             </article>
@@ -1195,7 +1195,7 @@ this.form = fb.rootFormGroup(Company, { name: '' });</code></pre>
                             <!-- Main Conclusion -->
                             <article class="p-6 neo-border bg-white shadow-neo-sm">
                                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="award" class="w-6 h-6 text-neo-pink"></i> Основной вывод</h2>
-                                <p class="mb-4"><strong>class‑validator‑multi‑lang</strong> — это <strong>практическая библиотека‑форк</strong>, которая решает задачу локализованной валидации в NestJS и делает ошибки понятными для русскоязычных пользователей, оставаясь при этом удобной для разработчиков благодаря интеграции с Crowdin и PO-файлами.</p>
+                                <p class="mb-4"><strong>class-validator-multi-lang</strong> - это <strong>практическая библиотека-форк</strong>, которая решает задачу локализованной валидации в NestJS и делает ошибки понятными для русскоязычных пользователей, оставаясь при этом удобной для разработчиков благодаря интеграции с Crowdin и PO-файлами.</p>
                             </article>
                         </div>
                     </div>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fullstack-проект с AI — Часть 1 | Ильшат Хамитов | site15.ru</title>
+    <title>Fullstack-проект с AI - Часть 1 | Ильшат Хамитов | site15.ru</title>
     <meta name="description"
         content="Строим настоящий Fullstack-проект с AI с нуля до продакшена. Часть 1: NestJS + Angular + Prisma + PostgreSQL в Qoder IDE.">
 
@@ -20,7 +20,7 @@
         href="../rss.xml" />
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Fullstack-проект с AI — Часть 1 | Ильшат Хамитов">
+    <meta property="og:title" content="Fullstack-проект с AI - Часть 1 | Ильшат Хамитов">
     <meta property="og:description"
         content="Строим настоящий Fullstack-проект с AI с нуля до продакшена. NestJS + Angular + Prisma + PostgreSQL в Qoder IDE.">
     <meta property="og:url" content="https://site15.ru/videos/part-1.html">
@@ -90,8 +90,8 @@
            на самой секции, лежит полупрозрачным псевдоэлементом ПОД её контентом и поэтому не
            перекрывает ни точечный фон body, ни тонировку секции. Ассет заранее обрезан до верхней
            полосы без надписей: в баннере «EndyKaufman» стоит на 45 % высоты, и при обычном cover на
-           узком экране в кадр попадает вся высота — встроенный текст проступал бы призраком под
-           реальным h1. opacity 0.10: контраст чёрного текста по полосе 13.6:1 вместо 17.0:1 — AA с
+           узком экране в кадр попадает вся высота - встроенный текст проступал бы призраком под
+           реальным h1. opacity 0.10: контраст чёрного текста по полосе 13.6:1 вместо 17.0:1 - AA с
            запасом. Сжатая полоса 36 КБ вместо 4.46 МБ оригинала, он тут всё равно на 10 %. */
         .hero-media {
             position: relative;
@@ -111,9 +111,9 @@
             pointer-events: none;
         }
 
-        /* На узком экране cover оставляет из полосы только центр — там пустое небо, и подкладка
+        /* На узком экране cover оставляет из полосы только центр - там пустое небо, и подкладка
            пропадает. Смещаем кадр к левому краю: там волны баннера, они дают текстуру на всю
-           высоту шапки и не закрывают заголовок тёмной графикой (в правом кадре — окно кода). */
+           высоту шапки и не закрывают заголовок тёмной графикой (в правом кадре - окно кода). */
         @media (max-width: 767px) {
             .hero-media::before {
                 background-position: left center;
@@ -276,7 +276,7 @@
                     <ul class="flex items-center justify-center flex-wrap">
                         <li><a href="../" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Главная</a></li>
                         <li><a href="../#videos" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Видео</a></li>
-                        <li class="px-4 py-2 bg-neo-blue text-neo-black font-bold">Часть 1 — Создание проекта</li>
+                        <li class="px-4 py-2 bg-neo-blue text-neo-black font-bold">Часть 1 - Создание проекта</li>
                     </ul>
                 </div>
             </nav>
@@ -284,7 +284,7 @@
             <div class="text-center mb-12">
                 <div class="inline-block px-3 py-1 mb-4 bg-neo-green neo-border font-mono font-bold text-sm shadow-neo-sm">Цикл «Fullstack с AI» · Часть 1</div>
                 <h1 class="text-3xl md:text-5xl font-black uppercase mb-4 text-neo-black leading-tight">Строим настоящий Fullstack-проект с AI<br>с нуля до продакшена</h1>
-                <p class="inline-block px-4 py-1 mb-4 bg-neo-yellow neo-border font-mono font-bold text-sm shadow-neo-sm">Часть 1 — создание проекта и базовая архитектура</p>
+                <p class="inline-block px-4 py-1 mb-4 bg-neo-yellow neo-border font-mono font-bold text-sm shadow-neo-sm">Часть 1 - создание проекта и базовая архитектура</p>
             </div>
         </div>
     </section>
@@ -319,21 +319,21 @@
                     <a data-video-platform="youtube" role="tab" aria-pressed="false"
                         target="_blank" rel="noopener noreferrer"
                         href="https://youtu.be/1MSIm8Te-QY"
-                        title="ЛКМ — смотреть здесь · Ctrl/⌘/средняя кнопка — открыть на YouTube"
+                        title="ЛКМ - смотреть здесь · Ctrl/⌘/средняя кнопка - открыть на YouTube"
                         class="cursor-pointer select-none px-3 py-1 bg-neo-pink text-neo-black neo-border font-bold hover:bg-neo-yellow transition-colors opacity-80">
                         ▶ YouTube <span data-video-stats class="hidden font-normal text-neo-black"></span>
                     </a>
                     <a data-video-platform="rutube" role="tab" aria-pressed="false"
                         target="_blank" rel="noopener noreferrer"
                         href="https://rutube.ru/video/5f0217394026e166e7a224fc12f5c748/"
-                        title="ЛКМ — смотреть здесь · Ctrl/⌘/средняя кнопка — открыть на Rutube"
+                        title="ЛКМ - смотреть здесь · Ctrl/⌘/средняя кнопка - открыть на Rutube"
                         class="cursor-pointer select-none px-3 py-1 bg-neo-purple text-neo-black neo-border font-bold hover:bg-neo-yellow transition-colors opacity-80">
                         ▶ Rutube <span data-video-stats class="hidden font-normal text-neo-black"></span>
                     </a>
                     <a data-video-platform="vk" role="tab" aria-pressed="false"
                         target="_blank" rel="noopener noreferrer"
                         href="https://vkvideo.ru/video-241775994_456239017"
-                        title="ЛКМ — смотреть здесь · Ctrl/⌘/средняя кнопка — открыть на VK Видео"
+                        title="ЛКМ - смотреть здесь · Ctrl/⌘/средняя кнопка - открыть на VK Видео"
                         class="cursor-pointer select-none px-3 py-1 bg-neo-blue text-neo-black neo-border font-bold hover:bg-neo-yellow transition-colors opacity-80">
                         ▶ VK Видео <span data-video-stats class="hidden font-normal text-neo-black"></span>
                     </a>
@@ -399,11 +399,11 @@
             <!-- Цикл -->
             <article class="p-6 neo-border bg-white shadow-neo-sm reveal">
                 <h2 class="text-2xl font-bold mb-2 flex items-center gap-2"><i data-lucide="list-video" class="w-6 h-6 text-neo-purple"></i> Цикл «Fullstack с AI»</h2>
-                <!-- Цикл — сущность на бэкенде (VideoStatsService.CYCLES), формат описан там же:
+                <!-- Цикл - сущность на бэкенде (VideoStatsService.CYCLES), формат описан там же:
                      выпуски одного цикла подаются одинаково, у будущих циклов формат свой. -->
                 <p class="font-mono text-xs text-neo-black/70 mb-4 leading-relaxed">
                     Длинный выпуск = один шаг проекта, к каждой части подбираются короткие клипы по теме.
-                    Циклы будут разные, и формат у каждого свой — новые циклы появятся отдельными списками ниже.
+                    Циклы будут разные, и формат у каждого свой - новые циклы появятся отдельными списками ниже.
                 </p>
                 <ul class="space-y-2">
                     <li class="flex items-center gap-2">
@@ -442,23 +442,23 @@
             <article class="p-6 neo-border bg-white shadow-neo-sm reveal">
                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="clock" class="w-6 h-6 text-neo-yellow"></i> Таймкоды</h2>
                 <div class="space-y-2 font-mono text-sm">
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">00:00</span><span>Создаём Fullstack-проект с AI — идея KaufmanBot и разработка в Qoder IDE</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:42</span><span>Архитектура NestJS — плагины, Dependency Injection и новый подход</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">03:49</span><span>NestJS + Angular без monorepo — backend и frontend в одном репозитории</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">05:12</span><span>Начинаем разработку с AI — Qoder IDE создаёт основу проекта</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">10:17</span><span>Docker Compose + PostgreSQL — поднимаем базовую инфраструктуру</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">14:34</span><span>Настраиваем окружение — Node.js 24, зависимости и автоматический запуск</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">17:12</span><span>Первый запуск приложения — проверяем frontend, backend и базу данных</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">24:20</span><span>Переносим код с помощью AI — используем готовые решения и контекст</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">25:48</span><span>Prisma + миграции — подключаем ORM и создаём структуру базы данных</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">29:40</span><span>Health Check + SSE — добавляем мониторинг и Server-Sent Events</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">36:58</span><span>Отлаживаем проект с AI — исправляем ошибки по логам и контексту</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">48:00</span><span>Версионирование API — добавляем API Versioning в NestJS</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">50:32</span><span>Выводим проект в интернет — туннель, Proxy и постоянный HTTPS-адрес</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">59:08</span><span>Запускаем инфраструктуру через PM2 — объединяем backend, frontend и tunnel</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:03:07</span><span>AI Skills + MCP — расширяем возможности AI и добавляем контекст проекта</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:13:23</span><span>MinIO + PostgreSQL + финальный запуск — файловое хранилище и запуск одной командой</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:17:12</span><span>Что получилось и что дальше — готовая основа KaufmanBot и планы</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">00:00</span><span>Создаём Fullstack-проект с AI - идея KaufmanBot и разработка в Qoder IDE</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:42</span><span>Архитектура NestJS - плагины, Dependency Injection и новый подход</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">03:49</span><span>NestJS + Angular без monorepo - backend и frontend в одном репозитории</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">05:12</span><span>Начинаем разработку с AI - Qoder IDE создаёт основу проекта</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">10:17</span><span>Docker Compose + PostgreSQL - поднимаем базовую инфраструктуру</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">14:34</span><span>Настраиваем окружение - Node.js 24, зависимости и автоматический запуск</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">17:12</span><span>Первый запуск приложения - проверяем frontend, backend и базу данных</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">24:20</span><span>Переносим код с помощью AI - используем готовые решения и контекст</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">25:48</span><span>Prisma + миграции - подключаем ORM и создаём структуру базы данных</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">29:40</span><span>Health Check + SSE - добавляем мониторинг и Server-Sent Events</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">36:58</span><span>Отлаживаем проект с AI - исправляем ошибки по логам и контексту</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">48:00</span><span>Версионирование API - добавляем API Versioning в NestJS</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">50:32</span><span>Выводим проект в интернет - туннель, Proxy и постоянный HTTPS-адрес</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">59:08</span><span>Запускаем инфраструктуру через PM2 - объединяем backend, frontend и tunnel</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:03:07</span><span>AI Skills + MCP - расширяем возможности AI и добавляем контекст проекта</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:13:23</span><span>MinIO + PostgreSQL + финальный запуск - файловое хранилище и запуск одной командой</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:17:12</span><span>Что получилось и что дальше - готовая основа KaufmanBot и планы</span></div>
                 </div>
             </article>
 
@@ -468,19 +468,19 @@
                 <div class="space-y-3">
                     <div class="flex items-start">
                         <a href="https://github.com/kaufman-bot/kaufman-bot" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">GitHub</a>
-                        <span class="text-gray-700">— Исходный код проекта KaufmanBot</span>
+                        <span class="text-gray-700">- Исходный код проекта KaufmanBot</span>
                     </div>
                     <div class="flex items-start">
                         <a href="https://youtu.be/1MSIm8Te-QY" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">YouTube</a>
-                        <span class="text-gray-700">— Смотреть на YouTube</span>
+                        <span class="text-gray-700">- Смотреть на YouTube</span>
                     </div>
                     <div class="flex items-start">
                         <a href="https://rutube.ru/video/5f0217394026e166e7a224fc12f5c748/" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">Rutube</a>
-                        <span class="text-gray-700">— Смотреть на Rutube</span>
+                        <span class="text-gray-700">- Смотреть на Rutube</span>
                     </div>
                     <div class="flex items-start">
                         <a href="https://vkvideo.ru/video-241775994_456239017" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">VK Видео</a>
-                        <span class="text-gray-700">— Смотреть на VK Видео</span>
+                        <span class="text-gray-700">- Смотреть на VK Видео</span>
                     </div>
                 </div>
             </article>
@@ -704,7 +704,7 @@
                     }
                 })
                 .catch(function() {
-                    // Бэкенд недоступен — shorts не отображаются
+                    // Бэкенд недоступен - shorts не отображаются
                 });
         })();
     </script>

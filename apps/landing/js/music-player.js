@@ -3,8 +3,8 @@
  *
  * Альбом лежит на нескольких площадках, но встраиваются iframe'ом только те,
  * у которых нет `X-Frame-Options: deny` (Яндекс Музыка, Spotify, SoundCloud).
- * Какой плеер показать — решает посетитель: ЛКМ по чипу переключает плеер на
- * месте и запоминает выбор в localStorage, Ctrl/⌘/Shift/Alt/средняя кнопка —
+ * Какой плеер показать - решает посетитель: ЛКМ по чипу переключает плеер на
+ * месте и запоминает выбор в localStorage, Ctrl/⌘/Shift/Alt/средняя кнопка -
  * штатно открывает релиз на площадке в новой вкладке.
  *
  * Пробирование доступности, как в video-player.js, сознательно не делается:
@@ -32,7 +32,7 @@
         try { window.localStorage.removeItem(key); } catch (e) { /* noop */ }
     }
 
-    /** Актуальный конфиг альбома — из DOM в момент события (после switchAlbum старое не рисуем). */
+    /** Актуальный конфиг альбома - из DOM в момент события (после switchAlbum старое не рисуем). */
     function currentConfig(card) {
         var holder = card.querySelector('[data-music-player]');
         if (!holder) return null;
@@ -68,12 +68,12 @@
         if (!embed) {
             config.holder.innerHTML =
                 '<div class="absolute inset-0 flex items-center justify-center text-white font-mono text-sm px-4 text-center">' +
-                'Плеер для этой площадки не настроен — откройте релиз по ссылке ниже.</div>';
+                'Плеер для этой площадки не настроен - откройте релиз по ссылке ниже.</div>';
             return;
         }
         var iframe = document.createElement('iframe');
         iframe.src = embed.embedUrl;
-        iframe.title = embed.label + ' — ' + config.slug;
+        iframe.title = embed.label + ' - ' + config.slug;
         iframe.setAttribute('frameborder', '0');
         iframe.setAttribute('allow', allowFor(embed.provider));
         iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
@@ -85,7 +85,7 @@
         var embed = findEmbed(config, provider);
 
         // Высота подстраивается под площадку: у Яндекса и Spotify трек-лист
-        // плотный, у SoundCloud шапка с обложкой — без этого появляется пустота.
+        // плотный, у SoundCloud шапка с обложкой - без этого появляется пустота.
         config.holder.style.height = ((embed && embed.height) || DEFAULT_HEIGHT) + 'px';
 
         Array.prototype.forEach.call(card.querySelectorAll('[data-music-platform]'), function (el) {
@@ -115,7 +115,7 @@
         var config = currentConfig(card);
         if (!config) return;
         var embed = provider ? findEmbed(config, provider) : null;
-        // Ключ альбома мог смениться до этого момента (switchAlbum) — чужой
+        // Ключ альбома мог смениться до этого момента (switchAlbum) - чужой
         // iframe не монтируем: provider ищем в актуальном списке embeds.
         if (provider && !embed) return;
         card._musicState = { provider: provider, source: source };
@@ -139,11 +139,11 @@
         card._musicControlsBound = true;
 
         // Делегирование: чипы перерисовываются при смене альбома, поэтому
-        // вешать слушателя на каждый элемент нельзя — один на всю карточку.
+        // вешать слушателя на каждый элемент нельзя - один на всю карточку.
         card.addEventListener('click', function (ev) {
             var chip = ev.target && ev.target.closest ? ev.target.closest('[data-music-platform]') : null;
             if (chip && card.contains(chip)) {
-                // Ctrl/Cmd/Shift/Alt/средняя кнопка — штатное поведение браузера.
+                // Ctrl/Cmd/Shift/Alt/средняя кнопка - штатное поведение браузера.
                 if (ev.defaultPrevented) return;
                 if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
                 ev.preventDefault();

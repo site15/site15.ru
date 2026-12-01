@@ -1,12 +1,12 @@
 // Помощники чтения метрик: секции и числа подготовлены так, чтобы отсутствие
 // данных в ответе бэкенда не рвало отрисовку остальных плашек.
 /** Заглушка для текстовой метрики, которой нет в ответе бэкенда. */
-const STAT_TEXT_PLACEHOLDER = '—';
+const STAT_TEXT_PLACEHOLDER = '-';
 
 /**
  * Секции проектов, которые читаются ниже напрямую (allStats.ragSystemStats.stars).
  * Ответ /api/landing/stats собирается из отдельных строк метрик, поэтому секция
- * может отсутствовать или прийти без части полей — и тогда одно обращение к
+ * может отсутствовать или прийти без части полей - и тогда одно обращение к
  * вложенному полю роняло всю отрисовку, а остальные плашки оставались незаполненными.
  */
 const GITHUB_PROJECT_STAT_SECTIONS = [
@@ -406,7 +406,7 @@ function updateTelegramChatDisplay(chatId, data) {
   // Значение лежит в БД строкой ('3 013'), но может прийти числом или не прийти вовсе.
   const members = data && data.members != null && data.members !== '' ? String(data.members) : '';
   if (!members) {
-    // Иначе чат так и останется в «Загрузка...» — пробросили отсутствие наружу.
+    // Иначе чат так и останется в «Загрузка...» - пробросили отсутствие наружу.
     element.textContent = STAT_TEXT_PLACEHOLDER;
     return;
   }
@@ -441,7 +441,7 @@ function updateTelegramChatsDisplay(allStats) {
   telegramChannelIds.forEach((chatId) => {
     try {
       // Зовём и для чатов без данных: ответ собирается из строк метрик, поэтому
-      // отсутствующий канал — обычное дело, а «Загрузка...» вместо числа — нет.
+      // отсутствующий канал - обычное дело, а «Загрузка...» вместо числа - нет.
       updateTelegramChatDisplay(chatId, dataById[chatId] || null);
     } catch (error) {
       console.error(`Failed to fetch data for ${chatId}:`, error);

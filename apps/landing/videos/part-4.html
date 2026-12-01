@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Запускаем прод с AI | start:prod, PM2, фронт внутри бэкенда и e2e — Часть 4 | Ильшат Хамитов | site15.ru</title>
+    <title>Запускаем прод с AI | start:prod, PM2, фронт внутри бэкенда и e2e - Часть 4 | Ильшат Хамитов | site15.ru</title>
     <meta name="description"
         content="Строим настоящий Fullstack-проект с AI. Часть 4: запуск продакшена через start:prod и PM2, фронтенд внутри бэкенда через ServerStatic, e2e-тесты в GitHub Actions с выбором веток бэкенда и фронтенда.">
 
@@ -20,7 +20,7 @@
         href="../rss.xml" />
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Запускаем прод с AI — Часть 4 | Ильшат Хамитов">
+    <meta property="og:title" content="Запускаем прод с AI - Часть 4 | Ильшат Хамитов">
     <meta property="og:description"
         content="Строим настоящий Fullstack-проект с AI. Часть 4: start:prod и PM2, фронтенд внутри бэкенда через ServerStatic, e2e-тесты в GitHub Actions на двух ветках.">
     <meta property="og:url" content="https://site15.ru/videos/part-4.html">
@@ -90,8 +90,8 @@
            на самой секции, лежит полупрозрачным псевдоэлементом ПОД её контентом и поэтому не
            перекрывает ни точечный фон body, ни тонировку секции. Ассет заранее обрезан до верхней
            полосы без надписей: в баннере «EndyKaufman» стоит на 45 % высоты, и при обычном cover на
-           узком экране в кадр попадает вся высота — встроенный текст проступал бы призраком под
-           реальным h1. opacity 0.10: контраст чёрного текста по полосе 13.6:1 вместо 17.0:1 — AA с
+           узком экране в кадр попадает вся высота - встроенный текст проступал бы призраком под
+           реальным h1. opacity 0.10: контраст чёрного текста по полосе 13.6:1 вместо 17.0:1 - AA с
            запасом. Сжатая полоса 36 КБ вместо 4.46 МБ оригинала, он тут всё равно на 10 %. */
         .hero-media {
             position: relative;
@@ -111,9 +111,9 @@
             pointer-events: none;
         }
 
-        /* На узком экране cover оставляет из полосы только центр — там пустое небо, и подкладка
+        /* На узком экране cover оставляет из полосы только центр - там пустое небо, и подкладка
            пропадает. Смещаем кадр к левому краю: там волны баннера, они дают текстуру на всю
-           высоту шапки и не закрывают заголовок тёмной графикой (в правом кадре — окно кода). */
+           высоту шапки и не закрывают заголовок тёмной графикой (в правом кадре - окно кода). */
         @media (max-width: 767px) {
             .hero-media::before {
                 background-position: left center;
@@ -276,7 +276,7 @@
                     <ul class="flex items-center justify-center flex-wrap">
                         <li><a href="../" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Главная</a></li>
                         <li><a href="../#videos" class="px-4 py-2 bg-white neo-border font-bold hover:bg-neo-yellow transition-colors border-2 border-transparent hover:border-neo-black">Видео</a></li>
-                        <li class="px-4 py-2 bg-neo-green text-neo-black font-bold">Часть 4 — Прод с AI</li>
+                        <li class="px-4 py-2 bg-neo-green text-neo-black font-bold">Часть 4 - Прод с AI</li>
                     </ul>
                 </div>
             </nav>
@@ -284,7 +284,7 @@
             <div class="text-center mb-12">
                 <div class="inline-block px-3 py-1 mb-4 bg-neo-green neo-border font-mono font-bold text-sm shadow-neo-sm">Цикл «Fullstack с AI» · Часть 4</div>
                 <h1 class="text-3xl md:text-5xl font-black uppercase mb-4 text-neo-black leading-tight">Запускаем прод с AI<br>start:prod, PM2, фронт внутри бэкенда и e2e</h1>
-                <p class="inline-block px-4 py-1 mb-4 bg-neo-yellow neo-border font-mono font-bold text-sm shadow-neo-sm">Часть 4 — продакшн-запуск, фронтенд внутри бэкенда и e2e в CI/CD</p>
+                <p class="inline-block px-4 py-1 mb-4 bg-neo-yellow neo-border font-mono font-bold text-sm shadow-neo-sm">Часть 4 - продакшн-запуск, фронтенд внутри бэкенда и e2e в CI/CD</p>
             </div>
         </div>
     </section>
@@ -319,21 +319,21 @@
                     <a data-video-platform="youtube" role="tab" aria-pressed="false"
                         target="_blank" rel="noopener noreferrer"
                         href="https://youtu.be/ceL0qmeQe84"
-                        title="ЛКМ — смотреть здесь · Ctrl/⌘/средняя кнопка — открыть на YouTube"
+                        title="ЛКМ - смотреть здесь · Ctrl/⌘/средняя кнопка - открыть на YouTube"
                         class="cursor-pointer select-none px-3 py-1 bg-neo-pink text-neo-black neo-border font-bold hover:bg-neo-yellow transition-colors opacity-80">
                         ▶ YouTube <span data-video-stats class="hidden font-normal text-neo-black"></span>
                     </a>
                     <a data-video-platform="rutube" role="tab" aria-pressed="false"
                         target="_blank" rel="noopener noreferrer"
                         href="https://rutube.ru/video/70858b2775dffb17c2e9c203937788ea/"
-                        title="ЛКМ — смотреть здесь · Ctrl/⌘/средняя кнопка — открыть на Rutube"
+                        title="ЛКМ - смотреть здесь · Ctrl/⌘/средняя кнопка - открыть на Rutube"
                         class="cursor-pointer select-none px-3 py-1 bg-neo-purple text-neo-black neo-border font-bold hover:bg-neo-yellow transition-colors opacity-80">
                         ▶ Rutube <span data-video-stats class="hidden font-normal text-neo-black"></span>
                     </a>
                     <a data-video-platform="vk" role="tab" aria-pressed="false"
                         target="_blank" rel="noopener noreferrer"
                         href="https://vkvideo.ru/video-241775994_456239038"
-                        title="ЛКМ — смотреть здесь · Ctrl/⌘/средняя кнопка — открыть на VK Видео"
+                        title="ЛКМ - смотреть здесь · Ctrl/⌘/средняя кнопка - открыть на VK Видео"
                         class="cursor-pointer select-none px-3 py-1 bg-neo-blue text-neo-black neo-border font-bold hover:bg-neo-yellow transition-colors opacity-80">
                         ▶ VK Видео <span data-video-stats class="hidden font-normal text-neo-black"></span>
                     </a>
@@ -370,7 +370,7 @@
 
                 <p class="mb-4">В этой части доводим до ума <strong>запуск продакшена</strong>: разбираем по шагам скрипт <code>start:prod</code>, ловим «database environment is not set», выясняем, почему PM2 работал без логов, и кладём собранный фронтенд внутрь бэкенда через <strong>ServerStatic</strong>. Потом настраиваем end-to-end тесты в GitHub Actions: workflow с ручным запуском, где можно выбрать ветку бэкенда и ветку фронтенда, поднять инфраструктуру с базой и MinIO, прогнать e2e и забрать отчёты в чек.</p>
 
-                <p class="mb-4">Отдельно показываю сам процесс работы с кодом, который генерирует AI: не пытаемся сделать всё сразу, а двигаемся постепенно — упали на environment, разобрались, починили, поехали дальше. Рутину отдаю дешёвой модели, решения принимаю сам и читаю то, что она написала. Два показательных случая: тест, который прошёл, но ничего не проверил, и упавший пайплайн, в который агент сходил сам через MCP для GitHub и починил его.</p>
+                <p class="mb-4">Отдельно показываю сам процесс работы с кодом, который генерирует AI: не пытаемся сделать всё сразу, а двигаемся постепенно - упали на environment, разобрались, починили, поехали дальше. Рутину отдаю дешёвой модели, решения принимаю сам и читаю то, что она написала. Два показательных случая: тест, который прошёл, но ничего не проверил, и упавший пайплайн, в который агент сходил сам через MCP для GitHub и починил его.</p>
 
                 <p class="mb-4">Также показываю, почему дома я работаю с дешёвыми моделями, а на работе с Claude, и сколько сгенерированного кода приходится перечитывать.</p>
 
@@ -417,11 +417,11 @@
             <!-- Цикл -->
             <article class="p-6 neo-border bg-white shadow-neo-sm reveal">
                 <h2 class="text-2xl font-bold mb-2 flex items-center gap-2"><i data-lucide="list-video" class="w-6 h-6 text-neo-purple"></i> Цикл «Fullstack с AI»</h2>
-                <!-- Цикл — сущность на бэкенде (VideoStatsService.CYCLES), формат описан там же:
+                <!-- Цикл - сущность на бэкенде (VideoStatsService.CYCLES), формат описан там же:
                      выпуски одного цикла подаются одинаково, у будущих циклов формат свой. -->
                 <p class="font-mono text-xs text-neo-black/70 mb-4 leading-relaxed">
                     Длинный выпуск = один шаг проекта, к каждой части подбираются короткие клипы по теме.
-                    Циклы будут разные, и формат у каждого свой — новые циклы появятся отдельными списками ниже.
+                    Циклы будут разные, и формат у каждого свой - новые циклы появятся отдельными списками ниже.
                 </p>
                 <ul class="space-y-2">
                     <li class="flex items-center gap-2">
@@ -460,29 +460,29 @@
             <article class="p-6 neo-border bg-white shadow-neo-sm reveal">
                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="clock" class="w-6 h-6 text-neo-yellow"></i> Таймкоды</h2>
                 <div class="space-y-2 font-mono text-sm">
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">00:00</span><span>Привет и о чём выпуск — четвёртая часть: продакшен и e2e</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:15</span><span>Как устроен start:prod: в проде один PM2 — контейнеры, база, миграции, сборка</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">04:07</span><span>database environment is not set — первое падение при запуске прода</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">05:21</span><span>dotenv или process.env: что правильнее — одна точка истины</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">06:58</span><span>E2E-тесты смотрят на локальный адрес, а не на домен — base URL из окружения</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">09:34</span><span>Прод поднялся, а логи PM2 молчат — спрашиваю нейронку, где логи</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">12:19</span><span>Причина: кластерный режим PM2 и IPC — PM2 форкает процесс и забирает stdout</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">13:34</span><span>Фронтенда в проде не видно: ServerStatic как в opwork — в дев-режиме работал прокси</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">22:18</span><span>Отработало: фронт подключён как статика — путь сборки зависит от флага production</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">24:22</span><span>Два фронтенда — рассинхрон: в деве static глушим, собранный билд и watch-сервер расходятся</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">30:05</span><span>Статику должен раздавать NGINX, а не Node — как так принято в реальном проде</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">34:01</span><span>Идея: e2e поверх поднятой инфраструктуры, две ветки на стенде — run workflow с выбором веток</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">38:57</span><span>Что добавил агент: workflow, Playwright, JUnit — конфиг, отчёты, папки unit/e2e</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">46:22</span><span>Self-hosted раннеры пересекаются на порту 3000 — два разработчика на одном порту</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">52:36</span><span>Тест оказался симуляцией — прошёл, но SSE-время не сравнивал</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">56:56</span><span>Чем умнее модель, тем больше перечитывать — тонны кода, и всё это надо прочитать</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:02:27</span><span>Упало на сабмодулях: агент сам ходит в GitHub через MCP — открывает чек, находит причину, правит</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:06:59</span><span>Почему я дома беру дешёвые модели — дешёвые дома, Claude на работе</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:13:47</span><span>MinIO-образ не скачивается: bitnamilegacy — официальный образ в архиве, взяли чужой</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:17:25</span><span>Финальный прогон: всё зелёное, отчёты в чеке — инфра поднялась, тесты зелёные</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:19:49</span><span>Backend main + frontend part1 — стенд из двух разных веток</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:22:30</span><span>Падение доказало: ветки подтягиваются — фронтенд упал, бэкенд прошёл</span></div>
-                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:26:31</span><span>Итог и что дальше — что настроили и следующий шаг</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">00:00</span><span>Привет и о чём выпуск - четвёртая часть: продакшен и e2e</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">01:15</span><span>Как устроен start:prod: в проде один PM2 - контейнеры, база, миграции, сборка</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">04:07</span><span>database environment is not set - первое падение при запуске прода</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">05:21</span><span>dotenv или process.env: что правильнее - одна точка истины</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">06:58</span><span>E2E-тесты смотрят на локальный адрес, а не на домен - base URL из окружения</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">09:34</span><span>Прод поднялся, а логи PM2 молчат - спрашиваю нейронку, где логи</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">12:19</span><span>Причина: кластерный режим PM2 и IPC - PM2 форкает процесс и забирает stdout</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">13:34</span><span>Фронтенда в проде не видно: ServerStatic как в opwork - в дев-режиме работал прокси</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">22:18</span><span>Отработало: фронт подключён как статика - путь сборки зависит от флага production</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">24:22</span><span>Два фронтенда - рассинхрон: в деве static глушим, собранный билд и watch-сервер расходятся</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">30:05</span><span>Статику должен раздавать NGINX, а не Node - как так принято в реальном проде</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">34:01</span><span>Идея: e2e поверх поднятой инфраструктуры, две ветки на стенде - run workflow с выбором веток</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">38:57</span><span>Что добавил агент: workflow, Playwright, JUnit - конфиг, отчёты, папки unit/e2e</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">46:22</span><span>Self-hosted раннеры пересекаются на порту 3000 - два разработчика на одном порту</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">52:36</span><span>Тест оказался симуляцией - прошёл, но SSE-время не сравнивал</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">56:56</span><span>Чем умнее модель, тем больше перечитывать - тонны кода, и всё это надо прочитать</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:02:27</span><span>Упало на сабмодулях: агент сам ходит в GitHub через MCP - открывает чек, находит причину, правит</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:06:59</span><span>Почему я дома беру дешёвые модели - дешёвые дома, Claude на работе</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:13:47</span><span>MinIO-образ не скачивается: bitnamilegacy - официальный образ в архиве, взяли чужой</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:17:25</span><span>Финальный прогон: всё зелёное, отчёты в чеке - инфра поднялась, тесты зелёные</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:19:49</span><span>Backend main + frontend part1 - стенд из двух разных веток</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:22:30</span><span>Падение доказало: ветки подтягиваются - фронтенд упал, бэкенд прошёл</span></div>
+                    <div class="flex gap-3"><span class="text-pink-700 font-bold whitespace-nowrap">1:26:31</span><span>Итог и что дальше - что настроили и следующий шаг</span></div>
                 </div>
             </article>
 
@@ -492,19 +492,19 @@
                 <div class="space-y-3">
                     <div class="flex items-start">
                         <a href="https://github.com/kaufman-bot/kaufman-bot" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">GitHub</a>
-                        <span class="text-gray-700">— Исходный код проекта KaufmanBot</span>
+                        <span class="text-gray-700">- Исходный код проекта KaufmanBot</span>
                     </div>
                     <div class="flex items-start">
                         <a href="https://youtu.be/ceL0qmeQe84" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">YouTube</a>
-                        <span class="text-gray-700">— Смотреть на YouTube</span>
+                        <span class="text-gray-700">- Смотреть на YouTube</span>
                     </div>
                     <div class="flex items-start">
                         <a href="https://rutube.ru/video/70858b2775dffb17c2e9c203937788ea/" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">Rutube</a>
-                        <span class="text-gray-700">— Смотреть на Rutube</span>
+                        <span class="text-gray-700">- Смотреть на Rutube</span>
                     </div>
                     <div class="flex items-start">
                         <a href="https://vkvideo.ru/video-241775994_456239038" target="_blank" class="inline-block text-neo-black font-bold underline mr-2">VK Видео</a>
-                        <span class="text-gray-700">— Смотреть на VK Видео</span>
+                        <span class="text-gray-700">- Смотреть на VK Видео</span>
                     </div>
                 </div>
             </article>
@@ -732,7 +732,7 @@
                     }
                 })
                 .catch(function() {
-                    // Бэкенд недоступен — shorts не отображаются
+                    // Бэкенд недоступен - shorts не отображаются
                 });
         })();
     </script>
