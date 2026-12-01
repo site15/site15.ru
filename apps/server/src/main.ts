@@ -28,6 +28,7 @@ import { join } from 'path';
 import { createAndFillDatabases, fillAllNeedDatabaseEnvsFromOneMain } from './create-and-fill-databases';
 import { appFolder, rootFolder } from './environments/environment';
 import { FEATURE_MODULE_IMPORTS, FeatureModule } from './feature.module';
+import { landingCleanUrlMiddleware } from './app/landing-clean-url.middleware';
 import { INFRASTRUCTURE_MODULE_IMPORTS } from './infrastructure.module';
 import { replaceEnvs } from './replace-envs';
 
@@ -61,6 +62,9 @@ bootstrapNestApplication({
           mode: isInfrastructureMode() ? 'silent' : 'listen',
           async preListen(options) {
             if (options.app) {
+              // До express.static из ServeStaticModule: clean-URL лендинга
+              // (/music/bez-da-bar → bez-da-bar.html) должен переписываться раньше статики.
+              options.app.use(landingCleanUrlMiddleware(join(__dirname, '..', 'client')));
               options.app.use(cookieParser());
 
               const swaggerConf = new DocumentBuilder().addBearerAuth().build();
