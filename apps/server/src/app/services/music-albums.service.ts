@@ -41,7 +41,7 @@ export class MusicAlbumsService {
   /** Общий лейбл всех релизов; `tagline` — подпись под шапкой секции «Музыка». */
   private static readonly LABEL: LandingMusicLabelDto = {
     name: 'EndyKaufman',
-    tagline: 'Инструментальная электроника и лоу-фай: сгенерировано через AI, отобрано и собрано вручную.',
+    tagline: 'Инструментальная электроника и лоу-фай: сгенерировано через ИИ, отобрано и собрано вручную.',
     description: 'Инструментальная электроника и лоу-фай: синглы выходят под псевдонимами, альбомы — под своим именем.',
   };
 
@@ -181,7 +181,7 @@ export class MusicAlbumsService {
         { label: 'Все витрины (band.link)', href: 'https://band.link/BureYorage' },
       ],
       tracks: [{ n: 1, title: 'Бүре йөрәге', duration: '4:19', bpm: 168 }],
-      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
+      tagline: 'Татарская вокальная музыка: сгенерировано через ИИ, отобрано и собрано вручную.',
     },
     {
       slug: 'har-ken-matur',
@@ -241,7 +241,7 @@ export class MusicAlbumsService {
         { label: 'Все витрины (band.link)', href: 'https://band.link/HarKenMatur' },
       ],
       tracks: [{ n: 1, title: 'Һәр Көн Матур', duration: '4:16', bpm: 86 }],
-      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
+      tagline: 'Татарская вокальная музыка: сгенерировано через ИИ, отобрано и собрано вручную.',
     },
     {
       slug: 'meng-tapqir-qaytam',
@@ -301,7 +301,7 @@ export class MusicAlbumsService {
         { label: 'Все витрины (band.link)', href: 'https://band.link/MengTapqirQaytam' },
       ],
       tracks: [{ n: 1, title: 'Мең тапкыр кайтам', duration: '4:52', bpm: 76 }],
-      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
+      tagline: 'Татарская вокальная музыка: сгенерировано через ИИ, отобрано и собрано вручную.',
     },
     {
       slug: 'bez-da-bar',
@@ -361,7 +361,7 @@ export class MusicAlbumsService {
         { label: 'Все витрины (band.link)', href: 'https://band.link/BezDaBar' },
       ],
       tracks: [{ n: 1, title: 'Без дә бар', duration: '3:07', bpm: 122 }],
-      tagline: 'Татарская вокальная музыка: сгенерировано через AI, отобрано и собрано вручную.',
+      tagline: 'Татарская вокальная музыка: сгенерировано через ИИ, отобрано и собрано вручную.',
     },
   ];
 
