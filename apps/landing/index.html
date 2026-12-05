@@ -2369,7 +2369,21 @@
                          глобальным индексом в ALBUMS, поэтому switchAlbum корректен и при активном фильтре.
                          Контейнер списка наследует инварианты скролла сайдбара видео: разный потолок высоты
                          по брейкпоинтам, overscroll-contain только на lg, px-1/py-1 под ring-4 активной карточки. -->
-                    <div class="font-mono text-xs font-bold uppercase text-neo-black mb-2 px-1">Релизы</div>
+                    <!-- Табы переключают содержимое каталога: релизы (альбом+синглы) и плейлисты.
+                         Фильтр по исполнителям остаётся только у релизов: у плейлиста свой смысл -
+                         собранный набор, а не конкретный артист. -->
+                    <div class="flex items-stretch gap-2 mb-2 px-1" data-music-tabs role="tablist">
+                        <button type="button" tabindex="-1" data-music-tab="albums" role="tab" aria-selected="true"
+                            onclick="switchMusicTab('albums', event)"
+                            class="flex-1 px-2 py-1 neo-border font-mono text-xs font-bold bg-neo-black text-white transition-colors">
+                            Релизы<span data-music-tab-count="albums"></span>
+                        </button>
+                        <button type="button" tabindex="-1" data-music-tab="playlists" role="tab" aria-selected="false"
+                            onclick="switchMusicTab('playlists', event)"
+                            class="flex-1 px-2 py-1 neo-border font-mono text-xs font-bold bg-white hover:bg-neo-pink transition-colors">
+                            Плейлисты<span data-music-tab-count="playlists"></span>
+                        </button>
+                    </div>
                     <div class="flex flex-wrap gap-2 mb-3 px-1" data-music-filters></div>
                     <div data-music-catalog
                         class="space-y-3 px-1 py-1 -mx-1 max-h-[26rem] lg:max-h-[40rem] overflow-y-auto overscroll-auto lg:overscroll-contain">
@@ -3558,7 +3572,48 @@
             }
         ];
 
+        // Плейлисты - отдельный список: объект собирается на самой площадке
+        // из уже выпущенных синглов, у него нет своего WAV-пака и обложки. Здесь
+        // держим адрес витрины, iframe-плеер и ссылки на страницы релизов-источников.
+        // Источник истины по адресам - tmp/videoblog/songs/PLAYLISTS.md §Адреса 05.12.2026.
+        var PLAYLISTS = [
+            {
+                slug: 'ii-pesni-hamitova-ilyshata',
+                label: 'Плейлист',
+                shortTitle: 'ИИ песни Хамитова Ильшата',
+                title: 'ИИ песни Хамитова Ильшата',
+                description: 'Четыре татарские ИИ-песни в одном плейлисте: «Бүре йөрәге», «Һәр Көн Матур», «Мең тапкыр кайтам», «Без дә бар». Каждая выходила отдельным синглом под своей группой, стили разные - здесь они идут подряд.',
+                facts: '4 трека · 16 минут · 5 площадок',
+                releaseDate: '2026-12-05',
+                // Обложку плейлиста не выдумываем: коллажа из четырёх обложек в
+                // репозитории нет, фронтенд подставит первую обложку состава как
+                // визуальный якорь (не как подтверждённый арт).
+                coverUrl: '',
+                detailUrl: './music/playlists/ii-pesni-hamitova-ilyshata.html',
+                embeds: [
+                    { provider: 'yandex', label: 'Яндекс Музыка', embedUrl: 'https://music.yandex.ru/iframe/playlists/8f3ea167-f79d-baf5-8aa5-ce19e3d8b266', href: 'https://music.yandex.ru/playlists/8f3ea167-f79d-baf5-8aa5-ce19e3d8b266', height: 400 },
+                    { provider: 'spotify', label: 'Spotify', embedUrl: 'https://open.spotify.com/embed/playlist/1qONaUjH2ylH6AeYIW86LE', href: 'https://open.spotify.com/playlist/1qONaUjH2ylH6AeYIW86LE', height: 400 }
+                ],
+                links: [
+                    { label: 'VK Музыка', href: 'https://vk.ru/music/playlist/6199487_21262594_409bc9da8809b4f750' },
+                    { label: 'Звук', href: 'https://zvuk.com/playlist/16401244' },
+                    { label: 'КИОН Музыка', href: 'https://music.mts.ru/custom-playlist/2472747281/d08b9a0f-627e-8406-be44-e69663f0d317' }
+                ],
+                entries: [
+                    { releaseSlug: 'bure-yorage', title: 'Бүре йөрәге', artist: 'Канатсыз', duration: '4:19' },
+                    { releaseSlug: 'har-ken-matur', title: 'Һәр Көн Матур', artist: 'Яз Җиле', duration: '4:16' },
+                    { releaseSlug: 'meng-tapqir-qaytam', title: 'Мең тапкыр кайтам', artist: 'Йорт Кояшы', duration: '4:52' },
+                    { releaseSlug: 'bez-da-bar', title: 'Без дә бар', artist: 'Экран Арты', duration: '3:07' }
+                ]
+            }
+        ];
+
         var currentAlbum = 0;
+        // Активный таб сайдбара: 'albums' | 'playlists'. Плейлисты живут своим
+        // списком, поэтому переключение таба меняет только содержимое каталога
+        // и правую карточку, а фильтры по артистам остаются у релизов.
+        var currentTab = 'albums';
+        var currentPlaylist = 0;
         // Фильтр каталога по имени на витрине: '' - все релизы.
         var currentArtist = '';
 
@@ -3627,6 +3682,13 @@
         function renderFilters() {
             var box = document.querySelector('[data-music-filters]');
             if (!box) return;
+            // Фильтр по исполнителю - инструмент релизов: у плейлиста другой смысл
+            // (он собирает несколько групп), поэтому на табе 'playlists' ряд скрывается.
+            if (currentTab !== 'albums') {
+                box.innerHTML = '';
+                box.classList.add('hidden');
+                return;
+            }
             box.innerHTML = '';
 
             var names = [];
@@ -3659,14 +3721,46 @@
         }
 
         /**
-         * Список релизов: карточка = обложка, тип (сингл/альбом), дата, название и
-         * строка-факт. Имя исполнителя подписываем только под псевдонимом - своё имя
-         * уже видно в карточке справа. data-music-nav держит глобальный индекс в
-         * ALBUMS, поэтому активный релиз корректен и при включенном фильтре.
+         * Обложка плейлиста: своего арта у него нет (коллажа из четырёх обложек
+         * в репозитории нет), поэтому показываем обложку первого трека состава
+         * как визуальный якорь. Если обложку назначат вручную (pl.coverUrl),
+         * она выигрывает.
+         */
+        function playlistCover(pl) {
+            if (pl.coverUrl) return pl.coverUrl;
+            var first = (pl.entries || [])[0];
+            if (!first) return '';
+            for (var i = 0; i < ALBUMS.length; i++) {
+                if (ALBUMS[i].slug === first.releaseSlug) {
+                    return ALBUMS[i].coverUrl || '';
+                }
+            }
+            return '';
+        }
+
+        /** Счётчики в табах: (N) рядом с названием, чтобы видно было, что внутри. */
+        function renderTabCounts() {
+            document.querySelectorAll('[data-music-tab-count]').forEach(function (span) {
+                var key = span.getAttribute('data-music-tab-count');
+                if (key === 'albums') span.textContent = ALBUMS.length ? ' (' + ALBUMS.length + ')' : '';
+                else if (key === 'playlists') span.textContent = PLAYLISTS.length ? ' (' + PLAYLISTS.length + ')' : '';
+            });
+        }
+
+        /**
+         * Каталог: карточки рендерятся под активный таб. В 'albums' - релизы с
+         * фильтром по артистам, в 'playlists' - плейлисты (состав вместо жанра,
+         * обложка первого трека как визуальный якорь).
          */
         function renderCatalog() {
             var box = document.querySelector('[data-music-catalog]');
-            if (!box || !ALBUMS.length) return;
+            if (!box) return;
+            renderTabCounts();
+            if (currentTab === 'playlists') {
+                renderPlaylistCatalog(box);
+                return;
+            }
+            if (!ALBUMS.length) return;
             box.innerHTML = '';
 
             visibleIndexes().forEach(function (i) {
@@ -3702,6 +3796,50 @@
                 if (album.coverUrl) {
                     var img = el('img', 'w-10 h-10 object-cover neo-border flex-shrink-0');
                     img.src = album.coverUrl;
+                    img.alt = '';
+                    row.appendChild(img);
+                }
+                row.appendChild(body);
+                btn.appendChild(row);
+                box.appendChild(btn);
+            });
+        }
+
+        /** Плейлисты в сайдбаре: chip «Плейлист», дата сборки, название и строка фактов. */
+        function renderPlaylistCatalog(box) {
+            box.innerHTML = '';
+            if (!PLAYLISTS.length) {
+                box.appendChild(el('div', 'font-mono text-xs text-gray-500 px-1 py-2',
+                    'Плейлистов пока нет - первый появится, когда соберём.'));
+                return;
+            }
+            PLAYLISTS.forEach(function (pl, i) {
+                var btn = el('button', 'w-full text-left p-3 neo-border transition-colors cursor-pointer block '
+                    + (i === currentPlaylist ? 'bg-neo-pink/20 ring-4 ring-neo-black' : 'bg-white hover:bg-neo-pink/20'));
+                btn.type = 'button';
+                btn.tabIndex = -1;
+                btn.setAttribute('data-playlist-nav', String(i));
+                btn.addEventListener('click', function (ev) { window.switchPlaylist(i, ev); });
+
+                var head = el('div', 'flex items-center gap-2 mb-1');
+                head.appendChild(el('span', 'px-2 py-0.5 bg-neo-pink neo-border font-mono font-bold text-xs',
+                    pl.label || 'Плейлист'));
+                if (pl.releaseDate) {
+                    head.appendChild(el('span', 'font-mono text-xs text-gray-500 ml-auto', formatDate(pl.releaseDate)));
+                }
+
+                var body = el('div', 'min-w-0 flex-1');
+                body.appendChild(head);
+                body.appendChild(el('div', 'font-bold text-sm leading-snug', pl.shortTitle || pl.title));
+                if (pl.facts) {
+                    body.appendChild(el('div', 'font-mono text-xs text-gray-700 mt-1', pl.facts));
+                }
+
+                var row = el('div', 'flex items-start gap-3');
+                var cover = playlistCover(pl);
+                if (cover) {
+                    var img = el('img', 'w-10 h-10 object-cover neo-border flex-shrink-0');
+                    img.src = cover;
                     img.alt = '';
                     row.appendChild(img);
                 }
@@ -3842,6 +3980,13 @@
         }
 
         window.switchAlbum = function (index, ev) {
+            if (currentTab !== 'albums') {
+                // Кнопка в статичной разметке или клик по ней из-за таба 'playlists':
+                // возвращаем сайдбар в режим релизов, иначе правая карточка разойдётся
+                // с подсвеченной строкой каталога.
+                currentTab = 'albums';
+                syncTabButtons();
+            }
             if (index === currentAlbum) return;
             if (index < 0 || index >= ALBUMS.length) return;
             if (ev && typeof ev.preventDefault === 'function') {
@@ -3856,12 +4001,145 @@
             setTimeout(release, 500);
         };
 
+        function renderActive() {
+            if (currentTab === 'playlists') renderPlaylist(currentPlaylist);
+            else renderAlbum(currentAlbum);
+        }
+
+        /**
+         * Карточка плейлиста: тот же набор полей, что у релиза (label/title/
+         * artist/facts/description/обложка/chips), но вместо жанра - список
+         * групп-участников в строке «Состав». Ссылка «О группе» скрывается:
+         * у плейлиста нет одной группы, есть several.
+         */
+        function renderPlaylist(index) {
+            var pl = PLAYLISTS[index];
+            var card = document.querySelector('[data-music-card]');
+            if (!pl || !card) return;
+
+            var holder = card.querySelector('[data-music-player]');
+            if (holder) {
+                holder.setAttribute('data-music-slug', pl.slug);
+                holder.setAttribute('data-music-embeds', JSON.stringify(pl.embeds || []));
+            }
+
+            var cover = card.querySelector('[data-music-cover]');
+            var coverSrc = playlistCover(pl);
+            if (cover) {
+                if (coverSrc) cover.setAttribute('src', coverSrc);
+                else cover.removeAttribute('src');
+                cover.alt = 'Обложка плейлиста ' + pl.title;
+            }
+
+            var label = card.querySelector('[data-music-label]');
+            if (label) label.textContent = pl.label || 'Плейлист';
+            var title = card.querySelector('[data-music-title]');
+            if (title) { title.textContent = pl.title; title.title = pl.title; }
+
+            var artistChip = card.querySelector('[data-music-artist]');
+            if (artistChip) {
+                artistChip.textContent = LABEL.name;
+                artistChip.className = 'px-1.5 py-0.5 neo-border font-bold bg-neo-purple';
+            }
+
+            var facts = card.querySelector('[data-music-facts]');
+            if (facts) facts.textContent = pl.facts;
+
+            var tagEl = document.querySelector('[data-music-label-tagline]');
+            if (tagEl) {
+                tagEl.textContent = 'Плейлисты собираются вручную из уже выпущенных синглов - можно слушать подряд.';
+            }
+
+            renderChips(pl);
+
+            var info = document.querySelector('[data-music-info]');
+            if (info) {
+                var desc = info.querySelector('[data-music-description]');
+                if (desc) desc.textContent = pl.description;
+                var note = info.querySelector('[data-music-project-note]');
+                if (note) {
+                    var roster = (pl.entries || []).map(function (e) {
+                        return '«' + e.title + '» · ' + e.artist;
+                    }).join(' · ');
+                    note.textContent = roster ? 'Состав: ' + roster : '';
+                    note.classList.toggle('hidden', !roster);
+                }
+                var link = info.querySelector('[data-music-detail-link]');
+                if (link) {
+                    link.setAttribute('href', pl.detailUrl);
+                    link.textContent = 'Состав и все площадки';
+                }
+                var groupLink = info.querySelector('[data-music-group-link]');
+                if (groupLink) {
+                    groupLink.classList.add('hidden');
+                    groupLink.removeAttribute('href');
+                }
+            }
+
+            renderFilters();
+            renderCatalog();
+            if (window.__musicPlayer) window.__musicPlayer.initMusicCard(card);
+        }
+
+        /** Перекрасить кнопки табов под currentTab (активная - чёрная плашка). */
+        function syncTabButtons() {
+            document.querySelectorAll('[data-music-tab]').forEach(function (btn) {
+                var active = btn.getAttribute('data-music-tab') === currentTab;
+                btn.classList.toggle('bg-neo-black', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-white', !active);
+                btn.classList.toggle('hover:bg-neo-pink', !active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+        }
+
+        window.switchMusicTab = function (tab, ev) {
+            if (ev && typeof ev.preventDefault === 'function') {
+                try { ev.preventDefault(); } catch (e) {}
+                if (ev.currentTarget && typeof ev.currentTarget.blur === 'function') {
+                    try { ev.currentTarget.blur(); } catch (e) {}
+                }
+            }
+            if (tab !== 'albums' && tab !== 'playlists') return;
+            if (tab === currentTab) return;
+            var release = lockScroll();
+            currentTab = tab;
+            syncTabButtons();
+            // Возврат на «Релизы» после отсутствия таба: если релиза в списке нет, берём первый.
+            if (currentTab === 'albums' && (currentAlbum < 0 || currentAlbum >= ALBUMS.length)) {
+                currentAlbum = 0;
+            }
+            if (currentTab === 'playlists' && (currentPlaylist < 0 || currentPlaylist >= PLAYLISTS.length)) {
+                currentPlaylist = 0;
+            }
+            renderActive();
+            setTimeout(release, 500);
+        };
+
+        window.switchPlaylist = function (index, ev) {
+            if (ev && typeof ev.preventDefault === 'function') {
+                try { ev.preventDefault(); } catch (e) {}
+                if (ev.currentTarget && typeof ev.currentTarget.blur === 'function') {
+                    try { ev.currentTarget.blur(); } catch (e) {}
+                }
+            }
+            if (index < 0 || index >= PLAYLISTS.length) return;
+            if (currentTab === 'playlists' && index === currentPlaylist) return;
+            var release = lockScroll();
+            currentTab = 'playlists';
+            syncTabButtons();
+            currentPlaylist = index;
+            renderPlaylist(index);
+            setTimeout(release, 500);
+        };
+
         /** Подтянуть релизы и данные лейбла с бэкенда; если ответ пустой или сеть упала - остаётся fallback. */
         function loadAlbumsFromBackend() {
             fetchJsonWithTimeout(API_BASE + '/landing/albums')
                 .then(function (data) {
                     if (!data || !data.albums || !data.albums.length) return;
                     ALBUMS = data.albums;
+                    if (Array.isArray(data.playlists)) PLAYLISTS = data.playlists;
                     if (data.label && data.label.name) {
                         LABEL = data.label;
                         // Подпись под шапкой секции живёт в конфиге лейбла, чтобы не расходилась с бэкендом.
@@ -3873,7 +4151,8 @@
                     }
                     // После подмены каталога выбранный релиз мог исчезнуть.
                     if (currentAlbum >= ALBUMS.length) currentAlbum = 0;
-                    renderAlbum(currentAlbum);
+                    if (currentPlaylist >= PLAYLISTS.length) currentPlaylist = 0;
+                    renderActive();
                 })
                 .catch(function () { /* бэкенд недоступен - работаем на fallback */ });
         }

@@ -780,10 +780,105 @@ export class LandingMusicAlbumDto {
   tagline?: string | null;
 }
 
+/**
+ * Позиция плейлиста: ссылка на уже выпущенный релиз из каталога `albums`.
+ * Сам трек в плейлисте — это тот же сингл; здесь держим только то, что видно
+ * в списку композиций на витрине (название, группа, длительность) плюс
+ * `releaseSlug`, чтобы вести читателя на его детальную страницу.
+ */
+export class LandingMusicPlaylistEntryDto {
+  @ApiProperty({ example: 'bure-yorage', description: 'Slug релиза в каталоге (./music/<slug>.html)' })
+  @IsString()
+  releaseSlug!: string;
+
+  @ApiProperty({ example: 'Бүре йөрәге', description: 'Название, как оно читается в плейлисте' })
+  @IsString()
+  title!: string;
+
+  @ApiProperty({ example: 'Канатсыз', description: 'Имя группы на витрине' })
+  @IsString()
+  artist!: string;
+
+  @ApiProperty({ example: '4:19', description: 'Длительность мм:сс' })
+  @IsString()
+  duration!: string;
+}
+
+/**
+ * Плейлист лендинга: набор уже выпущенных релизов, собранный на самой
+ * площадке. Это НЕ релиз конвейера TuneCore — у него нет ни своего WAV-пака,
+ * ни art-обложки, ни Content ID. Поэтому отдельный DTO и отдельная витрина:
+ * здесь живут только адрес площадки, iframe-плеер и ссылки на страницы
+ * релизов, из которых плейлист собран.
+ */
+export class LandingMusicPlaylistDto {
+  @ApiProperty({ example: 'ii-pesni-hamitova-ilyshata', description: 'slug страницы плейлиста (./music/playlists/<slug>.html)' })
+  @IsString()
+  slug!: string;
+
+  @ApiProperty({ example: 'Плейлист', description: 'Метка в сайдбаре' })
+  @IsString()
+  label!: string;
+
+  @ApiProperty({ example: 'ИИ песни Хамитова Ильшата' })
+  @IsString()
+  shortTitle!: string;
+
+  @ApiProperty({ description: 'Заголовок плейлиста' })
+  @IsString()
+  title!: string;
+
+  @ApiProperty({ description: 'Описание плейлиста для карточки и детальной страницы' })
+  @IsString()
+  description!: string;
+
+  @ApiProperty({ example: '4 трека · 16 минут · 5 площадок', description: 'Короткая строка-факт' })
+  @IsString()
+  facts!: string;
+
+  @ApiProperty({ example: '2026-12-05', description: 'Дата, когда плейлист собрал все треки; ISO' })
+  @IsString()
+  releaseDate!: string;
+
+  @ApiProperty({ description: 'Обложка плейлиста; пусто — показываем первую обложку состава' })
+  @IsString()
+  coverUrl!: string;
+
+  @ApiProperty({ description: 'Ссылка на детальную страницу плейлиста' })
+  @IsString()
+  detailUrl!: string;
+
+  @ApiProperty({ type: () => LandingMusicEmbedDto, isArray: true, description: 'Встраиваемые плееры плейлиста' })
+  embeds!: LandingMusicEmbedDto[];
+
+  @ApiPropertyOptional({
+    type: () => LandingMusicLinkDto,
+    isArray: true,
+    description: 'Площадки без iframe — только ссылкой',
+    nullable: true,
+  })
+  @IsOptional()
+  links?: LandingMusicLinkDto[] | null;
+
+  @ApiProperty({
+    type: () => LandingMusicPlaylistEntryDto,
+    isArray: true,
+    description: 'Состав плейлиста; порядок = порядок треков на витрине',
+  })
+  entries!: LandingMusicPlaylistEntryDto[];
+}
+
 export class LandingMusicAlbumsResponse {
   @ApiProperty({ type: () => LandingMusicAlbumDto, isArray: true })
   albums!: LandingMusicAlbumDto[];
 
   @ApiProperty({ type: () => LandingMusicLabelDto, description: 'Общий лейбл — шапка секции' })
   label!: LandingMusicLabelDto;
+
+  @ApiProperty({
+    type: () => LandingMusicPlaylistDto,
+    isArray: true,
+    description: 'Плейлисты, собранные из релизов каталога',
+  })
+  playlists!: LandingMusicPlaylistDto[];
 }

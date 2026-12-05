@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { LandingMusicAlbumDto, LandingMusicAlbumsResponse, LandingMusicLabelDto } from './type';
+import { LandingMusicAlbumDto, LandingMusicAlbumsResponse, LandingMusicLabelDto, LandingMusicPlaylistDto } from './type';
 
 /**
  * Конфигурация музыкальных релизов лендинга.
@@ -365,8 +365,79 @@ export class MusicAlbumsService {
     },
   ];
 
+  /**
+   * Плейлисты лендинга: объекты, которые собраны на самих площадках из уже
+   * выложенных синглов. Это НЕ релиз конвейера - у них нет WAV-пака, своего
+   * арта и Content ID, поэтому здесь живут только адрес площадки, iframe и
+   * ссылки на страницы релизов-источников. Источник истины по адресам -
+   * `tmp/videoblog/songs/PLAYLISTS.md` §«Адреса 05.12.2026».
+   *
+   * Обложку плейлиста не выдумываем: коллажа из четырёх обложек в репозитории
+   * нет, поэтому `coverUrl` остаётся пустым и фронтенд подставляет обложку
+   * первого трека состава как визуальный якорь (не как подтверждённый арт).
+   */
+  private static readonly PLAYLISTS: LandingMusicPlaylistDto[] = [
+    {
+      slug: 'ii-pesni-hamitova-ilyshata',
+      label: 'Плейлист',
+      shortTitle: 'ИИ песни Хамитова Ильшата',
+      title: 'ИИ песни Хамитова Ильшата',
+      description:
+        'Четыре татарские ИИ-песни в одном плейлисте: «Бүре йөрәге», «Һәр Көн Матур», «Мең тапкыр кайтам», «Без дә бар». Каждая выходила отдельным синглом под своей группой, стили разные; здесь они идут подряд.',
+      facts: '4 трека · 16 минут · 5 площадок',
+      // Плейлист собран 05.12.2026 после того, как четыре сингла легли на витрины.
+      releaseDate: '2026-12-05',
+      coverUrl: '',
+      detailUrl: './music/playlists/ii-pesni-hamitova-ilyshata.html',
+      // Фрейминг подтверждён замером на двух площадках: Яндекс отдаёт живой
+      // плеер по адресу `iframe/playlists/<uuid>` (именно путь с uuid, а не
+      // альбомный `iframe/#/album`), Spotify embed отдаёт и адрес, и 4 track-id.
+      // Дефолт — Яндекс как первая позиция. VK/Звук/КИОН закрыты captcha или
+      // оболочкой без названия, поэтому идут только в links.
+      embeds: [
+        {
+          provider: 'yandex',
+          label: 'Яндекс Музыка',
+          embedUrl: 'https://music.yandex.ru/iframe/playlists/8f3ea167-f79d-baf5-8aa5-ce19e3d8b266',
+          href: 'https://music.yandex.ru/playlists/8f3ea167-f79d-baf5-8aa5-ce19e3d8b266',
+          height: 400,
+        },
+        {
+          provider: 'spotify',
+          label: 'Spotify',
+          embedUrl: 'https://open.spotify.com/embed/playlist/1qONaUjH2ylH6AeYIW86LE',
+          href: 'https://open.spotify.com/playlist/1qONaUjH2ylH6AeYIW86LE',
+          height: 400,
+        },
+      ],
+      links: [
+        {
+          label: 'VK Музыка',
+          href: 'https://vk.ru/music/playlist/6199487_21262594_409bc9da8809b4f750',
+        },
+        { label: 'Звук', href: 'https://zvuk.com/playlist/16401244' },
+        {
+          label: 'КИОН Музыка',
+          href: 'https://music.mts.ru/custom-playlist/2472747281/d08b9a0f-627e-8406-be44-e69663f0d317',
+        },
+      ],
+      // Порядок = порядок треков в плейлисте; длительности сняты из §Площадки
+      // соответствующих листов групп в tmp/videoblog/songs/.
+      entries: [
+        { releaseSlug: 'bure-yorage', title: 'Бүре йөрәге', artist: 'Канатсыз', duration: '4:19' },
+        { releaseSlug: 'har-ken-matur', title: 'Һәр Көн Матур', artist: 'Яз Җиле', duration: '4:16' },
+        { releaseSlug: 'meng-tapqir-qaytam', title: 'Мең тапкыр кайтам', artist: 'Йорт Кояшы', duration: '4:52' },
+        { releaseSlug: 'bez-da-bar', title: 'Без дә бар', artist: 'Экран Арты', duration: '3:07' },
+      ],
+    },
+  ];
+
   /** Просто конфигурация — без внешних ходов и кэшей. */
   getAllAlbums(): LandingMusicAlbumsResponse {
-    return { albums: MusicAlbumsService.ALBUMS, label: MusicAlbumsService.LABEL };
+    return {
+      albums: MusicAlbumsService.ALBUMS,
+      label: MusicAlbumsService.LABEL,
+      playlists: MusicAlbumsService.PLAYLISTS,
+    };
   }
 }
