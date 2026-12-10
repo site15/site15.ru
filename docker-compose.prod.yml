@@ -98,12 +98,21 @@ services:
       SITE_15_SSO_GOOGLE_OAUTH_CLIENT_SECRET_KEY: '${SITE_15_SSO_GOOGLE_OAUTH_CLIENT_SECRET_KEY:-}'
       SITE_15_SSO_DISABLE_EMAIL_VERIFICATION: '${SITE_15_SSO_DISABLE_EMAIL_VERIFICATION:-}'
       # ── MinIO ──
-      SITE_15_MINIO_SERVER_HOST: '${SITE_15_MINIO_SERVER_HOST:-site15_minio}'
+      # Hardcoded on purpose: Coolify's master UI overrides this variable with the
+      # generic alias `minio`, which does not resolve in this resource's network
+      # (getaddrinfo EAI_AGAIN). The service-key alias is unique on the shared
+      # `coolify` network, so the value must not come from the UI.
+      SITE_15_MINIO_SERVER_HOST: 'site15_minio'
       SITE_15_MINIO_ACCESS_KEY: '${SITE_15_MINIO_MINIO_ROOT_USER}'
       SITE_15_MINIO_SECRET_KEY: '${SITE_15_MINIO_MINIO_ROOT_PASSWORD}'
       SITE_15_CLIENT_MINIO_URL: '${SITE_15_CLIENT_MINIO_URL}'
       # ── Redis ──
-      SITE_15_KEYV_URL: '${SITE_15_KEYV_URL}'
+      # Hardcoded on purpose: the master UI returns the generic alias `redis`, which
+      # resolves to another resource's passwordless Redis → ERR AUTH → Keyv never
+      # initializes → /api/health hangs → unhealthy → 502. The password is
+      # interpolated from SITE_15_REDIS_REDIS_PASSWORD, the same value the redis
+      # service itself runs with.
+      SITE_15_KEYV_URL: 'redis://:${SITE_15_REDIS_REDIS_PASSWORD}@site15_redis:6379'
       # ── Notifications ──
       SITE_15_NOTIFICATIONS_MAIL_TRANSPORT: '${SITE_15_NOTIFICATIONS_MAIL_TRANSPORT:-}'
       SITE_15_NOTIFICATIONS_MAIL_DEFAULT_SENDER_NAME: '${SITE_15_NOTIFICATIONS_MAIL_DEFAULT_SENDER_NAME:-}'
