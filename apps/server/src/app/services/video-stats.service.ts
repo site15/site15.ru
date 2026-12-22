@@ -377,6 +377,24 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkHref: 'https://vkvideo.ru/video-241775994_456239093',
       shorts: VideoStatsService.SHORTS.filter((s) => s.parentYoutubeId === 'LKtXUJdm69g'),
     },
+    {
+      youtubeId: 'G9Yv6vxihTU',
+      rutubeId: '9107a06e586443bf979fad74596723d8',
+      vkId: '-241775994_456239110',
+      label: 'Часть 9 · Видео',
+      shortTitle: 'Часть 9',
+      cycleId: 'fullstack-ai',
+      techTags: 'Git Worktree · Whisper · Refactoring · Style Guide',
+      title: 'AI рефакторит свой код | worktree, задачи в параллель и style guide - Fullstack с AI - Часть 9',
+      description:
+        'Разбираю код, который нейронка написала до меня: в бэкенде однотипный boilerplate, а CRUD перемешан с бизнес-логикой. Диктую через Whisper три задачи, поднимаю git worktree и веду их в параллель, pull request сливаю в ветку part9. По пути ловлю то, чего не ждал: два рабочих дерева писали в одну базу, и шаг с выбором цвета машины упал на миграции.',
+      detailUrl: './videos/part-9.html',
+      repoUrl: 'https://github.com/kaufman-bot/kaufman-bot',
+      ytHref: 'https://youtu.be/G9Yv6vxihTU',
+      rutubeHref: 'https://rutube.ru/video/9107a06e586443bf979fad74596723d8/',
+      vkHref: 'https://vkvideo.ru/video-241775994_456239110',
+      shorts: VideoStatsService.SHORTS.filter((s) => s.parentYoutubeId === 'G9Yv6vxihTU'),
+    },
   ];
 
   constructor(
