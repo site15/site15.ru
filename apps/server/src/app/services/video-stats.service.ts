@@ -359,6 +359,24 @@ export class VideoStatsService implements OnApplicationBootstrap {
       vkHref: 'https://vkvideo.ru/video-241775994_456239084',
       shorts: VideoStatsService.SHORTS.filter((s) => s.parentYoutubeId === '3-Dz7GOlKxU'),
     },
+    {
+      youtubeId: 'LKtXUJdm69g',
+      rutubeId: '4fef17e7d5fb92e637b6c2533936b9a4',
+      vkId: '-241775994_456239093',
+      label: 'Часть 8 · Видео',
+      shortTitle: 'Часть 8',
+      cycleId: 'fullstack-ai',
+      techTags: 'GitHub Issues · AI Coder · GitHub Actions · OpenSpec',
+      title: 'AI пишет код по задачам GitHub | запуск с телефона, лейблы и архив - Fullstack с AI - Часть 8',
+      description:
+        'Убираю разработку из среды: завожу issue с телефона, вешаю лейбл, GitHub Action подтягивает кодера. Сначала спецификация отдельным pull request, код - по команде в комментарии. Правки теми же комментариями, мердж через тесты, сквош закрывает задачу и отправляет change в архив. Тем же способом закрываю живую болячку: туннель меняет адрес при каждом старте.',
+      detailUrl: './videos/part-8.html',
+      repoUrl: 'https://github.com/kaufman-bot/kaufman-bot',
+      ytHref: 'https://youtu.be/LKtXUJdm69g',
+      rutubeHref: 'https://rutube.ru/video/4fef17e7d5fb92e637b6c2533936b9a4/',
+      vkHref: 'https://vkvideo.ru/video-241775994_456239093',
+      shorts: VideoStatsService.SHORTS.filter((s) => s.parentYoutubeId === 'LKtXUJdm69g'),
+    },
   ];
 
   constructor(
