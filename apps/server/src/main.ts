@@ -30,6 +30,7 @@ import { appFolder, rootFolder } from './environments/environment';
 import { FEATURE_MODULE_IMPORTS, FeatureModule } from './feature.module';
 import { maskSecretsInApplicationLogs } from './app/logger-secrets-mask';
 import { shouldPrintApplicationEnvs, tuneHttpLogs } from './app/logging';
+import { DeployNotificationService } from './app/services/deploy-notification.service';
 import { landingCleanUrlMiddleware } from './app/landing-clean-url.middleware';
 import { INFRASTRUCTURE_MODULE_IMPORTS } from './infrastructure.module';
 import { replaceEnvs } from './replace-envs';
@@ -52,6 +53,10 @@ bootstrapNestApplication({
           packageJsonFile: join(rootFolder, PACKAGE_JSON_FILE),
           nxProjectJsonFile: join(appFolder, PROJECT_JSON_FILE),
           envFile: join(rootFolder, '.env'),
+          // ProjectUtils перезаписывает .env и example.env на каждом старте.
+          // В watch-режиме (nx serve server) это даёт бесконечный цикл
+          // перезапусков, а заполненный вручную .env может потерять значения.
+          updateEnvFile: false,
           // В проде дамп переменных печатается только по запросу: сотни строк
           // на каждый рестарт, а значения и так скрыты маскировкой
           printAllApplicationEnvs: shouldPrintApplicationEnvs(),
@@ -100,6 +105,12 @@ bootstrapNestApplication({
                 await replaceEnvs();
                 await createAndFillDatabases();
               }
+            }
+          },
+          async postListen(options) {
+            // Порт уже открыт: именно этот момент означает, что сайт поднялся
+            if (options.app && !isInfrastructureMode()) {
+              options.app.get(DeployNotificationService).notifyDeploy();
             }
           },
         },

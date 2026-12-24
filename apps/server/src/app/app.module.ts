@@ -21,6 +21,7 @@ import { ProjectKnowledgeService } from './services/project-knowledge.service';
 import { ChatService } from './services/chat.service';
 import { TelegramEscalationService } from './services/telegram-escalation.service';
 import { TelegramUpdatesService } from './services/telegram-updates.service';
+import { DeployNotificationService } from './services/deploy-notification.service';
 import { ChatHistoryService } from './services/chat-history.service';
 import { ChatQueueService } from './services/chat-queue.service';
 import { METRICS_FEATURE } from '@site15/metrics';
@@ -102,6 +103,7 @@ export const { AppModule } = createNestModule({
     ChatService,
     TelegramEscalationService,
     TelegramUpdatesService,
+    DeployNotificationService,
     ChatHistoryService,
     ChatQueueService,
     { provide: APP_FILTER, useClass: AppExceptionsFilter },
