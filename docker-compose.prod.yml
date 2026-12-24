@@ -132,6 +132,12 @@ services:
       SITE_15_FLOW_CONTROLLER_API_KEY: '${SITE_15_FLOW_CONTROLLER_API_KEY:-}'
       # ── Proxy ──
       SITE_15_HTTP_PROXY_URL: '${SITE_15_HTTP_PROXY_URL:-}'
+      # ── OpenRouter (site chat LLM) ──
+      SITE_15_OPEN_ROUTER_API_KEY: '${SITE_15_OPEN_ROUTER_API_KEY:-}'
+      # ── Логи: по умолчанию компактные, флаги включаются на время разбора ──
+      SITE_15_LOG_LEVEL: '${SITE_15_LOG_LEVEL:-}'
+      SITE_15_LOG_HTTP_FULL: '${SITE_15_LOG_HTTP_FULL:-}'
+      SITE_15_LOG_ENVS: '${SITE_15_LOG_ENVS:-}'
     volumes:
       - site15_logs:/app/logs
     extra_hosts:

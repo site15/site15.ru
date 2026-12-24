@@ -7,7 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { ChatSessionScalarFieldEnumInterface } from './chat-session-scalar-field-enum.interface';
 import { SsoRefreshSessionScalarFieldEnumInterface } from './sso-refresh-session-scalar-field-enum.interface';
+import { ChatMessageScalarFieldEnumInterface } from './chat-message-scalar-field-enum.interface';
 import { SsoRoleInterface } from './sso-role.interface';
 import { SsoTenantScalarFieldEnumInterface } from './sso-tenant-scalar-field-enum.interface';
 import { SsoOAuthTokenScalarFieldEnumInterface } from './sso-o-auth-token-scalar-field-enum.interface';
@@ -25,6 +27,8 @@ export interface SsoEntitiesInterface {
     SsoOAuthProviderSettings: SsoOAuthProviderSettingsScalarFieldEnumInterface;
     SsoOAuthToken: SsoOAuthTokenScalarFieldEnumInterface;
     SsoTenant: SsoTenantScalarFieldEnumInterface;
+    ChatSession: ChatSessionScalarFieldEnumInterface;
+    ChatMessage: ChatMessageScalarFieldEnumInterface;
     role: SsoRoleInterface;
 }
 export namespace SsoEntitiesInterface {

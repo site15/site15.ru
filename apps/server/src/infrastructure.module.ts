@@ -39,19 +39,24 @@ export const INFRASTRUCTURE_MODULE_IMPORTS = [
     },
   }),
   // postgresql
+  // bitnamilegacy - это тот же bitnami-образ, перенесённый на Docker Hub после
+  // закрытия public.ecr.aws/bitnami: переменные (POSTGRESQL_*) и пути томов
+  // (/bitnami/postgresql), которые генерирует @nestjs-mod, им продолжают подходить.
   DockerComposePostgreSQL.forRoot({
-    staticConfiguration: { image: 'public.ecr.aws/bitnami/postgresql:15.10.0' },
+    staticConfiguration: { image: 'bitnamilegacy/postgresql:15.10.0-debian-12-r0' },
   }),
   // redis
   DockerComposeRedis.forRoot({
-    staticConfiguration: { image: 'public.ecr.aws/bitnami/redis:7.4.1' },
+    staticConfiguration: { image: 'bitnamilegacy/redis:7.4.1-debian-12-r0' },
   }),
   // minio
   DockerComposeMinio.forRoot({
-    staticConfiguration: { image: 'public.ecr.aws/bitnami/minio:2024.11.7' },
+    staticConfiguration: { image: 'bitnamilegacy/minio:2024.11.7-debian-12-r0' },
   }),
   // maildev
-  DockerComposeMaildev.forRoot(),
+  DockerComposeMaildev.forRoot({
+    staticConfiguration: { smtpPort: 1025, webPort: 1080 },
+  }),
   // sso
   DockerComposePostgreSQL.forFeatureAsync({
     featureModuleName: SSO_FEATURE,

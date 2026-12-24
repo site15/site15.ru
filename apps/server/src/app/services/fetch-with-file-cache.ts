@@ -5,6 +5,7 @@ import { HttpsProxyAgent } from 'https-proxy-agent';
 import { SocksProxyAgent } from 'socks-proxy-agent';
 import { globalPrismaClient } from './global';
 import { globalAppEnvironments } from './global';
+import { maskSecrets } from './secrets-mask';
 
 /**
  * ===== НАСТРОЙКИ =====
@@ -87,7 +88,7 @@ function getProxyAgent(
     return undefined;
   }
   if (!/^(https?|socks\d?):\/\//i.test(proxyUrl)) {
-    console.warn(`SITE_15_HTTP_PROXY_URL has unsupported scheme, proxy is ignored: ${proxyUrl}`);
+    console.warn(`SITE_15_HTTP_PROXY_URL has unsupported scheme, proxy is ignored: ${maskSecrets(proxyUrl)}`);
     return undefined;
   }
   if (/^socks\d?:\/\//i.test(proxyUrl)) {
@@ -174,4 +175,38 @@ export const customFetch = async function cachedFetch(
     status: response.status,
     headers: response.headers as any,
   });
+};
+
+/**
+ * Запрос через прокси с падением на прямое соединение.
+ *
+ * Прокси нужен там, где хост недостижим из сети сервера, но он внешний и лежит
+ * целиком: таймаут CONNECT висит на 30 с и уносит ответ чата или эскалации,
+ * хотя тот же запрос напрямую проходит за сотню миллисекунд. customFetch
+ * бросает только сетевые ошибки (validateStatus пропускает 4xx/5xx), поэтому
+ * любое исключение считаем отказом транспорта и пробуем без агента.
+ *
+ * Для POST это потенциальный дубль (запрос мог уйти и потеряться на ответе),
+ * поэтому приём оправдан там, где повтор дешевле молчаливого mock-ответа.
+ */
+export const customFetchWithDirectFallback = async function cachedFetchWithDirectFallback(
+  url: string,
+  options?: AxiosRequestConfig,
+  skipCache?: boolean,
+): Promise<Response> {
+  const proxyUrl = globalAppEnvironments?.httpProxyUrl;
+
+  try {
+    return await customFetch(url, options, skipCache);
+  } catch (error) {
+    if (!proxyUrl || options?.proxy === false) {
+      throw error;
+    }
+
+    const reason = error instanceof Error ? error.message : String(error);
+    // URL целиком masked: адрес Bot API несёт токен в пути, и в логе он лишний
+    console.warn(`Proxy ${maskSecrets(proxyUrl)} failed for ${maskSecrets(url)} (${reason}), retrying without proxy`);
+
+    return customFetch(url, { ...(options || {}), proxy: false }, skipCache);
+  }
 };

@@ -1,13 +1,13 @@
 generator client {
   provider = "prisma-client"
-  
+
   output   = "../../../../../libs/feature/sso/src/lib/generated/prisma-client"
-  
+
   previewFeatures = ["queryCompiler","driverAdapters"]
-  
+
   moduleFormat = "cjs"
-  
-  
+
+
 }
 datasource db {
   provider          = "postgres"
@@ -232,4 +232,42 @@ model SsoTenant {
   SsoUser           SsoUser[]
 
   @@index([public], map: "IDX_SSO_TENANTS__PUBLIC")
+}
+
+/// Чат-сессия пользователя
+model ChatSession {
+  id          String   @id(map: "PK_CHAT_SESSIONS") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  userId      String   @db.VarChar(255) // анонимный ID или ID авторизованного пользователя
+  tenantId    String?  @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamp(6)
+  updatedAt   DateTime @default(now()) @db.Timestamp(6)
+
+  messages    ChatMessage[]
+
+  @@index([userId], map: "IDX_CHAT_SESSIONS__USER_ID")
+  @@index([tenantId], map: "IDX_CHAT_SESSIONS__TENANT_ID")
+}
+
+/// Сообщение в чате
+model ChatMessage {
+  id          String   @id(map: "PK_CHAT_MESSAGES") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  sessionId   String   @db.Uuid
+  role        String   @db.VarChar(20) // 'user' | 'assistant' | 'system'
+  content     String   @db.Text
+  sources     Json?    // массив источников { partNum, time }
+  steps       Json?    // шаги агента
+  status      String   @default("answered") @db.VarChar(20) // 'pending' | 'answered' | 'failed'
+  error       String?  @db.Text // почему ответ не состоялся
+  // Аналитика затрат на ответ: берётся из usage ответа OpenRouter, наружу не отдаётся
+  llmModel         String?  @db.VarChar(120)
+  promptTokens     Int?
+  completionTokens Int?
+  costUsd          Decimal? @db.Decimal(14, 8)
+  createdAt   DateTime @default(now()) @db.Timestamp(6)
+
+  session     ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId], map: "IDX_CHAT_MESSAGES__SESSION_ID")
+  @@index([createdAt], map: "IDX_CHAT_MESSAGES__CREATED_AT")
+  @@index([status, createdAt], map: "IDX_CHAT_MESSAGES__STATUS")
 }

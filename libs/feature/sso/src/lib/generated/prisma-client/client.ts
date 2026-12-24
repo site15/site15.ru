@@ -76,5 +76,15 @@ export type SsoOAuthToken = Prisma.SsoOAuthTokenModel
  * 
  */
 export type SsoTenant = Prisma.SsoTenantModel
+/**
+ * Model ChatSession
+ * Чат-сессия пользователя
+ */
+export type ChatSession = Prisma.ChatSessionModel
+/**
+ * Model ChatMessage
+ * Сообщение в чате
+ */
+export type ChatMessage = Prisma.ChatMessageModel
 
 

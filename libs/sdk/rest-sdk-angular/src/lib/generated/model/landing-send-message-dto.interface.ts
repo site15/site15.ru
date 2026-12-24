@@ -11,7 +11,7 @@
 
 export interface LandingSendMessageDtoInterface { 
     name?: string;
-    email: string;
+    email?: string;
     message: string;
 }
 

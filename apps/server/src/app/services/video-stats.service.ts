@@ -484,6 +484,40 @@ export class VideoStatsService implements OnApplicationBootstrap {
   }
 
   /**
+   * Выпуски серии, привязанные к номерам частей корпуса знаний. Номер берётся из
+   * detailUrl («./videos/part-3.html»), а не из порядка массива: вставка выпуска в
+   * середину списка иначе рассинхронизирует таймкоды ответов чата с видео.
+   */
+  getSeriesCatalog(): Array<{
+    partNum: number;
+    youtubeId: string;
+    rutubeId?: string;
+    vkId?: string;
+    title: string;
+  }> {
+    const catalog: Array<{ partNum: number; youtubeId: string; rutubeId?: string; vkId?: string; title: string }> = [];
+
+    for (const video of VideoStatsService.VIDEOS) {
+      const partNum = Number(/part-(\d+)\.html/.exec(video.detailUrl || '')?.[1]);
+
+      // Без youtubeId кадр не на что поставить: точка старта известна только YouTube
+      if (!partNum || !video.youtubeId) {
+        continue;
+      }
+
+      catalog.push({
+        partNum,
+        youtubeId: video.youtubeId,
+        rutubeId: video.rutubeId || undefined,
+        vkId: video.vkId || undefined,
+        title: video.shortTitle || video.title,
+      });
+    }
+
+    return catalog;
+  }
+
+  /**
    * Шедулер: перебирает все видео и shorts из конфига и обновляет их статистику
    * внешними запросами к площадкам. Вызывается по интервалу и при старте.
    *

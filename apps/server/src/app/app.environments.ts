@@ -75,4 +75,41 @@ export class AppEnvironments {
     hideValueFromOutputs: true,
   })
   httpProxyUrl?: string;
+
+  @EnvModelProperty({
+    description: 'OpenRouter API key for the site chat LLM (https://openrouter.ai/keys)',
+    hideValueFromOutputs: true,
+  })
+  openRouterApiKey?: string;
+
+  @EnvModelProperty({
+    description: 'OpenRouter model override for the site chat; unset means pick cheap models from the catalog',
+    // Модели ChatService подбирает из каталога OpenRouter (дёшево → дорого),
+    // поэтому дефолта здесь нет: значение нужно только как явный override
+    // на время разбора проблемы с подборкой.
+  })
+  openRouterModel?: string;
+
+  @EnvModelProperty({
+    description: 'OpenRouter API base URL',
+    default: 'https://openrouter.ai/api/v1',
+  })
+  openRouterBaseUrl?: string;
+
+  // Флаги ниже читаются до построения DI (app/logging.ts), поэтому значения
+  // берутся из окружения процесса, а не из модели
+  @EnvModelProperty({
+    description: 'Pino log level for the running process: info by default, debug turns service debug lines on',
+  })
+  logLevel?: string;
+
+  @EnvModelProperty({
+    description: 'true logs every http request with full req/res dump, otherwise api requests get a single compact line',
+  })
+  logHttpFull?: boolean;
+
+  @EnvModelProperty({
+    description: 'true prints the whole environment on startup (dev does it anyway)',
+  })
+  logEnvs?: boolean;
 }

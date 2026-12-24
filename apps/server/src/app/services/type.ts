@@ -355,6 +355,244 @@ export class ChatListMessagesResponse {
   messages!: ChatMessageDto[];
 }
 
+/* ---------------- Chat (Agentic RAG) ---------------- */
+
+export class ChatAskDto {
+  @ApiProperty()
+  @IsNotEmpty()
+  @IsString()
+  question!: string;
+
+  @ApiPropertyOptional({ type: [Object] })
+  @IsOptional()
+  history?: Array<{ role: 'user' | 'assistant'; content: string }>;
+
+  @ApiPropertyOptional({ description: 'ID пользователя для rate limiting' })
+  @IsOptional()
+  @IsString()
+  userId?: string;
+
+  @ApiPropertyOptional({ description: 'UUID сессии из localStorage клиента' })
+  @IsOptional()
+  @IsString()
+  sessionId?: string;
+
+  @ApiPropertyOptional({ description: 'Начать новый диалог вместо продолжения последнего' })
+  @IsOptional()
+  newSession?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Личный режим: реплика уходит оператору, ассистент её не обрабатывает',
+  })
+  @IsOptional()
+  direct?: boolean;
+}
+
+export class AgentStepDto {
+  @ApiProperty({ enum: ['search', 'read', 'think'] })
+  type!: 'search' | 'read' | 'think';
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  query?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  results?: Array<{
+    partNum: number;
+    time: string;
+    text: string;
+    score: number;
+  }>;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  content?: string;
+}
+
+/**
+ * Релиз каталога «Музыка», чей фрагмент ушёл в ответ. Плеер поднимается на
+ * клиенте по embeds: в корпусе страниц есть только слаг релиза, а адреса
+ * витрин живут в конфиге музыки и могут поменяться без правки истории.
+ */
+export type ChatMusicTrackDto = {
+  slug: string;
+  title: string;
+  artist: string;
+  /** Тип в карточке: Альбом / Сингл / Плейлист */
+  kind: string;
+  detailUrl: string;
+  coverUrl: string;
+  embeds: Array<{ provider: string; label: string; embedUrl: string; href: string; height?: number | null }>;
+};
+
+/** Источник ответа: часть корпуса, таймкод и слаг страницы-раздела по нему */
+export type ChatSourceDto = { partNum: number; time: string; label?: string; section?: string };
+
+export class ChatResponseDto {
+  @ApiProperty()
+  answer!: string;
+
+  @ApiProperty({ type: [AgentStepDto] })
+  steps!: AgentStepDto[];
+
+  @ApiProperty({ type: [Object] })
+  sources!: ChatSourceDto[];
+
+  @ApiPropertyOptional({
+    type: [Object],
+    description: 'Кадры из видео серии по найденным источникам: мини-плеер стартует с этого таймкода',
+  })
+  @IsOptional()
+  videoClips?: Array<{
+    partNum: number;
+    time: string;
+    seconds: number;
+    youtubeId: string;
+    rutubeId?: string;
+    vkId?: string;
+    title: string;
+  }>;
+
+  @ApiPropertyOptional({
+    type: [Object],
+    description: 'Релизы каталога «Музыка» по найденным разделам: под ответом встаёт их плеер',
+  })
+  @IsOptional()
+  musicTracks?: ChatMusicTrackDto[];
+
+  @ApiPropertyOptional({ description: 'UUID сессии, в которую сохранён диалог' })
+  @IsOptional()
+  @IsString()
+  sessionId?: string;
+}
+
+export class ChatHistoryMessageDto {
+  @ApiProperty({ description: 'UUID реплики — по нему клиент понимает, что ответ по вопросу пришёл' })
+  @IsString()
+  id!: string;
+
+  @ApiProperty({ description: 'Роль автора реплики' })
+  @IsString()
+  role!: string;
+
+  @ApiProperty()
+  @IsString()
+  content!: string;
+
+  @ApiPropertyOptional({ type: [Object] })
+  @IsOptional()
+  sources?: ChatSourceDto[];
+
+  @ApiPropertyOptional({
+    type: [Object],
+    description: 'Кадры из видео по источникам реплики: мини-плеер стартует с найденного таймкода',
+  })
+  @IsOptional()
+  videoClips?: Array<{
+    partNum: number;
+    time: string;
+    seconds: number;
+    youtubeId: string;
+    rutubeId?: string;
+    vkId?: string;
+    title: string;
+  }>;
+
+  @ApiPropertyOptional({
+    type: [Object],
+    description: 'Релизы каталога «Музыка» по источникам реплики: пересобираются на чтении истории',
+  })
+  @IsOptional()
+  musicTracks?: ChatMusicTrackDto[];
+
+  @ApiPropertyOptional({ type: [Object] })
+  @IsOptional()
+  steps?: any[];
+
+  @ApiPropertyOptional({
+    enum: ['pending', 'answered', 'failed'],
+    description: 'pending — ответ ещё обрабатывается, failed — не состоялся (например, сервер перезапустился)',
+  })
+  @IsOptional()
+  @IsString()
+  status?: string;
+
+  @ApiPropertyOptional({ description: 'Причина отказа, если status=failed' })
+  @IsOptional()
+  @IsString()
+  error?: string;
+
+  @ApiProperty({ description: 'ISO-время реплики — клиент показывает его вместо текущего' })
+  @IsString()
+  createdAt!: string;
+}
+
+export class ChatHistoryResponse {
+  @ApiPropertyOptional({ description: 'UUID найденной сессии, отсутствует если диалогов не было' })
+  @IsOptional()
+  @IsString()
+  sessionId?: string;
+
+  @ApiProperty({ type: [ChatHistoryMessageDto] })
+  messages!: ChatHistoryMessageDto[];
+}
+
+/**
+ * Ответ POST chat/ask в асинхронном режиме: вопрос принят в очередь, ответ
+ * придёт отдельной строкой в chat/history. Если visitor id нет и сессия не
+ * заведена, сервер обрабатывает запрос на месте и отдаёт готовый ответ.
+ */
+export class ChatAskQueuedResponse {
+  @ApiProperty({ description: 'true — вопрос в очереди, жди ответ в истории' })
+  accepted!: boolean;
+
+  @ApiPropertyOptional({ description: 'UUID строки вопроса, по нему отслеживается статус' })
+  @IsOptional()
+  @IsString()
+  messageId?: string;
+
+  @ApiPropertyOptional({ description: 'UUID сессии, в которую поставлен вопрос' })
+  @IsOptional()
+  @IsString()
+  sessionId?: string;
+
+  @ApiPropertyOptional({ description: 'Готовый ответ: приходит при отказе валидации или когда сессии нет' })
+  @IsOptional()
+  @IsString()
+  answer?: string;
+
+  @ApiPropertyOptional({ type: [Object] })
+  @IsOptional()
+  steps?: any[];
+
+  @ApiPropertyOptional({ type: [Object] })
+  @IsOptional()
+  sources?: ChatSourceDto[];
+
+  @ApiPropertyOptional({
+    type: [Object],
+    description: 'Кадры из видео по источникам ответа (только при синхронной обработке)',
+  })
+  @IsOptional()
+  videoClips?: Array<{
+    partNum: number;
+    time: string;
+    seconds: number;
+    youtubeId: string;
+    rutubeId?: string;
+    vkId?: string;
+    title: string;
+  }>;
+
+  @ApiPropertyOptional({
+    type: [Object],
+    description: 'Релизы каталога «Музыка» по источникам ответа (только при синхронной обработке)',
+  })
+  @IsOptional()
+  musicTracks?: ChatMusicTrackDto[];
+}
+
 /* ---------------- Video stats (landing) ---------------- */
 
 export class VideoChannelStatsDto {

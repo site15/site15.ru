@@ -28,6 +28,8 @@ import { join } from 'path';
 import { createAndFillDatabases, fillAllNeedDatabaseEnvsFromOneMain } from './create-and-fill-databases';
 import { appFolder, rootFolder } from './environments/environment';
 import { FEATURE_MODULE_IMPORTS, FeatureModule } from './feature.module';
+import { maskSecretsInApplicationLogs } from './app/logger-secrets-mask';
+import { shouldPrintApplicationEnvs, tuneHttpLogs } from './app/logging';
 import { landingCleanUrlMiddleware } from './app/landing-clean-url.middleware';
 import { INFRASTRUCTURE_MODULE_IMPORTS } from './infrastructure.module';
 import { replaceEnvs } from './replace-envs';
@@ -50,7 +52,9 @@ bootstrapNestApplication({
           packageJsonFile: join(rootFolder, PACKAGE_JSON_FILE),
           nxProjectJsonFile: join(appFolder, PROJECT_JSON_FILE),
           envFile: join(rootFolder, '.env'),
-          printAllApplicationEnvs: true,
+          // В проде дамп переменных печатается только по запросу: сотни строк
+          // на каждый рестарт, а значения и так скрыты маскировкой
+          printAllApplicationEnvs: shouldPrintApplicationEnvs(),
         },
       }),
       DefaultNestApplicationInitializer.forRoot({
@@ -62,6 +66,14 @@ bootstrapNestApplication({
           mode: isInfrastructureMode() ? 'silent' : 'listen',
           async preListen(options) {
             if (options.app) {
+              // Значения переменных с hideValueFromOutputs вырезаются из консоли:
+              // дальше они попадают в вывод только через этот логгер.
+              maskSecretsInApplicationLogs(options.app);
+
+              // Тот же приём к HTTP-записям: модуль не принимает свою
+              // конфигурацию, поэтому режем дамп уже на собранном pino
+              tuneHttpLogs(options.app.get(Logger));
+
               // До express.static из ServeStaticModule: clean-URL лендинга
               // (/music/bez-da-bar → bez-da-bar.html) должен переписываться раньше статики.
               options.app.use(landingCleanUrlMiddleware(join(__dirname, '..', 'client')));

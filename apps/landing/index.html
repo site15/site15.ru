@@ -2886,6 +2886,16 @@
             <div class="absolute top-0 left-0 w-8 h-8 border-r-4 border-b-4 border-black bg-neo-pink"></div>
             <div class="absolute bottom-0 right-0 w-8 h-8 border-l-4 border-t-4 border-black bg-neo-green"></div>
             <h2 class="text-5xl font-black mb-2 uppercase text-center">Связь</h2>
+            <!-- Чат живёт на этой же странице и открывается плавающей кнопкой; здесь
+                 тот же вход, кому неудобно тянуться к углу. Форма ниже - запасной путь,
+                 когда письмо нужнее переписки -->
+            <div class="mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gray-50 border-4 border-gray-200 p-4">
+                <p class="font-mono text-sm text-gray-600 text-center sm:text-left">Быстрее - в чате: он на этой странице, уточнять можно по ходу.</p>
+                <button type="button" data-chat-open
+                    class="shrink-0 px-5 py-3 bg-neo-green text-neo-black font-black uppercase border-4 border-black hover:bg-neo-yellow transition-all shadow-neo hover:shadow-neo-hover">
+                    Спросить в чате <i data-lucide="message-circle" class="inline-block w-4 h-4 ml-1"></i>
+                </button>
+            </div>
             <!-- Тема свободная: полей «Компания» и «Должность» нет, писать можно по любому поводу.
                  Контакт для ответа просим прямо в тексте, потому что форма анонимная и почта письма
                  не возвращается. -->
@@ -3039,7 +3049,7 @@
     <script src="./js/coin.js"></script>
     <script src="./js/utils.js"></script>
     <script src="./js/main.js"></script>
-    <script src="./js/chat.js"></script>
+    <script src="./js/chat-widget.js"></script>
     <script src="./js/scroll-top.js"></script>
     <script src="./js/tag-data.js"></script>
     <script src="./js/stats-trend.js"></script>

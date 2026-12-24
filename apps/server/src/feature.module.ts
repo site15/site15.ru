@@ -21,6 +21,8 @@ import { terminusHealthCheckModuleForRootAsyncOptions } from './integrations/ter
 import { webhookModuleForRootAsyncOptions } from './integrations/webhook-integration.configuration';
 
 export const FEATURE_MODULE_IMPORTS = [
+  // Компактный HTTP-лог настраивается в main.ts (app/logging.ts): конфигурация,
+  // переданная в этот модуль, до собранного pinoHttp не доходит
   NestjsPinoLoggerModule.forRoot(),
   TerminusHealthCheckModule.forRootAsync(terminusHealthCheckModuleForRootAsyncOptions()),
   PrismaToolsModule.forRoot(),

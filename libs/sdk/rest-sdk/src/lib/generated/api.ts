@@ -106,6 +106,25 @@ export interface ChatMessageDto {
 /**
  * 
  * @export
+ * @enum {string}
+ */
+
+export const ChatMessageScalarFieldEnum = {
+    Id: 'id',
+    SessionId: 'sessionId',
+    Role: 'role',
+    Content: 'content',
+    Sources: 'sources',
+    Steps: 'steps',
+    CreatedAt: 'createdAt'
+} as const;
+
+export type ChatMessageScalarFieldEnum = typeof ChatMessageScalarFieldEnum[keyof typeof ChatMessageScalarFieldEnum];
+
+
+/**
+ * 
+ * @export
  * @interface ChatSendMessageDto
  */
 export interface ChatSendMessageDto {
@@ -128,6 +147,23 @@ export interface ChatSendMessageDto {
      */
     'name'?: string;
 }
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const ChatSessionScalarFieldEnum = {
+    Id: 'id',
+    UserId: 'userId',
+    TenantId: 'tenantId',
+    CreatedAt: 'createdAt',
+    UpdatedAt: 'updatedAt'
+} as const;
+
+export type ChatSessionScalarFieldEnum = typeof ChatSessionScalarFieldEnum[keyof typeof ChatSessionScalarFieldEnum];
+
+
 /**
  * 
  * @export
@@ -1358,6 +1394,12 @@ export interface LandingAllStatsDto {
     'ragSystemStats': RepoStatsDto;
     /**
      * 
+     * @type {RepoStatsDto}
+     * @memberof LandingAllStatsDto
+     */
+    'opworkStats': RepoStatsDto;
+    /**
+     * 
      * @type {DevToStatsDto}
      * @memberof LandingAllStatsDto
      */
@@ -1397,6 +1439,401 @@ export interface LandingAllStatsResponse {
 /**
  * 
  * @export
+ * @interface LandingMetricHistoryResponse
+ */
+export interface LandingMetricHistoryResponse {
+    /**
+     * 
+     * @type {Array<MetricHistoryItemDto>}
+     * @memberof LandingMetricHistoryResponse
+     */
+    'items': Array<MetricHistoryItemDto>;
+}
+/**
+ * 
+ * @export
+ * @interface LandingMusicAlbumDto
+ */
+export interface LandingMusicAlbumDto {
+    /**
+     * slug — ключ релиза в адресе его детальной страницы (./music/<slug>.html) и папке обложки; у сингла строится от названия песни, у страницы группы свой ключ — artistSlug
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'slug': string;
+    /**
+     * Метка в списке релизов: тип релиза на витрине
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'label': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'shortTitle': string;
+    /**
+     * Строка жанра/мета для карточки
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'techTags': string;
+    /**
+     * Заголовок релиза
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'title': string;
+    /**
+     * Имя исполнителя, под которым релиз лежит на витринах
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'artist': string;
+    /**
+     * Тип релиза: сингл или альбом
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'releaseKind': LandingMusicAlbumDtoReleaseKindEnum;
+    /**
+     * Общий лейбл релиза (импринт)
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'imprint': string;
+    /**
+     * Псевдоним, под которым вышел релиз; null — под своим именем
+     * @type {object}
+     * @memberof LandingMusicAlbumDto
+     */
+    'projectAlias'?: object | null;
+    /**
+     * Концепция проекта — одна строка для карточки релиза
+     * @type {object}
+     * @memberof LandingMusicAlbumDto
+     */
+    'projectNote'?: object | null;
+    /**
+     * Slug страницы группы на лендинге (./music/artists/<slug>.html); null — у релизов без группы
+     * @type {object}
+     * @memberof LandingMusicAlbumDto
+     */
+    'artistSlug'?: object | null;
+    /**
+     * Описание релиза для карточки и детальной страницы
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'description': string;
+    /**
+     * Короткая строка-факт
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'facts': string;
+    /**
+     * Дата релиза в ISO; на витрине форматируется по-русски
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'releaseDate': string;
+    /**
+     * Ссылка на обложку (относительная от корня лендинга)
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'coverUrl': string;
+    /**
+     * Ссылка на детальную страницу альбома
+     * @type {string}
+     * @memberof LandingMusicAlbumDto
+     */
+    'detailUrl': string;
+    /**
+     * Встраиваемые плееры
+     * @type {Array<LandingMusicEmbedDto>}
+     * @memberof LandingMusicAlbumDto
+     */
+    'embeds': Array<LandingMusicEmbedDto>;
+    /**
+     * Площадки без iframe — только ссылкой
+     * @type {Array<LandingMusicLinkDto>}
+     * @memberof LandingMusicAlbumDto
+     */
+    'links'?: Array<LandingMusicLinkDto>;
+    /**
+     * Трек-лист
+     * @type {Array<LandingMusicTrackDto>}
+     * @memberof LandingMusicAlbumDto
+     */
+    'tracks'?: Array<LandingMusicTrackDto>;
+    /**
+     * Подпись релиза; нет — берётся LABEL.tagline
+     * @type {object}
+     * @memberof LandingMusicAlbumDto
+     */
+    'tagline'?: object | null;
+}
+
+export const LandingMusicAlbumDtoReleaseKindEnum = {
+    Album: 'album',
+    Single: 'single'
+} as const;
+
+export type LandingMusicAlbumDtoReleaseKindEnum = typeof LandingMusicAlbumDtoReleaseKindEnum[keyof typeof LandingMusicAlbumDtoReleaseKindEnum];
+
+/**
+ * 
+ * @export
+ * @interface LandingMusicAlbumsResponse
+ */
+export interface LandingMusicAlbumsResponse {
+    /**
+     * 
+     * @type {Array<LandingMusicAlbumDto>}
+     * @memberof LandingMusicAlbumsResponse
+     */
+    'albums': Array<LandingMusicAlbumDto>;
+    /**
+     * Общий лейбл — шапка секции
+     * @type {LandingMusicLabelDto}
+     * @memberof LandingMusicAlbumsResponse
+     */
+    'label': LandingMusicLabelDto;
+    /**
+     * Плейлисты, собранные из релизов каталога
+     * @type {Array<LandingMusicPlaylistDto>}
+     * @memberof LandingMusicAlbumsResponse
+     */
+    'playlists': Array<LandingMusicPlaylistDto>;
+}
+/**
+ * 
+ * @export
+ * @interface LandingMusicEmbedDto
+ */
+export interface LandingMusicEmbedDto {
+    /**
+     * Ключ площадки: yandex | spotify | soundcloud
+     * @type {string}
+     * @memberof LandingMusicEmbedDto
+     */
+    'provider': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LandingMusicEmbedDto
+     */
+    'label': string;
+    /**
+     * Значение src для iframe
+     * @type {string}
+     * @memberof LandingMusicEmbedDto
+     */
+    'embedUrl': string;
+    /**
+     * Прямая ссылка на релиз на этой площадке
+     * @type {string}
+     * @memberof LandingMusicEmbedDto
+     */
+    'href': string;
+    /**
+     * Рекомендуемая высота плеера в px (у площадок разная плотность разметки)
+     * @type {object}
+     * @memberof LandingMusicEmbedDto
+     */
+    'height'?: object | null;
+}
+/**
+ * 
+ * @export
+ * @interface LandingMusicLabelDto
+ */
+export interface LandingMusicLabelDto {
+    /**
+     * Название лейбла на витринах
+     * @type {string}
+     * @memberof LandingMusicLabelDto
+     */
+    'name': string;
+    /**
+     * Строка-подпись под шапкой секции «Музыка»
+     * @type {string}
+     * @memberof LandingMusicLabelDto
+     */
+    'tagline': string;
+    /**
+     * Как устроены релизы: сингл = свой псевдоним, часть — под своим именем
+     * @type {string}
+     * @memberof LandingMusicLabelDto
+     */
+    'description': string;
+}
+/**
+ * 
+ * @export
+ * @interface LandingMusicLinkDto
+ */
+export interface LandingMusicLinkDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof LandingMusicLinkDto
+     */
+    'label': string;
+    /**
+     * Прямая ссылка на релиз
+     * @type {string}
+     * @memberof LandingMusicLinkDto
+     */
+    'href': string;
+}
+/**
+ * 
+ * @export
+ * @interface LandingMusicPlaylistDto
+ */
+export interface LandingMusicPlaylistDto {
+    /**
+     * slug страницы плейлиста (./music/playlists/<slug>.html)
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'slug': string;
+    /**
+     * Метка в сайдбаре
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'label': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'shortTitle': string;
+    /**
+     * Заголовок плейлиста
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'title': string;
+    /**
+     * Описание плейлиста для карточки и детальной страницы
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'description': string;
+    /**
+     * Короткая строка-факт
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'facts': string;
+    /**
+     * Дата, когда плейлист собрал все треки; ISO
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'releaseDate': string;
+    /**
+     * Обложка плейлиста; пусто — показываем первую обложку состава
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'coverUrl': string;
+    /**
+     * Ссылка на детальную страницу плейлиста
+     * @type {string}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'detailUrl': string;
+    /**
+     * Встраиваемые плееры плейлиста
+     * @type {Array<LandingMusicEmbedDto>}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'embeds': Array<LandingMusicEmbedDto>;
+    /**
+     * Площадки без iframe — только ссылкой
+     * @type {Array<LandingMusicLinkDto>}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'links'?: Array<LandingMusicLinkDto> | null;
+    /**
+     * Состав плейлиста; порядок = порядок треков на витрине
+     * @type {Array<LandingMusicPlaylistEntryDto>}
+     * @memberof LandingMusicPlaylistDto
+     */
+    'entries': Array<LandingMusicPlaylistEntryDto>;
+}
+/**
+ * 
+ * @export
+ * @interface LandingMusicPlaylistEntryDto
+ */
+export interface LandingMusicPlaylistEntryDto {
+    /**
+     * Slug релиза в каталоге (./music/<slug>.html)
+     * @type {string}
+     * @memberof LandingMusicPlaylistEntryDto
+     */
+    'releaseSlug': string;
+    /**
+     * Название, как оно читается в плейлисте
+     * @type {string}
+     * @memberof LandingMusicPlaylistEntryDto
+     */
+    'title': string;
+    /**
+     * Имя группы на витрине
+     * @type {string}
+     * @memberof LandingMusicPlaylistEntryDto
+     */
+    'artist': string;
+    /**
+     * Длительность мм:сс
+     * @type {string}
+     * @memberof LandingMusicPlaylistEntryDto
+     */
+    'duration': string;
+}
+/**
+ * 
+ * @export
+ * @interface LandingMusicTrackDto
+ */
+export interface LandingMusicTrackDto {
+    /**
+     * Номер трека в релизе
+     * @type {number}
+     * @memberof LandingMusicTrackDto
+     */
+    'n': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof LandingMusicTrackDto
+     */
+    'title': string;
+    /**
+     * Длительность по ffprobe, мм:сс
+     * @type {string}
+     * @memberof LandingMusicTrackDto
+     */
+    'duration': string;
+    /**
+     * Темп в BPM (замер каталога библиотеки)
+     * @type {object}
+     * @memberof LandingMusicTrackDto
+     */
+    'bpm'?: object | null;
+}
+/**
+ * 
+ * @export
  * @interface LandingSendMessageDto
  */
 export interface LandingSendMessageDto {
@@ -1411,13 +1848,315 @@ export interface LandingSendMessageDto {
      * @type {string}
      * @memberof LandingSendMessageDto
      */
-    'email': string;
+    'email'?: string;
     /**
      * 
      * @type {string}
      * @memberof LandingSendMessageDto
      */
     'message': string;
+}
+/**
+ * 
+ * @export
+ * @interface LandingVideoCycleDto
+ */
+export interface LandingVideoCycleDto {
+    /**
+     * Ключ цикла; на него ссылается LandingVideoDto.cycleId
+     * @type {string}
+     * @memberof LandingVideoCycleDto
+     */
+    'id': string;
+    /**
+     * Название цикла
+     * @type {string}
+     * @memberof LandingVideoCycleDto
+     */
+    'title': string;
+    /**
+     * Что внутри цикла и зачем он — одна строка
+     * @type {string}
+     * @memberof LandingVideoCycleDto
+     */
+    'description': string;
+    /**
+     * Формат выпусков: длительность, подача (у разных циклов разный)
+     * @type {string}
+     * @memberof LandingVideoCycleDto
+     */
+    'format': string;
+}
+/**
+ * 
+ * @export
+ * @interface LandingVideoDto
+ */
+export interface LandingVideoDto {
+    /**
+     * YouTube video ID
+     * @type {object}
+     * @memberof LandingVideoDto
+     */
+    'youtubeId'?: object;
+    /**
+     * Rutube video hash
+     * @type {object}
+     * @memberof LandingVideoDto
+     */
+    'rutubeId'?: object;
+    /**
+     * VK Video id (oid_id формат)
+     * @type {object}
+     * @memberof LandingVideoDto
+     */
+    'vkId'?: object;
+    /**
+     * Метка в сайдбаре (напр. «Часть 1 · Видео»)
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'label': string;
+    /**
+     * Короткое название части
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'shortTitle': string;
+    /**
+     * Ключ цикла, к которому относится выпуск
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'cycleId': string;
+    /**
+     * Стек/теги части
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'techTags': string;
+    /**
+     * Заголовок видео
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'title': string;
+    /**
+     * Описание видео
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'description': string;
+    /**
+     * Ссылка на детальную страницу
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'detailUrl': string;
+    /**
+     * Ссылка на репозиторий
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'repoUrl': string;
+    /**
+     * Прямая ссылка на YouTube
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'ytHref': string;
+    /**
+     * Прямая ссылка на Rutube
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'rutubeHref': string;
+    /**
+     * Прямая ссылка на VK Видео
+     * @type {string}
+     * @memberof LandingVideoDto
+     */
+    'vkHref': string;
+    /**
+     * Список коротких видео (shorts/clips), связанных с этим видео
+     * @type {Array<LandingVideoShortDto>}
+     * @memberof LandingVideoDto
+     */
+    'shorts'?: Array<LandingVideoShortDto>;
+}
+/**
+ * 
+ * @export
+ * @interface LandingVideoShortDto
+ */
+export interface LandingVideoShortDto {
+    /**
+     * YouTube Shorts video ID
+     * @type {object}
+     * @memberof LandingVideoShortDto
+     */
+    'youtubeId'?: object;
+    /**
+     * Rutube Shorts video hash
+     * @type {object}
+     * @memberof LandingVideoShortDto
+     */
+    'rutubeId'?: object;
+    /**
+     * VK Video clip id (oid_id формат)
+     * @type {object}
+     * @memberof LandingVideoShortDto
+     */
+    'vkId'?: object;
+    /**
+     * Заголовок short
+     * @type {string}
+     * @memberof LandingVideoShortDto
+     */
+    'title': string;
+    /**
+     * Прямая ссылка на YouTube Shorts
+     * @type {object}
+     * @memberof LandingVideoShortDto
+     */
+    'ytHref'?: object;
+    /**
+     * Прямая ссылка на Rutube Shorts
+     * @type {object}
+     * @memberof LandingVideoShortDto
+     */
+    'rutubeHref'?: object;
+    /**
+     * Прямая ссылка на VK Video clip
+     * @type {object}
+     * @memberof LandingVideoShortDto
+     */
+    'vkHref'?: object;
+    /**
+     * YouTube ID родительского видео (к которому относится этот short)
+     * @type {object}
+     * @memberof LandingVideoShortDto
+     */
+    'parentYoutubeId'?: object;
+}
+/**
+ * 
+ * @export
+ * @interface LandingVideoStatsResponse
+ */
+export interface LandingVideoStatsResponse {
+    /**
+     * 
+     * @type {VideoChannelStatsDto}
+     * @memberof LandingVideoStatsResponse
+     */
+    'youtube'?: VideoChannelStatsDto | null;
+    /**
+     * 
+     * @type {VideoChannelStatsDto}
+     * @memberof LandingVideoStatsResponse
+     */
+    'rutube'?: VideoChannelStatsDto | null;
+    /**
+     * 
+     * @type {VideoChannelStatsDto}
+     * @memberof LandingVideoStatsResponse
+     */
+    'vk'?: VideoChannelStatsDto | null;
+}
+/**
+ * 
+ * @export
+ * @interface LandingVideoWithStatsDto
+ */
+export interface LandingVideoWithStatsDto {
+    /**
+     * 
+     * @type {LandingVideoDto}
+     * @memberof LandingVideoWithStatsDto
+     */
+    'video': LandingVideoDto;
+    /**
+     * 
+     * @type {VideoChannelStatsDto}
+     * @memberof LandingVideoWithStatsDto
+     */
+    'youtubeStats'?: VideoChannelStatsDto | null;
+    /**
+     * 
+     * @type {VideoChannelStatsDto}
+     * @memberof LandingVideoWithStatsDto
+     */
+    'rutubeStats'?: VideoChannelStatsDto | null;
+    /**
+     * 
+     * @type {VideoChannelStatsDto}
+     * @memberof LandingVideoWithStatsDto
+     */
+    'vkStats'?: VideoChannelStatsDto | null;
+    /**
+     * Статистика для каждого short (в том же порядке, что и video.shorts)
+     * @type {Array<VideoChannelStatsDto>}
+     * @memberof LandingVideoWithStatsDto
+     */
+    'shortsStats'?: Array<VideoChannelStatsDto> | null;
+}
+/**
+ * 
+ * @export
+ * @interface LandingVideosResponse
+ */
+export interface LandingVideosResponse {
+    /**
+     * 
+     * @type {Array<LandingVideoWithStatsDto>}
+     * @memberof LandingVideosResponse
+     */
+    'videos': Array<LandingVideoWithStatsDto>;
+    /**
+     * Циклы выпусков; порядок здесь = порядок показа на лендинге
+     * @type {Array<LandingVideoCycleDto>}
+     * @memberof LandingVideosResponse
+     */
+    'cycles': Array<LandingVideoCycleDto>;
+}
+/**
+ * 
+ * @export
+ * @interface MetricHistoryItemDto
+ */
+export interface MetricHistoryItemDto {
+    /**
+     * Ключ метрики: level1|level2|level3
+     * @type {string}
+     * @memberof MetricHistoryItemDto
+     */
+    'key': string;
+    /**
+     * 
+     * @type {Array<MetricPointDto>}
+     * @memberof MetricHistoryItemDto
+     */
+    'points': Array<MetricPointDto>;
+}
+/**
+ * 
+ * @export
+ * @interface MetricPointDto
+ */
+export interface MetricPointDto {
+    /**
+     * Значение метрики из metricsDynamicHistory
+     * @type {string}
+     * @memberof MetricPointDto
+     */
+    'value': string | null;
+    /**
+     * ISO-время появления значения (createdAt записи истории)
+     * @type {string}
+     * @memberof MetricPointDto
+     */
+    'createdAt': string;
 }
 /**
  * 
@@ -4327,6 +5066,18 @@ export interface SsoEntities {
     'SsoTenant': SsoTenantScalarFieldEnum;
     /**
      * 
+     * @type {ChatSessionScalarFieldEnum}
+     * @memberof SsoEntities
+     */
+    'ChatSession': ChatSessionScalarFieldEnum;
+    /**
+     * 
+     * @type {ChatMessageScalarFieldEnum}
+     * @memberof SsoEntities
+     */
+    'ChatMessage': ChatMessageScalarFieldEnum;
+    /**
+     * 
      * @type {SsoRole}
      * @memberof SsoEntities
      */
@@ -6341,6 +7092,50 @@ export interface ValidationErrorMetadataConstraint {
 /**
  * 
  * @export
+ * @interface VideoChannelStatsDto
+ */
+export interface VideoChannelStatsDto {
+    /**
+     * Количество просмотров (null — недоступно/не парсится)
+     * @type {number}
+     * @memberof VideoChannelStatsDto
+     */
+    'views'?: number | null;
+    /**
+     * Количество лайков (null — площадка не отдаёт лайки публично)
+     * @type {number}
+     * @memberof VideoChannelStatsDto
+     */
+    'likes'?: number | null;
+}
+/**
+ * 
+ * @export
+ * @interface VideoChatAskDto
+ */
+export interface VideoChatAskDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof VideoChatAskDto
+     */
+    'question': string;
+    /**
+     * 
+     * @type {Array<object>}
+     * @memberof VideoChatAskDto
+     */
+    'history'?: Array<object>;
+    /**
+     * ID пользователя для rate limiting
+     * @type {string}
+     * @memberof VideoChatAskDto
+     */
+    'userId'?: string;
+}
+/**
+ * 
+ * @export
  * @interface Webhook
  */
 export interface Webhook {
@@ -6996,6 +7791,70 @@ export const LandingApiAxiosParamCreator = function (configuration?: Configurati
     return {
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerAlbums: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/landing/albums`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {VideoChatAskDto} videoChatAskDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerChatAsk: async (videoChatAskDto: VideoChatAskDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'videoChatAskDto' is not null or undefined
+            assertParamExists('landingControllerChatAsk', 'videoChatAskDto', videoChatAskDto)
+            const localVarPath = `/api/landing/chat/ask`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(videoChatAskDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {string} sessionId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -7005,6 +7864,35 @@ export const LandingApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('landingControllerChatListMessages', 'sessionId', sessionId)
             const localVarPath = `/api/landing/chat/list-messages/{sessionId}`
                 .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerChatParts: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/landing/chat/parts`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -7056,6 +7944,107 @@ export const LandingApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(chatSendMessageDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerEscalateToTelegram: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/landing/chat/escalate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerGetEscalations: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/landing/chat/escalations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} keys 
+         * @param {string} limit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerMetricHistory: async (keys: string, limit: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'keys' is not null or undefined
+            assertParamExists('landingControllerMetricHistory', 'keys', keys)
+            // verify required parameter 'limit' is not null or undefined
+            assertParamExists('landingControllerMetricHistory', 'limit', limit)
+            const localVarPath = `/api/landing/metric-history`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (keys !== undefined) {
+                localVarQueryParameter['keys'] = keys;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -7126,6 +8115,85 @@ export const LandingApiAxiosParamCreator = function (configuration?: Configurati
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {string} yt 
+         * @param {string} rutube 
+         * @param {string} vk 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerVideoStats: async (yt: string, rutube: string, vk: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'yt' is not null or undefined
+            assertParamExists('landingControllerVideoStats', 'yt', yt)
+            // verify required parameter 'rutube' is not null or undefined
+            assertParamExists('landingControllerVideoStats', 'rutube', rutube)
+            // verify required parameter 'vk' is not null or undefined
+            assertParamExists('landingControllerVideoStats', 'vk', vk)
+            const localVarPath = `/api/landing/video-stats`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (yt !== undefined) {
+                localVarQueryParameter['yt'] = yt;
+            }
+
+            if (rutube !== undefined) {
+                localVarQueryParameter['rutube'] = rutube;
+            }
+
+            if (vk !== undefined) {
+                localVarQueryParameter['vk'] = vk;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerVideos: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/landing/videos`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -7136,6 +8204,29 @@ export const LandingApiAxiosParamCreator = function (configuration?: Configurati
 export const LandingApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = LandingApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerAlbums(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LandingMusicAlbumsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerAlbums(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerAlbums']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {VideoChatAskDto} videoChatAskDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerChatAsk(videoChatAskDto: VideoChatAskDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerChatAsk(videoChatAskDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerChatAsk']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * 
          * @param {string} sessionId 
@@ -7150,6 +8241,17 @@ export const LandingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerChatParts(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerChatParts(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerChatParts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {ChatSendMessageDto} chatSendMessageDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -7158,6 +8260,41 @@ export const LandingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerChatSendMessage(chatSendMessageDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerChatSendMessage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerEscalateToTelegram(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerEscalateToTelegram(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerEscalateToTelegram']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerGetEscalations(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerGetEscalations(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerGetEscalations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} keys 
+         * @param {string} limit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerMetricHistory(keys: string, limit: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LandingMetricHistoryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerMetricHistory(keys, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerMetricHistory']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -7183,6 +8320,31 @@ export const LandingApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerStats']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {string} yt 
+         * @param {string} rutube 
+         * @param {string} vk 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerVideoStats(yt: string, rutube: string, vk: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LandingVideoStatsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerVideoStats(yt, rutube, vk, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerVideoStats']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async landingControllerVideos(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LandingVideosResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.landingControllerVideos(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LandingApi.landingControllerVideos']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -7195,6 +8357,23 @@ export const LandingApiFactory = function (configuration?: Configuration, basePa
     return {
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerAlbums(options?: RawAxiosRequestConfig): AxiosPromise<LandingMusicAlbumsResponse> {
+            return localVarFp.landingControllerAlbums(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {VideoChatAskDto} videoChatAskDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerChatAsk(videoChatAskDto: VideoChatAskDto, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.landingControllerChatAsk(videoChatAskDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {string} sessionId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -7204,12 +8383,46 @@ export const LandingApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerChatParts(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.landingControllerChatParts(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {ChatSendMessageDto} chatSendMessageDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         landingControllerChatSendMessage(chatSendMessageDto: ChatSendMessageDto, options?: RawAxiosRequestConfig): AxiosPromise<ChatMessageDto> {
             return localVarFp.landingControllerChatSendMessage(chatSendMessageDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerEscalateToTelegram(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.landingControllerEscalateToTelegram(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerGetEscalations(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.landingControllerGetEscalations(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} keys 
+         * @param {string} limit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerMetricHistory(keys: string, limit: string, options?: RawAxiosRequestConfig): AxiosPromise<LandingMetricHistoryResponse> {
+            return localVarFp.landingControllerMetricHistory(keys, limit, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -7228,6 +8441,25 @@ export const LandingApiFactory = function (configuration?: Configuration, basePa
         landingControllerStats(options?: RawAxiosRequestConfig): AxiosPromise<LandingAllStatsResponse> {
             return localVarFp.landingControllerStats(options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {string} yt 
+         * @param {string} rutube 
+         * @param {string} vk 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerVideoStats(yt: string, rutube: string, vk: string, options?: RawAxiosRequestConfig): AxiosPromise<LandingVideoStatsResponse> {
+            return localVarFp.landingControllerVideoStats(yt, rutube, vk, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        landingControllerVideos(options?: RawAxiosRequestConfig): AxiosPromise<LandingVideosResponse> {
+            return localVarFp.landingControllerVideos(options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -7238,6 +8470,27 @@ export const LandingApiFactory = function (configuration?: Configuration, basePa
  * @extends {BaseAPI}
  */
 export class LandingApi extends BaseAPI {
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerAlbums(options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerAlbums(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {VideoChatAskDto} videoChatAskDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerChatAsk(videoChatAskDto: VideoChatAskDto, options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerChatAsk(videoChatAskDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {string} sessionId 
@@ -7251,6 +8504,16 @@ export class LandingApi extends BaseAPI {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerChatParts(options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerChatParts(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {ChatSendMessageDto} chatSendMessageDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -7258,6 +8521,38 @@ export class LandingApi extends BaseAPI {
      */
     public landingControllerChatSendMessage(chatSendMessageDto: ChatSendMessageDto, options?: RawAxiosRequestConfig) {
         return LandingApiFp(this.configuration).landingControllerChatSendMessage(chatSendMessageDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerEscalateToTelegram(options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerEscalateToTelegram(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerGetEscalations(options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerGetEscalations(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} keys 
+     * @param {string} limit 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerMetricHistory(keys: string, limit: string, options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerMetricHistory(keys, limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7279,6 +8574,29 @@ export class LandingApi extends BaseAPI {
      */
     public landingControllerStats(options?: RawAxiosRequestConfig) {
         return LandingApiFp(this.configuration).landingControllerStats(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} yt 
+     * @param {string} rutube 
+     * @param {string} vk 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerVideoStats(yt: string, rutube: string, vk: string, options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerVideoStats(yt, rutube, vk, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LandingApi
+     */
+    public landingControllerVideos(options?: RawAxiosRequestConfig) {
+        return LandingApiFp(this.configuration).landingControllerVideos(options).then((request) => request(this.axios, this.basePath));
     }
 }
 

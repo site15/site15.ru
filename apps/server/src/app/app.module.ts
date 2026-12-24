@@ -16,6 +16,12 @@ import { TimeController } from './controllers/time.controller';
 import { MetricsDynamicService } from './services/metrics-dynamic.service';
 import { MusicAlbumsService } from './services/music-albums.service';
 import { VideoStatsService } from './services/video-stats.service';
+import { KnowledgeService } from './services/knowledge.service';
+import { ChatService } from './services/chat.service';
+import { TelegramEscalationService } from './services/telegram-escalation.service';
+import { TelegramUpdatesService } from './services/telegram-updates.service';
+import { ChatHistoryService } from './services/chat-history.service';
+import { ChatQueueService } from './services/chat-queue.service';
 import { METRICS_FEATURE } from '@site15/metrics';
 
 export const { AppModule } = createNestModule({
@@ -90,6 +96,12 @@ export const { AppModule } = createNestModule({
     MetricsDynamicService,
     VideoStatsService,
     MusicAlbumsService,
+    KnowledgeService,
+    ChatService,
+    TelegramEscalationService,
+    TelegramUpdatesService,
+    ChatHistoryService,
+    ChatQueueService,
     { provide: APP_FILTER, useClass: AppExceptionsFilter },
   ],
 });

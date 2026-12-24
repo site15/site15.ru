@@ -25,6 +25,7 @@ export interface LandingAllStatsDtoInterface {
     classValidatorMultiLangStats: RepoStatsDtoInterface;
     myDashboardStats: RepoStatsDtoInterface;
     ragSystemStats: RepoStatsDtoInterface;
+    opworkStats: RepoStatsDtoInterface;
     devToStats: DevToStatsDtoInterface;
     telegramDataStats: Array<TelegramChannelStatsDtoInterface>;
     habrStats: HabrStatsDtoInterface;
