@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { AppEnvironments } from '../app.environments';
-import { customFetchWithDirectFallback } from './fetch-with-file-cache';
+import { customFetchProxyFirst, describeError } from './fetch-with-file-cache';
 import { ChatHistoryService } from './chat-history.service';
 
 export interface EscalationRequest {
@@ -282,7 +282,7 @@ export class TelegramEscalationService {
 
         return;
       } catch (error) {
-        reason = error instanceof Error ? error.message : String(error);
+        reason = describeError(error);
         this.logger.warn(`[escalation ${record.id}] попытка ${attempt}/${MAX_ATTEMPTS} не удалась: ${reason}`);
 
         if (attempt < MAX_ATTEMPTS) {
@@ -308,17 +308,15 @@ export class TelegramEscalationService {
     method: string,
     payload: Record<string, unknown>,
   ): Promise<{ messageId: number } | { rejected: string }> {
-    // Напрямую, без SITE_15_HTTP_PROXY_URL: прокси нужен там, где хост недоступен
-    // из сети сервера, а api.telegram.org достижим сам. Через прокси CONNECT висит
-    // на незакрытом сокете, timeout axios там не считает, и под дедлайн попытки
-    // попадала не только прокси-ветка - эскалация умирала, не дойдя до прямой
-    // попытки, которая раньше спасала
-    const response = await customFetchWithDirectFallback(
+    // Сначала напрямую, при сетевом отказе - через SITE_15_HTTP_PROXY_URL: прямой
+    // выход на api.telegram.org из продающей сети отрезан и падает мгновенно,
+    // а прокси до Telegram достучивается (тот же прокси кормит чат через
+    // OpenRouter). Дедлайн попытки ограничивает и запасной ход
+    const response = await customFetchProxyFirst(
       `https://api.telegram.org/bot${botToken}/${method}`,
       {
         method: 'POST',
         timeout: 10000,
-        proxy: false,
         headers: { 'Content-Type': 'application/json' },
         data: payload,
       },
@@ -546,12 +544,11 @@ export class TelegramEscalationService {
     chunks.push(Buffer.from(`--${boundary}--\r\n`, 'utf8'));
 
     const body = Buffer.concat(chunks);
-    const response = await customFetchWithDirectFallback(
+    const response = await customFetchProxyFirst(
       `https://api.telegram.org/bot${botToken}/${method}`,
       {
         method: 'POST',
         timeout: 10000,
-        proxy: false,
         headers: {
           'Content-Type': `multipart/form-data; boundary=${boundary}`,
           'Content-Length': body.length,
@@ -801,7 +798,7 @@ export class TelegramEscalationService {
         { type: 'operator', description: 'Ответ из чата поддержки' },
       ]);
     } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
+      const reason = describeError(error);
       this.logger.error(`[escalation ${record.id}] ответ оператора не записан в чат: ${reason}`);
       return false;
     }

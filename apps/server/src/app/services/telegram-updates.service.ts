@@ -1,6 +1,6 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { AppEnvironments } from '../app.environments';
-import { customFetchWithDirectFallback } from './fetch-with-file-cache';
+import { customFetchProxyFirst, describeError } from './fetch-with-file-cache';
 import { TelegramEscalationService } from './telegram-escalation.service';
 
 /**
@@ -82,7 +82,7 @@ export class TelegramUpdatesService implements OnModuleInit, OnModuleDestroy {
       try {
         await this.pollOnce();
       } catch (error) {
-        const reason = error instanceof Error ? error.message : String(error);
+        const reason = describeError(error);
         this.logger.warn(`[telegram] getUpdates не отработал: ${reason}`);
         await this.sleep(ERROR_BACKOFF_MS);
       }
@@ -103,7 +103,7 @@ export class TelegramUpdatesService implements OnModuleInit, OnModuleDestroy {
 
     try {
       const response = await this.withDeadline(
-        customFetchWithDirectFallback(
+        customFetchProxyFirst(
           `https://api.telegram.org/bot${botToken}/getUpdates`,
           {
             method: 'POST',
@@ -111,10 +111,9 @@ export class TelegramUpdatesService implements OnModuleInit, OnModuleDestroy {
             // площадки выглядит как сетевой сбой и дерёт лог
             timeout: (LONG_POLL_TIMEOUT_S + 10) * 1000,
             signal: abort.signal,
-            // Напрямую: api.telegram.org достижим из сети сервера, а прокси держит
-            // незакрытый CONNECT, на котором timeout axios не считает - опрос
-            // залипал навсегда и ответы оператора просто не доходили
-            proxy: false,
+            // Сначала напрямую, при сетевом отказе - через SITE_15_HTTP_PROXY_URL:
+            // прямой выход на api.telegram.org из продающей сети отрезан, и без
+            // запасного хода ответы оператора просто не доходили
             headers: { 'Content-Type': 'application/json' },
             data: {
               offset: this.offset || undefined,
@@ -203,7 +202,7 @@ export class TelegramUpdatesService implements OnModuleInit, OnModuleDestroy {
         }
       })
       .catch((error) => {
-        const reason = error instanceof Error ? error.message : String(error);
+        const reason = describeError(error);
         this.logger.error(`[telegram] обработка ответа от ${author} сорвалась: ${reason}`);
       });
   }

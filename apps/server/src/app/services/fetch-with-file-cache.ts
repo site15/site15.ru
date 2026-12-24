@@ -210,3 +210,71 @@ export const customFetchWithDirectFallback = async function cachedFetchWithDirec
     return customFetch(url, { ...(options || {}), proxy: false }, skipCache);
   }
 };
+
+/**
+ * Запрос напрямую с падением на прокси - обратный порядок к
+ * customFetchWithDirectFallback. Для Bot API: прямой выход на api.telegram.org
+ * из продающей сети отрезан, но отказ приходит мгновенно (~0.3 с), поэтому
+ * прямой путь остаётся первым, а прокси подхватывает сетевой отказ.
+ *
+ * Двойной отправки здесь нет: запасной ход стартует только после сетевого
+ * сбоя первой попытки, а не параллельно с ней.
+ */
+export const customFetchProxyFirst = async function cachedFetchProxyFirst(
+  url: string,
+  options?: AxiosRequestConfig,
+  skipCache?: boolean,
+): Promise<Response> {
+  try {
+    return await customFetch(url, { ...(options || {}), proxy: false }, skipCache);
+  } catch (error) {
+    const proxyUrl = globalAppEnvironments?.httpProxyUrl;
+
+    if (!proxyUrl) {
+      throw error;
+    }
+
+    // URL целиком masked: адрес Bot API несёт токен в пути, и в логе он лишний
+    console.warn(`Direct connection failed for ${maskSecrets(url)} (${describeError(error)}), retrying via proxy`);
+
+    // proxy принудительно снимаем: запасной ход имеет смысл, даже если вызывающий
+    // код передаст proxy: false
+    return customFetch(url, { ...(options || {}), proxy: undefined }, skipCache);
+  }
+};
+
+/**
+ * Текст ошибки для логов. У части сетевых сбоев message пустая (TLS-сброс,
+ * AggregateError), и строка лога заканчивалась двоеточием без причины: без кода
+ * ошибки и вложенных причин такой сбой неопознать.
+ */
+export function describeError(error: unknown): string {
+  if (!(error instanceof Error)) {
+    return String(error);
+  }
+
+  const parts: string[] = [];
+
+  if (error.message) {
+    parts.push(error.message);
+  }
+
+  const code = (error as NodeJS.ErrnoException).code;
+
+  if (code) {
+    parts.push(String(code));
+  }
+
+  // AggregateError (несколько адресов хоста) несёт причины внутри
+  const nested = (error as { errors?: unknown[] }).errors;
+
+  if (Array.isArray(nested) && nested.length) {
+    parts.push(...nested.map(describeError));
+  }
+
+  if (error.cause) {
+    parts.push(describeError(error.cause));
+  }
+
+  return parts.length ? parts.join(' | ') : error.name;
+}
