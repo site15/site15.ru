@@ -68,6 +68,13 @@ COPY --from=prod-deps /app/package.json /app/package.json
 COPY --from=build /app/dist /app/dist
 COPY --from=prod-deps /app/apps/landing /app/dist/apps/client
 
+# Knowledge corpus + project docs for the chat (KnowledgeService/ProjectKnowledgeService
+# read them from apps/server at runtime): assets land in dist/apps/server via nx build,
+# root markdown files are copied here because only the bundle ships in dist.
+COPY --from=build /app/dist/apps/server/knowledge /app/apps/server/knowledge
+COPY --from=build /app/dist/apps/server/docs /app/apps/server/docs
+COPY --from=build /app/dist/apps/server/*.md /app/
+
 # TASK 2 (2026-11-19): fail-fast on the empty-package cache-mount race. Assert the
 # entrypoint bundle exists and no declared prod package was unpacked as an empty
 # dir (the 23012b37 crash: class-validator-multi-lang shipped 0 files, container

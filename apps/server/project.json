@@ -20,6 +20,21 @@
         "assets": [
           "apps/server/src/assets",
           {
+            "glob": "**/*.md",
+            "input": "./apps/server/knowledge",
+            "output": "./knowledge"
+          },
+          {
+            "glob": "*.md",
+            "input": ".",
+            "output": "./"
+          },
+          {
+            "glob": "**/*.md",
+            "input": "./docs",
+            "output": "./docs"
+          },
+          {
             "glob": "**/*.json",
             "input": "./node_modules/class-validator-multi-lang/i18n/",
             "output": "./assets/i18n/cv-messages/"

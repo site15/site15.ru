@@ -111,10 +111,12 @@ export class ChatQueueService implements OnApplicationBootstrap, OnModuleDestroy
       );
 
       if (result.error) {
+        // Наружу - общий текст: поле error виджет показывает пользователю,
+        // а детали (errorDetails) остаются в серверном логе выше
         await this.chatHistoryService.markFailed(
           questionId,
           params.sessionId,
-          result.errorDetails || result.answer,
+          'Не удалось получить ответ. Попробуй ещё раз.',
         );
         return;
       }
@@ -133,7 +135,12 @@ export class ChatQueueService implements OnApplicationBootstrap, OnModuleDestroy
       this.logger.error(`Chat question ${questionId} failed: ${reason}`);
 
       try {
-        await this.chatHistoryService.markFailed(questionId, params.sessionId, reason);
+        // В историю (её читает виджет) пишем общий текст - reason уже ушёл в лог
+        await this.chatHistoryService.markFailed(
+          questionId,
+          params.sessionId,
+          'Не удалось получить ответ. Попробуй ещё раз.',
+        );
       } catch (markError) {
         this.logger.error(`Could not mark chat question ${questionId} as failed: ${markError}`);
       }

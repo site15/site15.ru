@@ -17,6 +17,7 @@ import { MetricsDynamicService } from './services/metrics-dynamic.service';
 import { MusicAlbumsService } from './services/music-albums.service';
 import { VideoStatsService } from './services/video-stats.service';
 import { KnowledgeService } from './services/knowledge.service';
+import { ProjectKnowledgeService } from './services/project-knowledge.service';
 import { ChatService } from './services/chat.service';
 import { TelegramEscalationService } from './services/telegram-escalation.service';
 import { TelegramUpdatesService } from './services/telegram-updates.service';
@@ -97,6 +98,7 @@ export const { AppModule } = createNestModule({
     VideoStatsService,
     MusicAlbumsService,
     KnowledgeService,
+    ProjectKnowledgeService,
     ChatService,
     TelegramEscalationService,
     TelegramUpdatesService,

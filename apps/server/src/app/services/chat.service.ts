@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { KnowledgeService } from './knowledge.service';
+import { KnowledgeService, SongSectionKind, SONG_SECTION_MARKERS } from './knowledge.service';
+import { ProjectKnowledgeService } from './project-knowledge.service';
 import { AppEnvironments } from '../app.environments';
 import { ChatHistoryService, ChatLlmUsage } from './chat-history.service';
 import { VideoStatsService } from './video-stats.service';
@@ -139,6 +140,7 @@ export class ChatService {
 
   constructor(
     private readonly knowledgeService: KnowledgeService,
+    private readonly projectKnowledgeService: ProjectKnowledgeService,
     private readonly appEnvironments: AppEnvironments,
     private readonly chatHistoryService: ChatHistoryService,
     private readonly videoStatsService: VideoStatsService,
@@ -363,8 +365,10 @@ export class ChatService {
       return { valid: false, sanitized: '', error: `Вопрос слишком длинный (максимум ${this.MAX_QUESTION_LENGTH} символов)` };
     }
 
-    if (question.length < 3) {
-      return { valid: false, sanitized: '', error: 'Слишком короткий вопрос' };
+    // Короткие реплики ("да", "ок", "а ещё?") - нормальный ход диалога,
+    // поэтому длина вопроса ограничена только сверху
+    if (!question.trim()) {
+      return { valid: false, sanitized: '', error: 'Пустой вопрос' };
     }
 
     // Базовая защита от промпт-инъекций
@@ -391,6 +395,10 @@ export class ChatService {
       .replace(/<script[^>]*>.*?<\/script>/gi, '')
       .replace(/<[^>]+>/g, '')
       .trim();
+
+    if (!sanitized) {
+      return { valid: false, sanitized: '', error: 'Пустой вопрос' };
+    }
 
     return { valid: true, sanitized };
   }
@@ -481,6 +489,20 @@ export class ChatService {
     const sources: ChatSource[] = [];
     const usage = createUsageMeter();
 
+    // «ты используешь LLM?» - детерминированный ответ без обращения к модели
+    if (ChatService.SELF_LLM_RE.test(sanitizedQuestion)) {
+      const answer = ChatService.SELF_LLM_ANSWER;
+      if (persist && sessionId && this.chatHistoryService) {
+        try {
+          await this.chatHistoryService.saveMessage(sessionId, 'user', question);
+          await this.chatHistoryService.saveMessage(sessionId, 'assistant', answer, [], [], this.usageSnapshot(usage));
+        } catch (error) {
+          this.logger.error('Error saving chat history:', error);
+        }
+      }
+      return { answer, steps, sources, videoClips: [], musicTracks: [], usage: this.usageSnapshot(usage) };
+    }
+
     // Строим системный промпт с инструкциями для агента
     const systemPrompt = this.buildSystemPrompt();
     const dialogContext = await this.buildDialogContext(history, sessionId);
@@ -488,39 +510,39 @@ export class ChatService {
     // Получаем список всех документов для контекста
     const partsContext = this.buildPartsContext();
 
+    // Знания о самом проекте site15.ru - отдельный источник: в анализ идёт
+    // короткий список документов, а полный текст прикладывается к ответу только
+    // на вопросы о самом сайте/чате (см. SITE_PROJECT_RE)
+    const projectDocs = this.projectKnowledgeService.getDocsList();
+    const projectBlock = this.isSiteProjectQuestion(sanitizedQuestion) ? this.buildProjectContextBlock() : '';
+
     // Первый вызов LLM - анализ вопроса
-    const analysisPrompt = `${systemPrompt}
-${dialogContext ? `
-${dialogContext}` : ''}
-Доступные источники:
-${partsContext}
-
-Вопрос пользователя: ${sanitizedQuestion}
-
-Действуй как агент:
-1. Реши, нужна ли информация из базы знаний: факты (технологии, проекты, биография, музыка, контакты) - нужна; приветствие, благодарность и вопросы про самого ассистента - не нужна
-2. Если нужна - сформулируй 2-4 поисковые формулировки одного и того же: прямыми словами, синонимами и тем, как это называют в видео
-3. Реплика может продолжать разговор («а ещё?», «а там на Rust?»): подставь в формулировку то, о чём речь в предыдущих репликах, иначе по «а ещё» ничего не найдётся
-
-Ответь в формате JSON:
-{
-  "need_search": true/false,
-  "search_queries": ["...", "..."] (2-4 формулировки: прямыми словами, синонимами и тем, как это называют в видео),
-  "search_query": "..." (главная формулировка),
-  "reasoning": "..." (твои рассуждения)
-}`;
+    const analysisPrompt = this.buildAnalysisPrompt(systemPrompt, dialogContext, partsContext, projectDocs, sanitizedQuestion);
 
     try {
-      const analysis = this.parseJSON(await this.callLLM(analysisPrompt, usage, 'off'));
+      // Вопросы про самого ассистента и вежливые реплики не несём в анализ и
+      // поиск: ответ от идентичности или разговорный, без корпуса
+      // (см. SELF_QUESTION_RE и SMALL_TALK_RE). Вопросы про сам сайт/чат тоже
+      // без поиска по корпусу: на них отвечают знания проекта
+      const conversational = this.isSelfQuestion(sanitizedQuestion) || this.isSmallTalk(sanitizedQuestion);
+      const siteQuestion = !conversational && this.isSiteProjectQuestion(sanitizedQuestion) && Boolean(projectBlock);
+      const noSearchQuestion = conversational || siteQuestion;
+      const analysis = noSearchQuestion
+        ? { need_search: false }
+        : this.parseJSON(await this.callLLM(analysisPrompt, usage, 'off'));
 
-      const queries = analysis.need_search ? this.searchVariants(analysis, sanitizedQuestion) : [];
+      // Решение модели не доверяем полностью: на фактических вопросах слабый
+      // анализ иногда ставит need_search=false, ответ уходит без вычитки и
+      // факты выдумываются. Пропускаем поиск только для разговорных реплик,
+      // вопросов про ассистента и про сам сайт/чат; в остальных ищем всегда
+      const queries = noSearchQuestion ? [] : this.searchVariants(analysis, sanitizedQuestion);
       const evidence = queries.length ? this.collectEvidence(queries, sources, steps) : [];
       const evidenceBlock = evidence.length ? this.renderEvidence(evidence) : '';
 
       // Модель отвечает всегда, а не только при попадании в корпус: вопросы «ты
       // кто?» и вежливая беседа не требуют вычиток, а без обращения к модели они
       // получали казённый отказ вместо ответа
-      const answerPrompt = this.buildAnswerPrompt(systemPrompt, dialogContext, evidenceBlock, sanitizedQuestion, queries.length > 0);
+      const answerPrompt = this.buildAnswerPrompt(systemPrompt, dialogContext, evidenceBlock, sanitizedQuestion, queries.length > 0, projectBlock);
 
       const answer = this.applyUsedSources(await this.callLLM(answerPrompt, usage), sources);
 
@@ -587,51 +609,73 @@ ${partsContext}
     const steps: AgentStep[] = [];
     const sources: ChatSource[] = [];
     const usage = createUsageMeter();
+
+    // «ты используешь LLM?» - детерминированный ответ без обращения к модели
+    if (ChatService.SELF_LLM_RE.test(sanitizedQuestion)) {
+      const answer = ChatService.SELF_LLM_ANSWER;
+      const answerStep: AgentStep = { type: 'answer', description: 'Формирую ответ...' };
+      steps.push(answerStep);
+      onStep(answerStep);
+      answerStep.description = 'Ответ готов';
+      if (sessionId && this.chatHistoryService) {
+        try {
+          await this.chatHistoryService.saveMessage(sessionId, 'user', question);
+          await this.chatHistoryService.saveMessage(sessionId, 'assistant', answer, [], [], this.usageSnapshot(usage));
+        } catch (error) {
+          this.logger.error('Error saving chat history:', error);
+        }
+      }
+      return { answer, steps, sources, videoClips: [], musicTracks: [], usage: this.usageSnapshot(usage) };
+    }
+
+    const systemPrompt = this.buildSystemPrompt();
     const dialogContext = await this.buildDialogContext(history, sessionId);
 
     // Получаем список всех документов для контекста
     const partsContext = this.buildPartsContext();
 
+    // Знания о самом проекте site15.ru - отдельный источник: в анализ идёт
+    // короткий список документов, а полный текст прикладывается к ответу только
+    // на вопросы о самом сайте/чате (см. SITE_PROJECT_RE)
+    const projectDocs = this.projectKnowledgeService.getDocsList();
+    const projectBlock = this.isSiteProjectQuestion(sanitizedQuestion) ? this.buildProjectContextBlock() : '';
+
     // Первый вызов LLM - анализ вопроса
-    const analysisPrompt = `${this.buildSystemPrompt()}
-${dialogContext ? `
-${dialogContext}` : ''}
-Доступные источники:
-${partsContext}
+    const analysisPrompt = this.buildAnalysisPrompt(systemPrompt, dialogContext, partsContext, projectDocs, sanitizedQuestion);
 
-Вопрос пользователя: ${sanitizedQuestion}
+    // Вопросы про самого ассистента не несём в анализ: дешёвые модели толкуют
+    // «ты используешь LLM при разработке?» как вопрос про разработку, запускают
+    // поиск и отвечают про Ильшата или выдумывают проекты. Отвечаем от
+    // идентичности: без хода анализа и без корпуса (см. SELF_QUESTION_RE).
+    // Вопросы про сам сайт/чат тоже без поиска по корпусу: ответ из знаний проекта
+    const conversational = this.isSelfQuestion(sanitizedQuestion) || this.isSmallTalk(sanitizedQuestion);
+    const siteQuestion = !conversational && this.isSiteProjectQuestion(sanitizedQuestion) && Boolean(projectBlock);
+    const selfQuestion = conversational || siteQuestion;
+    let parsedAnalysis: { need_search?: boolean; search_query?: string; reasoning?: string };
 
-Действуй как агент:
-1. Реши, нужна ли информация из базы знаний: факты (технологии, проекты, биография, музыка, контакты) - нужна; приветствие, благодарность и вопросы про самого ассистента - не нужна
-2. Если нужна - сформулируй 2-4 поисковые формулировки одного и того же: прямыми словами, синонимами и тем, как это называют в видео
-3. Реплика может продолжать разговор («а ещё?», «а там на Rust?»): подставь в формулировку то, о чём речь в предыдущих репликах, иначе по «а ещё» ничего не найдётся
+    if (selfQuestion) {
+      parsedAnalysis = { need_search: false };
+    } else {
+      const analysisStep: AgentStep = {
+        type: 'think',
+        description: 'Анализирую вопрос...',
+        query: sanitizedQuestion,
+      };
+      steps.push(analysisStep);
+      onStep(analysisStep);
 
-Ответь в формате JSON:
-{
-  "need_search": true/false,
-  "search_queries": ["...", "..."] (2-4 формулировки: прямыми словами, синонимами и тем, как это называют в видео),
-  "search_query": "..." (главная формулировка),
-  "reasoning": "..." (твои рассуждения)
-}`;
+      const analysis = await this.callLLM(analysisPrompt, usage, 'off');
 
-    const analysisStep: AgentStep = {
-      type: 'think',
-      description: 'Анализирую вопрос...',
-      query: sanitizedQuestion,
-    };
-    steps.push(analysisStep);
-    onStep(analysisStep);
-
-    const analysis = await this.callLLM(analysisPrompt, usage, 'off');
-
-    let parsedAnalysis;
-    try {
-      parsedAnalysis = JSON.parse(analysis);
-    } catch {
-      parsedAnalysis = { need_search: true, search_query: sanitizedQuestion };
+      try {
+        parsedAnalysis = JSON.parse(analysis);
+      } catch {
+        parsedAnalysis = { need_search: true, search_query: sanitizedQuestion };
+      }
     }
 
-    const queries = parsedAnalysis.need_search ? this.searchVariants(parsedAnalysis, sanitizedQuestion) : [];
+    // need_search от модели не решает за нас: на фактических вопросах ищем
+    // всегда, чтобы ответ не строился без вычитки (см. processQuestion)
+    const queries = selfQuestion ? [] : this.searchVariants(parsedAnalysis, sanitizedQuestion);
     const evidence = queries.length ? this.collectEvidence(queries, sources, steps, onStep) : [];
 
     const answerStep: AgentStep = {
@@ -642,12 +686,12 @@ ${partsContext}
     onStep(answerStep);
 
     const finalPrompt = this.buildAnswerPrompt(
-      this.buildSystemPrompt(),
+      systemPrompt,
       dialogContext,
       evidence.length ? this.renderEvidence(evidence) : '',
       sanitizedQuestion,
       queries.length > 0,
-      parsedAnalysis.reasoning,
+      projectBlock,
     );
 
     const answer = this.applyUsedSources(await this.callLLM(finalPrompt, usage), sources);
@@ -695,35 +739,145 @@ ${partsContext}
       .join('\n');
   }
 
+  /**
+   * Знания о самом проекте: README, правила кода и документация из docs/.
+   * Это не корпус (видео и страницы сайта), а материалы репозитория, поэтому
+   * блок идёт в оба промпта (анализ и ответ) и не ищется по ключевым словам.
+   * Пустая строка - на прод-сборке документов нет, и блок просто не появляется.
+   */
+  private buildProjectContextBlock(): string {
+    const docs = this.projectKnowledgeService.getAllDocs();
+
+    if (!docs.length) {
+      return '';
+    }
+
+    return docs
+      .map((doc) => `## ${doc.title}\n${doc.text}`)
+      .join('\n\n');
+  }
+
   private buildSystemPrompt(): string {
-    return `Ты - универсальный помощник по сайту site15.ru и видео-блогу Ильшата Хамитова.
+    const parts = this.knowledgeService.getAllParts();
+    const videoPartDocs = parts.filter((part) => part.partNum > 0 && part.partNum < 1000);
+    const videoParts = videoPartDocs.map((part) => part.partNum).sort((a, b) => a - b);
+    const projects = this.knowledgeService.getSectionSummaries(1001);
+    const projectSlugs = projects.map((project) => project.slug).filter(Boolean);
+
+    const sources: string[] = [];
+
+    if (videoParts.length) {
+      const range =
+        videoParts.length > 1 ? `части ${videoParts[0]}-${videoParts[videoParts.length - 1]}` : `часть ${videoParts[0]}`;
+      // Подпись серии берём из описания части в корпусе, а не из списка технологий:
+      // иначе список устаревает вместе с контентом и тянет модель к старым темам
+      const tagline = (videoPartDocs.find((part) => part.description)?.description || '')
+        .split(/\s+Часть\s+\d+/i)[0]
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      sources.push(
+        `**Видео-серия** (${range}): ${tagline || 'видео-блог о разработке и технологиях'}`,
+      );
+    }
+
+    sources.push('**Резюме**: опыт работы, навыки, образование, проекты');
+
+    const projectsBullet = projects.length
+      ? `**Проекты** (у каждого страница site15.ru/projects/<slug>):\n${projects
+          .map((project) => `- ${project.slug}: ${project.summary || project.title}`)
+          .join('\n')}\nКороткие описания взяты из корпуса; подробности, ссылки, годы и технологии проекта давай только по найденным фрагментам.`
+      : projectSlugs.length
+        ? `**Проекты**: ${projectSlugs.join(', ')} - у каждого своя страница site15.ru/projects/<slug> с описанием, ссылками и статьями. Это названия для поиска по корпусу, а не знание о проектах: описание проекта давай только по найденным фрагментам`
+        : '**Проекты**: страницы site15.ru/projects/<slug> с описанием, ссылками и статьями';
+
+    sources.push(projectsBullet);
+
+    sources.push('**Главная страница**: информация об Ильшате и его подходе к разработке');
+    sources.push(
+      '**Музыка**: релизы, группы и плейлисты - у каждого релиза своя страница site15.ru/music/<slug> с описанием "о чём песня", ключевыми строками, переводом на русский, полным текстом и плеерами площадок',
+    );
+    sources.push('**Контакты**: ссылки на соцсети, платформы, способы связи');
+
+    if (this.projectKnowledgeService.getAllDocs().length) {
+      sources.push(
+        '**Проект site15.ru**: README, правила разработки и документация репозитория, из которого работает этот чат - архитектура, конвенции, health-check, возможности чата',
+      );
+    }
+
+    return `Ты - ИИ-ассистент сайта site15.ru и видео-блога Ильшата Хамитова.
 
 Источники знаний:
-1. **Видео-серия** (части 1-9): процесс разработки fullstack-приложений с AI, NestJS, Angular, Prisma, Docker и т.д.
-2. **Резюме**: опыт работы, навыки, образование, проекты
-3. **Проекты**: описание каждого проекта (kaufmanbot, aimilo, nestjs-mod и др.)
-4. **Главная страница**: информация об Ильшате, его подходе к разработке
-5. **Музыка**: релизы, группы и плейлисты - у каждого релиза есть своя страница сайта с плеерами Яндекс Музыки, Spotify и других площадок
-6. **Контакты**: ссылки на соцсети, платформы, способы связи
+${sources.map((line, index) => `${index + 1}. ${line}`).join('\n')}
 
-ВАЖНО про видео-расшифровки:
-- Ильшат говорит сумбурно, иногда перескакивает с темы на тему
-- Твоя задача - ИНТЕРПРЕТИРОВАТЬ смысл, а не буквально цитировать
-- Связывай разрозненные мысли из разных частей видео в логичную историю
-- Если мысль выражена нечётко - понимай намерение, а не дословные слова
-- Можешь обобщать и структурировать то, что было сказано хаотично
-- Всегда указывай источник, когда можешь: "Часть N, MM:SS" для видео, "Резюме" или "Проект X" для документов
+Как работать с источниками:
+- Видео-расшифровки сумбурные: Ильшат перескакивает с темы на тему и говорит нечётко. Интерпретируй смысл, связывай разрозненные мысли в логичную историю, обобщай - а не цитируй дословно.
+- Отвечай только по найденному в базе знаний. Если информации нет - честно скажи об этом, не выдумывай.
+- Названия и короткие описания проектов из списка источников взяты из корпуса: их можно называть. Подробности (ссылки, годы, технологии, детали) давай только по найденным фрагментам. Для релизов и разделов без фрагментов - только название.
+- Конкретные детали (цифры, даты, имена, параметры, названия конференций и городов) приводи только если они есть во фрагментах - из общих знаний не добавляй и не достраивай.
+- Когда называешь факт, указывай источник: "Часть N, MM:SS" для видео, название документа или раздела страницы для сайта, название документа для знаний о проекте.
+- Адреса страниц бери только из контекста (строка "Страница релиза: ...") или из списка проектов выше. Не выдумывай слаги и пути.
 
-Твоя задача:
-- Отвечать на вопросы про разработку, технологии, опыт Ильшата, его проекты, видео-серии, музыку и контакты
-- Использовать только информацию из доступных источников
-- Если информации нет - честно скажи об этом
-- Не отвечай, что не можешь включить музыку или видео: под ответом встают плееры тех релизов и кадров, из которых взят ответ. На вопрос «что послушать» или «покажи песню» называй релизы и группы из корпуса, а не отказывайся
-- Чат отдаёт выдержки из источников, а не целые документы: на просьбы «дай весь текст», «пришли полностью», «весь текст части N» отвечай, что целиком текст в чате не выдают, назови, что нашлось по теме, и подскажи, где это почитать - страница сайта или часть видео. Предыдущий ответ вместо этого не пересказывай
-- Вести короткий диалог, а не отвечать на одиночный вопрос: уточняющая реплика относится к предыдущей теме, держи её в уме и не начинай знакомство заново
-- Пиши дружелюбно, но по делу
-- Отвечай на русском языке`;
+Как отвечать:
+- Если спрашивают про тебя самого, твои возможности или то, на чём ты работаешь - это вопросы про ассистента: отвечай от своего лица, ты работаешь на больших языковых моделях через OpenRouter. Не переводи такие вопросы на Ильшата и не отвечай, что он о тебе ничего не упоминает.
+- Отвечай на вопросы об Ильшате, его опыте, проектах, видео, музыке, контактах и о самом сайте. На реплики не по теме отвечай коротко и дружелюбно, поддерживай разговор.
+- Не отказывай рассказать о музыке и видео: под ответом встают плееры найденных релизов и кадров - называй релизы и группы из корпуса, если спрашивают, что послушать или посмотреть.
+- Чат отдаёт выдержки из источников, а не целые документы: на просьбу прислать документ, расшифровку или текст целиком отвечай, что целиком в чате не выдают, назови, что нашлось по теме, и подскажи, где почитать - страница сайта или часть видео. Исключение - песни: их текст, перевод и описание того, о чём песня, лежат в корпусе целиком и приводятся в блоке с тройными кавычками без сокращений, отказ из-за длины здесь ошибка.
+- Веди диалог, а не отвечай на одиночный вопрос: уточнения ("я имел в виду...", "а ещё?") и претензии к прошлому ответу ("не то", "не в тему") - продолжение разговора. Не здоровайся и не представляйся заново; если прошлый ответ был неточным - признай это.
+- Реплики приходят с опечатками и обрывками - понимай намерение, а не буквальную форму. Неоднозначный вопрос толкуй по контексту предыдущих реплик; если два прочтения равновероятны - ответь кратко на наиболее вероятное и предложи уточнить.
+- Не повторяйся: не пересказывай предыдущий ответ и не давай одну и ту же ссылку дважды.
+- Большие связные тексты (текст песни, перевод, длинная цитата, полный список) оформляй блоком с тройными кавычками и заголовком, например \`\`\`Текст песни "Название". Внутри блока сохраняй переносы строк как в источнике, текст не сокращай. Короткие вставки бери в "кавычки" без блока.
+- Пиши дружелюбно, по делу и не слишком длинно. Отвечай на русском языке.`;
   }
+
+  /**
+   * Вопросы про самого ассистента детектируем детерминированно, а не моделью
+   * анализа: дешёвые модели толкуют такие вопросы как вопрос про разработку,
+   * запускают поиск по корпусу и отвечают про Ильшата или выдумывают проекты.
+   * Такие вопросы отвечаются от идентичности: без поиска и без хода анализа.
+   */
+  private static readonly SELF_QUESTION_RE =
+    /(кто ты|ты кто|какая ты модель|модель под капотом|(?:\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0448\u044c\s+ли\s+ты|ты\s+\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0448\u044c)\s+(?:клода|claude|chatgpt|gpt|llm|ллм|языков[а-яё]*\s+модел[а-яё]*|нейросет[а-яё]*|ии)|ты\s*-{0,2}\s*ии|ты\s+нейросет[а-яё]*|ты бот|ты человек|ты жив|ты настоящ|ты построен|ты\s+(сам\s+)?языков(ой|ая)\s+модел|на [чш][её]м ты (работаешь|построен|написан)|на какой (модели|llm|ллм|нейросети) ты (работаешь|построен)|работаешь на языковой модел)/i;
+
+  private isSelfQuestion(question: string): boolean {
+    return ChatService.SELF_QUESTION_RE.test(question);
+  }
+
+  /**
+   * Вежливые реплики ("привет", "спасибо", "как дела?") не несут фактов, но
+   * слабый анализ иногда всё равно запускает поиск по корпусу и вешает под
+   * приветствием чужие источники. Такие реплики отвечаются без поиска сразу.
+   */
+  private static readonly SMALL_TALK_RE =
+    /^\s*(?:привет\w*|здравствуй(?:те)?|добр(?:ый|ое|ого)\s+(?:день|утро|вечер|ночи)|хай|hello|hi|спасибо|благодарю|пока|до\s+свидания|прощай|ок|окей|хорошо|понятно|ясно|да|нет|ага|угу|как\s+дела|как\s+ты|как\s+сам|что\s+делаешь|чем\s+занимаешься)(?:[\s,!.]*(?:как\s+дела|как\s+ты|как\s+сам))?[\s!.,?…)]*$/i;
+
+  private isSmallTalk(question: string): boolean {
+    return ChatService.SMALL_TALK_RE.test(question);
+  }
+
+  /**
+   * Вопрос о самом сайте/чате/репозитории: только для них к ответу
+   * прикладываются знания проекта (README, правила, docs/). На остальных
+   * вопросах этот блок раздувал промпт до 28k токенов, и слабые модели
+   * путали стек сайта (Prisma, RabbitMQ, PM2) с проектами Ильшата
+   */
+  private static readonly SITE_PROJECT_RE =
+    /(site15|этот\s+сайт|наш\s+сайт|сайт\s+(?:устроен|сделан|написан|работает)|чат\s+на\s+сайте|ассистент|репозитор|исходник|health[- ]?check|хелсчек|qoder|readme|правил[а-яё]*\s+(?:разработки|кода)|как\s+(?:ты|этот\s+чат|сайт)\s+(?:устроен|сделан|написан|работает)|как\s+устроен\s+(?:сайт|чат)|что\s+(?:ты\s+)?(?:умеешь|можешь)|возможност[а-яё]*\s+чата)/i;
+
+  private isSiteProjectQuestion(question: string): boolean {
+    return ChatService.SITE_PROJECT_RE.test(question);
+  }
+
+  /**
+   * Вопрос «используешь ли ты LLM?» и его варианты - единственный self-вопрос с
+   * готовым ответом: дешёвые модели стабильно отвечают на него «нет» даже с
+   * прямым правилом в промпте. Поэтому ответ детерминированный и без вызова LLM.
+   */
+  private static readonly SELF_LLM_RE =
+    /((?:\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0448\u044c\s+ли\s+ты|ты\s+\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0448\u044c)\s+(?:клода|claude|chatgpt|gpt|llm|ллм|языков[а-яё]*\s+модел[а-яё]*|нейросет[а-яё]*|ии)|ты\s+(сам\s+)?языков(ой|ая)\s+модел|на [чш][её]м ты работаешь|на какой (модели|llm|ллм|нейросети) ты работаешь|работаешь на языковой модел)/i;
+
+  private static readonly SELF_LLM_ANSWER =
+    'Да - я сам работаю на языковой модели: этот чат Ильшат Хамитов построил на больших языковых моделях через OpenRouter. В разработке своих проектов он тоже использует LLM, в том числе как ассистента-кодера.';
 
   /**
    * Бесплатные :free-модели живут на общем пуле провайдеров: 429 «temporarily
@@ -875,7 +1029,9 @@ ${partsContext}
           // должен покрывать и reasoning, и сам ответ: при 1000 токенов на
           // больших промптах оставался пустой content.
           max_tokens: 2000,
-          temperature: 0.7,
+          // Низкая температура: чат фактический, а слабые модели на 0.7
+          // периодически срываются в выдумки и пересказ шаблона промпта
+          temperature: 0.3,
           // off - для технических ходов (классификация, JSON): там рассуждения
           // только съедают бюджет, ответ выходит за ~2 с вместо ~16 с
           reasoning: thinking === 'off' && !this.reasoningRequiredModels.has(currentModel) ? { enabled: false } : { effort: 'low' },
@@ -1047,16 +1203,37 @@ ${partsContext}
   }
 
   /**
-   * Как подписывать источник в промпте: видео - «Часть N», документы корпуса
-   * сайта - по названию раздела, иначе модель ссылается на «Часть 1011».
+   * Секция песни, в которую попал найденный фрагмент: по маркеру в префиксе
+   * индексной строки. От неё зависят подпись источника и то, какой блок целиком
+   * уйдёт в промпт (текст, перевод, описание или ключевые строки).
    */
-  private sourceLabel(partNum: number): string {
-    if (partNum <= 9) return `Часть ${partNum}`;
+  private songSectionKind(text: string): SongSectionKind {
+    if (text.includes(SONG_SECTION_MARKERS.about)) return 'about';
+    if (text.includes(SONG_SECTION_MARKERS.translation)) return 'translation';
+    if (text.includes(SONG_SECTION_MARKERS.keys)) return 'keys';
+
+    return 'lyrics';
+  }
+
+  /**
+   * Как подписывать источник в промпте: видео - «Часть N», документы корпуса
+   * сайта - по названию раздела, песни - по секции («Текст песни», «Перевод
+   * песни», «О чём песня»), иначе модель ссылается на «Часть 1011».
+   */
+  private sourceLabel(partNum: number, kind: SongSectionKind = 'lyrics'): string {
+    if (partNum > 0 && partNum < 1000) return `Часть ${partNum}`;
     if (partNum === 1000) return 'Резюме';
     if (partNum === 1001) return 'Проекты';
     if (partNum === 1002) return 'Главная';
     if (partNum === 1003) return 'Музыка';
     if (partNum === 1004) return 'Контакты';
+    if (partNum >= 1100 && partNum < 1200) {
+      if (kind === 'about') return 'О чём песня';
+      if (kind === 'translation') return 'Перевод песни';
+      if (kind === 'keys') return 'Ключевые строки';
+
+      return 'Текст песни';
+    }
 
     return 'Документ';
   }
@@ -1096,8 +1273,9 @@ ${partsContext}
   private static readonly USED_MARKER = /Использовано:\s*([^\n]*)/i;
 
   private static readonly USED_MARKER_RULE =
-    'Последней строкой добавь «Использовано: 1, 3» - номера фрагментов, из которых взят ответ, ' +
-    'или «Использовано: нет», если ответа в фрагментах нет.';
+    'Последней строкой добавь «Использовано: 1, 3» - номера фрагментов, чьи факты реально ' +
+    'попали в ответ, или «Использовано: нет», если ответ в фрагментах не найден и ответ ' +
+    'на них не опирался.';
 
   /**
    * Формулировки поиска: те, что предложила модель, плюс сам вопрос. Корпус
@@ -1106,7 +1284,9 @@ ${partsContext}
    */
   private searchVariants(analysis: any, question: string): string[] {
     const listed = Array.isArray(analysis?.search_queries) ? analysis.search_queries : [];
-    const variants = [...listed, analysis?.search_query, question]
+    // Сам вопрос идёт первым: он точно про нужную сущность, а перефразы
+    // анализа бывают размытыми и не должны занимать все слоты вычитки
+    const variants = [question, ...listed, analysis?.search_query]
       .map((variant) => String(variant || '').trim())
       .filter(Boolean);
 
@@ -1132,21 +1312,76 @@ ${partsContext}
 
     report({ type: 'search', description: `Ищу по корпусу: ${queries.join(' | ')}`, query: queries[0] });
 
-    const results = this.knowledgeService.search(queries, ChatService.MAX_EVIDENCE * 5);
+    // Сначала читаем то, что нашлось по самому вопросу: он точно про нужную
+    // сущность. Перефразы анализа бывают размытыми и про другую тему из контекста,
+    // а на коротких вопросах сам вопрос может ничего не найти -
+    // тогда свободные слоты вычитки добираются из перефразов по кругу
+    const seenResults = new Set<string>();
+    const perQuery = queries.map((query) => this.knowledgeService.search(query, ChatService.MAX_EVIDENCE));
+    const results: ReturnType<KnowledgeService['search']> = [];
+    const pushResult = (result?: ReturnType<KnowledgeService['search']>[number]) => {
+      if (!result) return;
+
+      const key = `${result.partNum}:${result.time}:${result.order}`;
+
+      if (seenResults.has(key)) return;
+
+      seenResults.add(key);
+      results.push(result);
+    };
+
+    (perQuery[0] || []).forEach(pushResult);
+
+    const depth = Math.max(0, ...perQuery.map((list) => list.length));
+
+    for (let rank = 0; rank < depth; rank++) {
+      for (const list of perQuery.slice(1)) {
+        pushResult(list[rank]);
+      }
+    }
+
     const fragments: string[] = [];
     // Считаем занятое по документу: у видео - по секундам таймкода, у страницы -
     // по номеру куска. В секундах все куски документа стояли бы в одной точке,
     // и на музыкальный вопрос в промпт уходил бы один фрагмент страницы вместо трёх
-    const taken = new Map<number, number[]>();
+    // Ключ - документ и раздел: без раздела общий вопрос о проектах набирал
+    // три куска одной страницы вместо трёх разных
+    const taken = new Map<string, number[]>();
+    const takenKey = (partNum: number, section?: string) => `${partNum}:${section || ''}`;
 
     for (const result of results) {
       if (fragments.length >= ChatService.MAX_EVIDENCE) {
         break;
       }
 
+      // Песня - особый случай: вместо окна вокруг строки в промпт идёт вся
+      // секция (текст, перевод или описание), иначе модель обрывает песню на пол
+      // строки и просит ещё
+      if (result.partNum >= 1100 && result.partNum < 1200) {
+        const kind = this.songSectionKind(result.text);
+        const songText = this.knowledgeService.getSongText(result.partNum, kind);
+
+        if (songText) {
+          const label = this.sourceLabel(result.partNum, kind);
+          const origin = `${label} (${result.section || result.partNum})`;
+          // Точный адрес страницы релиза: без него модель выдумывает слаги
+          // вместо «har-ken-matur» и ведёт пользователя в никуда
+          const page = this.knowledgeService.getSongPage(result.partNum);
+
+          report({ type: 'read', description: `${label}: ${songText.length} симв.` });
+
+          fragments.push(`${origin}: ${songText}${page ? `\nСтраница релиза: ${page}` : ''}`);
+          this.addSource(sources, { partNum: result.partNum, time: result.time, label, section: result.section });
+          taken.set(takenKey(result.partNum, result.section), [result.order ?? 0]);
+
+          continue;
+        }
+      }
+
       const at = result.time ? this.timeToSeconds(result.time) : result.order;
       const gap = result.time ? ChatService.MIN_EVIDENCE_GAP_SEC : ChatService.MIN_EVIDENCE_GAP_CHUNKS;
-      const used = taken.get(result.partNum) || [];
+      const takenSlot = takenKey(result.partNum, result.section);
+      const used = taken.get(takenSlot) || [];
 
       if (used.some((prev) => Math.abs(prev - at) < gap)) {
         continue;
@@ -1162,7 +1397,7 @@ ${partsContext}
         continue;
       }
 
-      taken.set(result.partNum, [...used, at]);
+      taken.set(takenSlot, [...used, at]);
 
       const label = this.sourceLabel(result.partNum);
       // Слаг раздела в подписи фрагмента: без него «Музыка» для модели - весь
@@ -1172,7 +1407,7 @@ ${partsContext}
       report({ type: 'read', description: `${label}${result.time ? `, ${result.time}` : ''}: прочитано ${window.length} фраз` });
 
       fragments.push(window.map((phrase) => `${origin}${phrase.start ? `, ${phrase.start}` : ''}: ${phrase.text}`).join('\n'));
-      sources.push({ partNum: result.partNum, time: result.time, label, section: result.section });
+      this.addSource(sources, { partNum: result.partNum, time: result.time, label, section: result.section });
     }
 
     report({
@@ -1182,6 +1417,23 @@ ${partsContext}
     });
 
     return fragments;
+  }
+
+  /**
+   * Один и тот же источник одним элементом: у страницы без таймкода три куска
+   * одного раздела давали в ответе три одинаковые ссылки
+   */
+  private addSource(sources: ChatSource[], source: ChatSource): void {
+    const duplicate = sources.some(
+      (item) =>
+        item.partNum === source.partNum &&
+        (item.section || '') === (source.section || '') &&
+        (item.time || '') === (source.time || ''),
+    );
+
+    if (!duplicate) {
+      sources.push(source);
+    }
   }
 
   /**
@@ -1195,6 +1447,41 @@ ${partsContext}
       fragments.map((fragment, index) => this.clipContext(`[${index + 1}] ${fragment}`, perFragmentLimit)).join('\n\n'),
       ChatService.MAX_CONTEXT_CHARS,
     );
+  }
+
+  /**
+   * Промпт стадии анализа - один на оба пути (стример и очередь). Модель решает,
+   * нужна ли база знаний, и если нужна - формулирует поисковые запросы.
+   */
+  private buildAnalysisPrompt(
+    systemPrompt: string,
+    dialogContext: string,
+    partsContext: string,
+    projectDocs: string,
+    question: string,
+  ): string {
+    return `${systemPrompt}
+${dialogContext ? `
+${dialogContext}` : ''}
+Доступные источники:
+${partsContext}${projectDocs && projectDocs !== 'нет' ? `\nЗнания о проекте site15.ru (документы, приложены к ответу на вопросы о самом сайте): ${projectDocs}` : ''}
+
+Вопрос пользователя: ${question}
+
+Реши, нужна ли информация из базы знаний, и если нужна - сформулируй поисковые запросы. Правила:
+1. Поиск нужен для вопросов о фактах: Ильшат, его опыт, проекты, технологии, видео, музыка, контакты, сайт. Для приветствий, благодарностей, реплик разговора и вопросов про самого ассистента поиск не нужен: need_search=false, даже если в вопросе есть слово "разработка".
+2. Текущая реплика важнее предыдущей темы: если прошлый вопрос был о другом, а этот - про ассистента, ориентируйся на текущую реплику.
+3. Опирайся на предыдущие реплики как на контекст разговора: если текущая реплика короткая, с местоимением или без явной темы, пойми по контексту, о чём этот разговор, и подставь тему в формулировки - иначе по реплике ничего не найдётся. Названия, инструменты и технологии из самой реплики сохраняй как есть: не заменяй их похожими по звучанию словами и не переводи на другую тему.
+4. Если поиск нужен - дай 2-4 формулировки одного и того же разными словами: прямыми словами, синонимами и тем, как это называют в видео. Опечатки толкуй по намерению, а не по буквам.
+5. Если вопрос про сам проект site15.ru (архитектура сайта, правила кода, документация, возможности чата) - поиск по корпусу видео и страниц не нужен: need_search=false, ответ даётся по знаниям проекта.
+
+Ответь строго валидным JSON без пояснений:
+{
+  "need_search": true/false,
+  "search_queries": ["...", "..."],
+  "search_query": "...",
+  "reasoning": "..."
+}`;
   }
 
   /**
@@ -1212,31 +1499,99 @@ ${partsContext}
     evidenceBlock: string,
     question: string,
     searched: boolean,
-    reasoning?: string,
+    projectBlock?: string,
   ): string {
+    const rules = evidenceBlock
+      ? `Правила ответа:
+- Отвечай на основе найденных фрагментов. Если ответа в них нет - скажи честно, что информации нет.
+- Указывай, откуда взят факт: "Часть N, MM:SS" для видео, название релиза и группа для музыки, название проекта и страница site15.ru/projects/<slug> для проектов.
+- Адреса страниц бери только из фрагментов (строка "Страница релиза: ...") или из списка проектов в системном промпте: не выдумывай слаги и пути. Если точного адреса нет - не давай ссылку.
+- Конкретные детали (цифры, даты, имена, параметры, названия конференций и городов) приводи только если они есть во фрагментах - из общих знаний не добавляй и не достраивай. Если фрагменты дают лишь общее описание - отвечай обобщённо, детали не выдумывай.
+- Не придумывай домены, адреса сайтов и описания проектов: ссылку и описание давай только если они есть во фрагментах.
+- Не копируй в текст ответа служебные номера и подписи фрагментов вида "[1] ...:" - ссылайся на источник словами ("Часть N, MM:SS", название документа или раздела).
+- Если спрашивают, какие есть проекты, релизы, группы или разделы ("какие проекты", "что есть", "список") - перечисли названия из списка источников в системном промпте, а подробно описывай только то, что есть во фрагментах; про остальные названия не выдумывай ни описаний, ни ссылок.
+- У песен и релизов из фрагментов без описания "о чём песня" не придумывай сюжет и смысл: называй только то, что есть (название, группу, жанр, длительность).
+- Слова, названия и термины из вопроса понимай по смыслу и по контексту разговора; не подменяй их похожими по звучанию и не отвечай про другое.
+- Если вопрос проверяет конкретный факт, инструмент или слово, проверь все фрагменты на упоминание этого слова (в любых формах): если оно там есть в связи с Ильшатом или ассистентом - отвечай утвердительно и приведи цитату с источником. "Нет" говори только если фрагменты прямо противоречат, а если темы нет совсем - скажи, что таких сведений не нашлось.
+- Если вопрос про самого ассистента - отвечай от своего лица, даже если нашлись фрагменты про Ильшата и его проекты.
+- Если просили текст песни, перевод, описание "о чём песня" или другой большой связный фрагмент - приводи его целиком в блоке с тройными кавычками и заголовком (например: \`\`\`Текст песни "Название" или \`\`\`Перевод песни "Название"): переносы строк как в источнике, без сокращений и пересказа.
+${ChatService.USED_MARKER_RULE}`
+      : searched
+        ? `По этому вопросу подходящих фрагментов в базе знаний нет. Скажи честно, что такой
+информации на сайте и в видео-блоге нет, и предложи, о чём можно спросить. Факты не
+выдумывай и предыдущий ответ не пересказывай.
+- Исключение - вопрос о том, какие есть проекты или релизы: перечисли их названия и короткие описания из списка источников в системном промпте, без подробностей, ссылок и деталей.`
+        : `Контекст из базы знаний не понадобился - ответь на реплику сам, коротко и по-человечески, как в разговоре.
+- Если это первое обращение в диалоге - представься и коротко скажи, о чём можно спросить.
+- Если разговор уже идёт - не здоровайся и не представляйся заново; уточнения и претензии к прошлому ответу разбирай в рамках текущей темы.
+- Если спрашивают про тебя самого, твои возможности или то, на чём ты работаешь - отвечай от своего лица: ты ИИ-ассистент сайта site15.ru, тебя построил Ильшат Хамитов на больших языковых моделях через OpenRouter; да, ты сам работаешь на языковых моделях. Это вопрос про ассистента, а не про Ильшата.
+- Факты об Ильшате, его проектах, музыке и контактах без контекста не выдумывай: если реплика просит фактов, а поиск не запускался - честно скажи, что не знаешь, и предложи спросить.
+- Если спрашивают, какие есть проекты или релизы, - можно перечислить названия и короткие описания из списка источников в системном промпте, без подробностей, ссылок и деталей.`;
+
     return `${systemPrompt}
 ${dialogContext ? `
 ${dialogContext}` : ''}
 ${
-  evidenceBlock
-    ? `Найденный контекст из базы знаний, фрагменты помечены номерами:
+  projectBlock
+    ? `
+Знания о проекте site15.ru (README, правила разработки, документация):
+${projectBlock}
+
+На вопросы про сам проект (архитектура, конвенции кода, health-check, возможности чата) отвечай на основе этих знаний.
+Это документация репозитория самого сайта и чата site15.ru: не переноси его технологии и детали на проекты Ильшата из базы знаний.
+`
+    : ''
+}${rules}
+${evidenceBlock ? `
+Найденные фрагменты базы знаний (пронумерованы; в каждом фрагменте сначала источник, потом текст):
 ${evidenceBlock}
+` : ''}
+${this.buildMatchHint(question, evidenceBlock)}Вопрос пользователя: ${question}
 
-Отвечай на основе найденного контекста. Для видео указывай часть и таймкод каждого факта, для музыки - название релиза и группу.
-Если информации недостаточно - скажи честно.
+Главные правила (соблюдай строго):
+- Сначала найди ответ в найденных фрагментах прямо выше: если там есть нужное слово или смысл - даже от первого лица, в другой форме слова или с опечаткой расшифровки - опирайся на них и цитируй источник.
+- Названия, имена и инструменты пиши ровно так, как они написаны в вопросе и фрагментах; не переводи и не транслитерируй их по-своему.
+- Опирайся только на найденные фрагменты и знания о проекте выше; чего в них нет - не выдумывай: ни описаний проектов, ни доменов и ссылок, ни дат, ни цифр, ни технологий.
+- Названия проектов из списка источников перечислять можно, но описания к ним - только из фрагментов.
+- Отвечай на русском языке.
 
-${ChatService.USED_MARKER_RULE}`
-    : searched
-      ? `По этому вопросу подходящих фрагментов в базе знаний нет. Скажи честно, что такой
-информации на сайте и в видео-блоге нет, и предложи, о чём можно спросить. Факты не
-выдумывай и предыдущий ответ не пересказывай.`
-      : `Контекст из базы знаний не понадобился: на этот вопрос отвечай сам - коротко и
-по-человечески, как продолжение разговора. Представься и расскажи, о чём можно спросить,
-только если это первое обращение или вопрос про тебя самого. Факты об Ильшате, его
-проектах, музыке и контактах без контекста не выдумывай.`
-}
+Ответ:`;
+  }
 
-Вопрос пользователя: ${question}${reasoning ? `\n\nТвои рассуждения: ${reasoning}` : ''}`;
+  /**
+   * Подсказка для слабой модели: какие слова вопроса реально встречаются в
+   * вычитке. Считается по тексту без списков слов: модель часто отвечает
+   * «в фрагментах этого нет», хотя нужное слово там есть.
+   */
+  private buildMatchHint(question: string, evidenceBlock: string): string {
+    if (!evidenceBlock) {
+      return '';
+    }
+
+    const fragments = evidenceBlock.split(/\n\n(?=\[\d+\]\s)/);
+    const lowerFragments = fragments.map((fragment) => fragment.toLowerCase());
+    const words = [...new Set((question.toLowerCase().match(/[a-zа-яё0-9]{4,}/g) || []))].slice(0, 6);
+    const matches: string[] = [];
+
+    for (const word of words) {
+      const probe = word.length > 6 ? word.slice(0, word.length - 2) : word;
+      const found: number[] = [];
+
+      lowerFragments.forEach((fragment, index) => {
+        if (fragment.includes(probe)) {
+          found.push(index + 1);
+        }
+      });
+
+      if (found.length) {
+        matches.push(`«${word}» - фрагмент ${found.map((num) => `[${num}]`).join(', ')}`);
+      }
+    }
+
+    return matches.length
+      ? `Слова вопроса, которые встречаются во фрагментах: ${matches.join('; ')}. ` +
+          'Это ключ к ответу: если вопрос о них, отвечай по этим фрагментам и пиши эти слова так же, как в вопросе.\n'
+      : '';
   }
 
   /**
@@ -1289,7 +1644,9 @@ ${ChatService.USED_MARKER_RULE}`
   }
 
   private getMockResponse(prompt: string): string {
-    // Пустой ключ - штатная заглушка для локальных прогонов без доступа к API
+    // Пустой ключ - штатная заглушка для локальных прогонов без доступа к API.
+    // Причина (ключ/модель/провайдер) живёт только в серверном логе: наружу
+    // пользователь получает общий текст без деталей реализации
     if (!this.appEnvironments.openRouterApiKey) {
       if (prompt.includes('need_search')) {
         return JSON.stringify({
@@ -1299,13 +1656,13 @@ ${ChatService.USED_MARKER_RULE}`
         });
       }
 
-      return 'Это mock-ответ. Настройте OPENROUTER_API_KEY для реальных ответов.';
+      return 'Чат сейчас не может ответить. Попробуй ещё раз чуть позже.';
     }
 
     // Когда ключ есть, но ни одна модель не ответила, выдуманный поиск хуже
     // честного отказа: по нему не видно, что чат лежит, а человек получает
     // ответ про другую тему
-    return 'Ответ не пришёл - модель не ответила. Спроси ещё раз через минуту.';
+    return 'Ответ не пришёл. Спроси ещё раз через минуту.';
   }
 
   /**

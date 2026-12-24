@@ -8,7 +8,7 @@ export interface KnowledgePhrase {
   end: string;
   text: string;
   partNum: number;
-  source: 'video' | 'resume' | 'project' | 'index' | 'music' | 'contact'; // Источник знаний
+  source: 'video' | 'resume' | 'project' | 'index' | 'music' | 'contact' | 'song'; // Источник знаний
   /**
    * Слаг раздела страницы («bure-yorage» из «# Альбом: bure-yorage»): в одном файле
    * несколько сущностей, и без слага чат не знает, к какому релизу относится
@@ -22,10 +22,28 @@ export interface KnowledgePart {
   description: string;
   chapters: Array<{ time: string; title: string }>;
   phrases: KnowledgePhrase[];
-  source: 'video' | 'resume' | 'project' | 'index' | 'music' | 'contact';
+  source: 'video' | 'resume' | 'project' | 'index' | 'music' | 'contact' | 'song';
   /** Сущности страницы: по ним вопрос уходит в нужный раздел, а не в меню сайта */
   sections?: Array<{ slug: string; title: string }>;
 }
+
+/**
+ * Секции файла корпуса песни: «Текст» (полный текст), «О чём песня» (описание),
+ * «Ключевые строки» (татарская строка с переводом) и «Перевод на русский».
+ * В каждой индексной строке стоит префикс-маркер секции: запрос «перевод песни
+ * X» попадает в перевод, «о чём песня X» - в описание, а не в строки текста.
+ * Маркеры полные («перевод песни:», «о чём песня:»), потому что одиночное
+ * «перевод» весит мало (оно часто в других документах) и без слова «песни» в
+ * маркере запрос «перевод песни X» связывался бы строками текста сильнее.
+ */
+export type SongSectionKind = 'lyrics' | 'about' | 'translation' | 'keys';
+
+export const SONG_SECTION_MARKERS: Record<SongSectionKind, string> = {
+  lyrics: 'текст песни:',
+  about: 'о чём песня:',
+  translation: 'перевод песни:',
+  keys: 'ключевые строки:',
+};
 
 export interface SearchResult {
   partNum: number;
@@ -48,6 +66,8 @@ export interface SearchResult {
 export class KnowledgeService {
   private readonly logger = new Logger(KnowledgeService.name);
   private parts: Map<number, KnowledgePart> = new Map();
+  /** Страницы релизов (partNum 1100-1199) в память не попадают: уходят в промпт отдельной строкой */
+  private songPages: Map<number, string> = new Map();
   private loaded = false;
   private warnedAboutLoadFailure = false;
 
@@ -92,6 +112,61 @@ export class KnowledgeService {
    */
   private static readonly MIN_QUERY_MASS = 1.0;
 
+  /**
+   * Вопросительные и служебные слова запроса: тема в них не содержится, а вес
+   * у них немалый (корпус небольшой, df 9 из 18 уже даёт 0.64). На «на каких
+   * языках пишешь» они давали видео фрагменту лишний matched, а резюме-чанк с
+   * ответом опускался ниже порога покрытия. Отсеиваются до стемминга: формы
+   * одного слова после отсечения последних двух букв расходятся.
+   */
+  private static readonly QUESTION_STOPWORDS = new Set([
+    'какой',
+    'какие',
+    'каких',
+    'каком',
+    'какую',
+    'расскажи',
+    'пожалуйста',
+    'можешь',
+    'можно',
+    'знаю',
+    'знаешь',
+    'знаете',
+    'знают',
+    'твой',
+    'твоя',
+    'твои',
+    'твое',
+    'есть',
+    'этот',
+    'если',
+    'чтобы',
+    'когда',
+    'почему',
+    'зачем',
+    'сколько',
+    'нужно',
+    'надо',
+    'будет',
+    'буду',
+    'будут',
+    'может',
+    'могут',
+  ]);
+
+  /**
+   * Наивный стемминг режет две последних буквы: «языками» превращается в
+   * «языка», а в резюме написано «Языки» - подстрочное совпадение не бьётся ни
+   * с одной формой. Все падежные формы сводятся к «язык», которая есть
+   * подстрокой в «языки».
+   */
+  private static readonly STEM_OVERRIDES: Record<string, string> = {
+    языка: 'язык',
+    языке: 'язык',
+    языку: 'язык',
+    языками: 'язык',
+  };
+
   /** Фразы корпуса одним списком, уже в нижнем регистре - обход при поиске */
   private index: Array<{ partNum: number; time: string; text: string; lower: string; order: number; section?: string }> = [];
 
@@ -101,6 +176,9 @@ export class KnowledgeService {
    * совпадение, иначе «навык» оказался бы словом, которого в корпусе нет.
    */
   private docTexts: Array<{ lower: string }> = [];
+
+  /** Короткие слова названий песен: кэшируется после первой загрузки корпуса */
+  private songTitleWordsCache: Set<string> | null = null;
 
   /**
    * Каталог корпуса знаний лежит в apps/server/knowledge, то есть вне src,
@@ -172,6 +250,24 @@ export class KnowledgeService {
           this.parts.set(part.partNum, part);
 
           this.logger.log(`Loaded site doc ${file}: ${part.phrases.length} chunks`);
+        }
+      }
+
+      // Тексты песен: отдельный корпус, потому что на «пришли текст песни» нужен
+      // весь текст сразу, а не куски страницы с обрезанным меню сайта
+      const songDir = join(kbBaseDir, 'songs');
+
+      if (existsSync(songDir)) {
+        const songFiles = readdirSync(songDir).filter((f) => f.endsWith('.md'));
+        let songNum = 1100;
+
+        for (const file of songFiles) {
+          const stem = file.replace('.md', '');
+          const content = readFileSync(join(songDir, file), 'utf-8');
+          const part = this.parseSongMarkdown(content, KnowledgeService.DOC_PART_NUMS[stem] ?? songNum++, 'song');
+          this.parts.set(part.partNum, part);
+
+          this.logger.log(`Loaded song doc ${file}: ${part.phrases.length} lines`);
         }
       }
 
@@ -335,6 +431,90 @@ export class KnowledgeService {
   }
 
   /**
+   * Файл песни - это документ целиком, а не выжимка: строки сохраняются как в
+   * источнике (переносы важнее - в ответе они идут блоком), а заголовок «# Текст
+   * песни: X» и метаданные Artist/Slug уходят в описание и section.
+   * Секции «## О чём песня / ## Ключевые строки / ## Перевод на русский / ## Текст»
+   * раскладываются по индексным строкам с маркерным префиксом секции, чтобы
+   * вопросы «о чём песня» и «перевод» находили свой блок, а не строки текста.
+   * Слаг здесь - имя группы (qanatsiz): по нему чат подписывает источник и может
+   * сопоставить ответ с релизом каталога музыки.
+   */
+  private parseSongMarkdown(content: string, partNum: number, source: 'song'): KnowledgePart {
+    const lines = content.split('\n');
+    const phrases: KnowledgePhrase[] = [];
+    const buckets: Record<SongSectionKind, string[]> = { lyrics: [], about: [], translation: [], keys: [] };
+    let description = '';
+    let section = '';
+    let artist = '';
+    let kind: SongSectionKind = 'lyrics';
+
+    for (const line of lines) {
+      const header = /^#\s+Текст песни:\s*(.+)$/i.exec(line.trim());
+
+      if (header) {
+        description = header[1].trim();
+        continue;
+      }
+
+      if (line.startsWith('**Artist:**')) {
+        artist = line.replace('**Artist:**', '').trim();
+        continue;
+      }
+
+      if (line.startsWith('**Slug:**')) {
+        section = line.replace('**Slug:**', '').trim();
+        continue;
+      }
+
+      // Точный адрес страницы релиза: модель должна получать его из контекста,
+      // иначе она выдумывает слаги вместо «har-ken-matur»
+      if (line.startsWith('**Page:**')) {
+        this.songPages.set(partNum, line.replace('**Page:**', '').trim());
+        continue;
+      }
+
+      if (!line.trim() || line.startsWith('**')) {
+        continue;
+      }
+
+      const heading = /^##\s+(.+)$/.exec(line.trim());
+
+      if (heading) {
+        if (/перевод/i.test(heading[1])) kind = 'translation';
+        else if (/о чём/i.test(heading[1])) kind = 'about';
+        else if (/ключев/i.test(heading[1])) kind = 'keys';
+        else if (/текст/i.test(heading[1])) kind = 'lyrics';
+        continue;
+      }
+
+      buckets[kind].push(line.trim());
+    }
+
+    // Название песни и маркер секции живут в каждой строке индекса: без них
+    // запрос «текст песни Бүре йөрәге» не находит ни одной строки - в самих
+    // строках нет ни названия, ни слова «текст», и покрытие падает до нуля
+    for (const sectionKind of Object.keys(SONG_SECTION_MARKERS) as SongSectionKind[]) {
+      const marker = SONG_SECTION_MARKERS[sectionKind];
+
+      for (const line of buckets[sectionKind]) {
+        const indexed = `${description}${artist ? ` - ${artist}` : ''} ${marker} ${line}`;
+
+        phrases.push({ start: '', end: '', text: indexed, partNum, source, section: section || undefined });
+      }
+    }
+
+    return {
+      partNum,
+      description: artist ? `${description} - ${artist}` : description,
+      chapters: [],
+      phrases,
+      source,
+      sections: section ? [{ slug: section, title: description }] : undefined,
+    };
+  }
+
+  /**
    * Разбор строки страницы на куски по границам предложений. Разделитель - точка,
    * вопросительный или восклицательный знак плюс пробел, чтобы не резать «3.49»
    * и «т.д.». Короткие строки возвращаются как есть.
@@ -376,6 +556,10 @@ export class KnowledgeService {
    * «рождение» сводятся к одному сравнению, а короткие слова остаются как есть.
    */
   private stem(term: string): string {
+    const override = KnowledgeService.STEM_OVERRIDES[term];
+
+    if (override) return override;
+
     return term.length >= 6 ? term.slice(0, term.length - 2) : term;
   }
 
@@ -384,15 +568,61 @@ export class KnowledgeService {
    * латинские термины - от трёх: «mcp», «e2e», «srt» - это точные названия из
    * корпуса, а трёхбуквенные «год», «лет», «как» подстрокой влезают в «город»,
    * «миллиметр», «никак», и ответ на таком совпадении выглядит галлюцинацией.
+   * Татарские буквы (ә ө ү җ ң һ ç) добавлены в класс символов: без них слова
+   * «Бүре йөрәге», «дә бар» отсекались на входе, и запрос «текст песни Бүре
+   * йөрәге» сводился к «текст песни» - паразитным словам без веса.
+   * Короткие слова (<=3), которые встречаются в названиях песен корпуса, тоже
+   * проходят: «Без дә бар» целиком состоит из таких слов, и без них запрос
+   * «текст песни Без дә бар» не находил бы саму песню даже по названию.
    */
   private terms(value: string): string[] {
+    const songTitles = this.songTitleWords();
+
     return [...new Set(
       value
         .toLowerCase()
-        .split(/[^a-zа-яё0-9]+/i)
+        .split(/[^a-zа-яёәөүҗңһç0-9]+/i)
+        // Вопросительные слова отсеиваются до стемминга: они раздувают массу
+        // запроса и дают болтливым фрагментам видео лишний вес - на «на каких
+        // языках пишешь» резюме матчило только «язык» и выпадало из выдачи
+        // порогом покрытия, а видео собирал «каких»+«язык» и побеждало
+        .filter((word) => !KnowledgeService.QUESTION_STOPWORDS.has(word))
         .map((word) => this.stem(word))
-        .filter((word) => (/^[a-z0-9]+$/.test(word) ? word.length > 2 : word.length > 3)),
+        .filter((word) => {
+          if (/^[a-z0-9]+$/.test(word)) {
+            return word.length > 2 || songTitles.has(word);
+          }
+
+          return word.length > 3 || songTitles.has(word);
+        }),
     )];
+  }
+
+  /**
+   * Все короткие слова названий песен корпуса (после стемминга): по ним
+   * terms() пропускает запросы вида «Без дә бар», где каждое слово короче
+   * обычного порога, но точное название релиза - не галлюцинация, а факт.
+   */
+  private songTitleWords(): Set<string> {
+    if (this.songTitleWordsCache) return this.songTitleWordsCache;
+
+    const words = new Set<string>();
+
+    for (const part of this.parts.values()) {
+      if (part.partNum < 1100 || part.partNum >= 1200) continue;
+
+      for (const word of (part.description || '').toLowerCase().split(/[^a-zа-яёәөүҗңһç0-9]+/i)) {
+        if (!word) continue;
+
+        const stem = this.stem(word);
+
+        if (stem.length <= 3) words.add(stem);
+      }
+    }
+
+    this.songTitleWordsCache = words;
+
+    return words;
   }
 
   /**
@@ -492,11 +722,68 @@ export class KnowledgeService {
         const key = `${phrase.partNum}:${phrase.time}:${phrase.order}`;
         const prev = best.get(key);
 
+        // При равном совпадении целый текст песни идёт раньше выжимки страницы:
+        // на «пришли текст песни» выжимка не отвечает, а весь текст отвечает.
+        // Бонус мал (0.01), чтобы не перекраивать порядок там, где веса реально различаются
+        const songBonus = phrase.partNum >= 1100 && phrase.partNum < 1200 ? 0.01 : 0;
+
+        // Точное совпадение с названием песни (оно в префиксе каждой индексной
+        // строки) поднимает текст песни выше выжимки страницы: запрос «Без дә бар»
+        // состоит из коротких слов, которые фильтр отбрасывает, и без этого бонуса
+        // песня не находит себя даже по названию
+        let titleBonus = 0;
+
+        if (phrase.partNum >= 1100 && phrase.partNum < 1200) {
+          const title = (this.parts.get(phrase.partNum)?.description || '').toLowerCase();
+
+          if (title && keywords.some((keyword) => title.includes(keyword))) {
+            titleBonus = 0.5;
+          }
+        }
+
+        // Совпадение со слагом сущности (проект rucken, релиз bure-yorage) в
+        // подписи фразы поднимает страницу самой сущности выше ссылок и упоминаний
+        // в контактах и на главной: на «рucken» топ занимали github-ссылки из
+        // контактов, а страница проекта оставалась ниже порога вычитки
+        let sectionBonus = 0;
+
+        if (phrase.section && keywords.some((keyword) => phrase.section!.toLowerCase().includes(keyword))) {
+          sectionBonus = 0.5;
+        }
+
+        // Запрос «перевод песни X» или «о чём песня X» должен попадать в свою
+        // секцию, а не в строки текста: у всех секций общий префикс с названием
+        // и словом «песня», без бонуса они связываются и текст выигрывает по порядку.
+        // Бонус «текста» выше (0.6): русские строки перевода попадают на глаголы
+        // запроса («пришли текст» - «Пришла весна») и без него обгоняли оригинал
+        let songSectionBonus = 0;
+
+        if (phrase.partNum >= 1100 && phrase.partNum < 1200) {
+          const lower = (variant || '').toLowerCase();
+          const text = phrase.text.toLowerCase();
+
+          if (lower.includes('перевод') && text.includes(SONG_SECTION_MARKERS.translation)) songSectionBonus = 0.3;
+          else if (/о чём|описан/.test(lower) && text.includes(SONG_SECTION_MARKERS.about)) songSectionBonus = 0.3;
+          else if (lower.includes('ключев') && text.includes(SONG_SECTION_MARKERS.keys)) songSectionBonus = 0.3;
+          else if (lower.includes('текст') && text.includes(SONG_SECTION_MARKERS.lyrics)) songSectionBonus = 0.6;
+        }
+
+        // Вопросы об опыте и навыках - территория резюме: болтливый фрагмент
+        // видео собирает те же слова вскользь («так он пишет», «по-русски»,
+        // «опыт» в чужом контексте) и на «на каких языках пишешь» обгонял
+        // структурированный ответ. Бонус перекрывает два таких случайных
+        // совпадения (~1.5) и оставляет резюме первым источником
+        let resumeBonus = 0;
+
+        if (phrase.partNum === 1000 && /(язык|навык|стек|опыт|умеешь|пишешь|работал|образование|учил|резюме|компани|карьер)/.test((variant || '').toLowerCase())) {
+          resumeBonus = 0.7;
+        }
+
         best.set(key, {
           partNum: phrase.partNum,
           time: phrase.time,
           text: phrase.text,
-          score: Math.max(matched, prev?.score || 0),
+          score: Math.max(matched + songBonus + titleBonus + sectionBonus + songSectionBonus + resumeBonus, prev?.score || 0),
           coverage: Math.max(coverage, prev?.coverage || 0),
           section: phrase.section,
           order: phrase.order,
@@ -542,6 +829,37 @@ export class KnowledgeService {
   }
 
   /**
+   * Секция песни целиком: на просьбу «пришли текст» или «перевод» нужен весь
+   * блок сразу, а не окно вокруг найденной строки. Строки склеиваются с
+   * переносами; индексный префикс («Название - Группа маркер:») отрезается:
+   * в промпт идёт сам текст секции.
+   */
+  getSongText(partNum: number, kind: SongSectionKind = 'lyrics'): string | null {
+    this.loadKnowledgeBase();
+
+    const part = this.parts.get(partNum);
+
+    if (!part || part.source !== 'song') return null;
+
+    const marker = SONG_SECTION_MARKERS[kind];
+    const lines = part.phrases
+      .filter((phrase) => phrase.text.includes(marker))
+      .map((phrase) => phrase.text.slice(phrase.text.indexOf(marker) + marker.length).trim());
+
+    return lines.length ? lines.join('\n') : null;
+  }
+
+  /**
+   * Адрес страницы релиза в корпусе. В промпт идёт рядом с секцией песни: без
+   * него модель ссылается на страницу с выдуманным слагом.
+   */
+  getSongPage(partNum: number): string | null {
+    this.loadKnowledgeBase();
+
+    return this.songPages.get(partNum) ?? null;
+  }
+
+  /**
    * Возвращает фразы из конкретной части в диапазоне времени.
    */
   getPhrasesInRange(partNum: number, fromTime: string, toTime: string): KnowledgePhrase[] {
@@ -571,6 +889,36 @@ export class KnowledgeService {
       description: p.description,
       chapterCount: p.chapters.length,
       sections: p.sections,
+    }));
+  }
+
+  /**
+   * Короткие описания сущностей страницы (разделов документа). Первый абзац
+   * раздела - это строка **Description:** из файла корпуса. Чат берёт их для
+   * списка проектов в системном промпте, чтобы описания шли из корпуса, а не
+   * выдумывались слабой моделью по одним названиям.
+   */
+  getSectionSummaries(partNum: number, limit = 140): Array<{ slug: string; title: string; summary: string }> {
+    this.loadKnowledgeBase();
+
+    const part = this.parts.get(partNum);
+
+    if (!part) {
+      return [];
+    }
+
+    const firstBySection = new Map<string, string>();
+
+    for (const phrase of part.phrases) {
+      if (phrase.section && !firstBySection.has(phrase.section)) {
+        firstBySection.set(phrase.section, phrase.text);
+      }
+    }
+
+    return (part.sections || []).map((section) => ({
+      slug: section.slug,
+      title: (section.title || section.slug).trim(),
+      summary: (firstBySection.get(section.slug) || '').replace(/\s+/g, ' ').trim().slice(0, limit),
     }));
   }
 

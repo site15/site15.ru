@@ -74,9 +74,6 @@
   // ответом, а не под первым попавшимся в ленте
   const videoCards = new Map();
   let answerSeq = 0;
-  // Потолок кадров под одним ответом: метки из текста дописывают свои клипы,
-  // и без ограничения чипы превращались бы в простыню
-  const MAX_ANSWER_CLIPS = 6;
   // Площадки частей серии (номер части -> ids) из /landing/videos: нужны, чтобы
   // «Часть 7, 12:34» в тексте запускало плеер даже когда кадр не приложен
   let videoParts = null;
@@ -107,6 +104,21 @@
   // Создаём DOM виджета
   function createWidget() {
     if (document.getElementById(WIDGET_ID)) return;
+
+    // В полноэкранном режиме на десктопе пузыри сообщений растягиваются минимум
+    // на половину ленты: иначе текст прижимается к краю, а середина пустует.
+    // Медиа-блоки (плееры видео и музыки) живут вне .chat-msg-bubble и не меняются
+    const style = document.createElement('style');
+    style.textContent = `
+      @media (min-width: 768px) {
+        #chat-panel.chat-fullscreen .chat-msg-bubble {
+          /* 50% ленты плюс половина её p-4: пузырь не меньше половины панели */
+          min-width: calc(50% + 16px);
+          max-width: 80%;
+        }
+      }
+    `;
+    document.head.appendChild(style);
 
     personalMode = storeGet(PERSONAL_KEY) === '1';
 
@@ -158,7 +170,7 @@
 
           <!-- Сообщения -->
           <div id="chat-messages" class="flex-1 overflow-y-auto p-4 bg-gray-50">
-            <div class="mb-4"><div class="bg-[#82caff] text-black p-3 rounded-lg inline-block max-w-xs" style="border: 3px solid #0a0a0a;">
+            <div class="mb-4"><div class="chat-msg-bubble bg-[#82caff] text-black p-3 rounded-lg inline-block max-w-xs" style="border: 3px solid #0a0a0a;">
               <p class="font-mono text-sm">Привет! 👋</p>
               <p class="font-mono text-sm">Я ваш ассистент по сайту site15.ru</p>
               <p class="font-mono text-sm">Чем могу помочь?</p>
@@ -312,6 +324,7 @@
     panel.classList.toggle('max-h-[80vh]', !isFullscreen);
     panel.classList.toggle('max-w-none', isFullscreen);
     panel.classList.toggle('h-full', isFullscreen);
+    panel.classList.toggle('chat-fullscreen', isFullscreen);
     panel.classList.toggle('shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]', !isFullscreen);
 
     const expand = document.querySelector('#chat-fullscreen-btn .chat-icon-expand');
@@ -430,6 +443,10 @@
       // только если известно, где эта часть смотрится
       await loadVideoParts();
 
+      // Пока шёл восстанов, человек мог уже начать разговор: живой вопрос и
+      // ответ затёрлись бы старой историей, и диалог выглядел бы сломанным
+      if (messages.length || isProcessing || pendingQuestionId) return;
+
       const messagesDiv = document.getElementById('chat-messages');
       messagesDiv.innerHTML = '';
       messages = [];
@@ -518,21 +535,22 @@
 
           const escalate = i === lastAnswerIndex && !resumed && !isGroundedAnswer(item.steps, item.sources);
 
-          addAnswerActions(lastQuestion, item.content, escalate);
-
           if (escalate) {
             lastAnswerUngrounded = true;
           }
 
           // Кадры, релизы и мета возвращаются и при восстановлении диалога: без
-          // них ответ после перезагрузки становится голым текстом
+          // них ответ после перезагрузки становится голым текстом. Порядок тот
+          // же, что у живого ответа: сначала медиа, потом кнопки под ними
           if (ctx.clips.length) {
             addVideoClips(ctx.clips, ctx);
           }
 
           addMusicPlayers(ctx.tracks);
 
-          addAnswerMeta(item.steps, item.sources, ctx);
+          const actionsRow = addAnswerActions(lastQuestion, item.content, escalate);
+
+          addAnswerMeta(item.steps, item.sources, ctx, actionsRow);
         }
       }
 
@@ -769,16 +787,19 @@
     if (sender === 'user') {
       msgDiv.className = 'mb-4 flex justify-end';
       msgDiv.innerHTML = `
-        <div class="bg-[#7afc50] text-black p-3 rounded-lg inline-block max-w-xs" style="border: 3px solid #0a0a0a;">
+        <div class="chat-msg-bubble bg-[#7afc50] text-black p-3 rounded-lg inline-block max-w-xs" style="border: 3px solid #0a0a0a;">
           <p class="font-mono text-sm whitespace-pre-wrap">${escapeHtml(text)}</p>
           <p class="font-mono text-xs opacity-70 mt-1">${time}</p>
         </div>
       `;
     } else {
       msgDiv.className = 'mb-4';
-      // Ответ бота рендерим по markdown, реплику пользователя — только текст
+      // Ответ бота рендерим по markdown, реплику пользователя — только текст.
+      // Длинные блоки (тексты песен, цитаты) модель отдаёт в ```-ограждении,
+      // и такие ответы рисуем шире обычными max-w-xs: текст не должен резаться
+      const hasBlock = /```/.test(text || '');
       msgDiv.innerHTML = `
-        <div class="bg-[#82caff] text-black p-3 rounded-lg inline-block max-w-xs" style="border: 3px solid #0a0a0a;">
+        <div class="chat-msg-bubble bg-[#82caff] text-black p-3 rounded-lg inline-block ${hasBlock ? 'max-w-md' : 'max-w-xs'}" style="border: 3px solid #0a0a0a;">
           <div class="font-mono text-sm">${renderMarkdown(text, ctx)}</div>
           <p class="font-mono text-xs opacity-70 mt-1">${time}</p>
         </div>
@@ -809,7 +830,7 @@
     storeRemove(SESSION_KEY);
     const messagesDiv = document.getElementById('chat-messages');
     messagesDiv.innerHTML = `
-      <div class="mb-4"><div class="bg-[#82caff] text-black p-3 rounded-lg inline-block max-w-xs" style="border: 3px solid #0a0a0a;">
+      <div class="mb-4"><div class="chat-msg-bubble bg-[#82caff] text-black p-3 rounded-lg inline-block max-w-xs" style="border: 3px solid #0a0a0a;">
         <p class="font-mono text-sm">Привет! 👋</p>
         <p class="font-mono text-sm">Я ваш ассистент по сайту site15.ru</p>
         <p class="font-mono text-sm">Чем могу помочь?</p>
@@ -857,9 +878,12 @@
    * Служебная мета хода (шаги поиска, источники) есть у каждого ответа и живёт
    * столько же, сколько сам ответ: раньше она печаталась в ленте только при
    * живом получении и пропадала после перезагрузки. Теперь блок собирается из
-   * истории всегда, но наружу показывается одна кнопка.
+   * истории всегда, но наружу показывается одна кнопка. Если передан ряд
+   * действий (rowEl), кнопка деталей встаёт в него - в одну линию с отметкой
+   * «Ответ неправильный», а раскрывающийся бокс идёт сразу за рядом и
+   * повторяет его ширину.
    */
-  function addAnswerMeta(steps, sources, ctx) {
+  function addAnswerMeta(steps, sources, ctx, rowEl) {
     const lines = [];
 
     for (const step of Array.isArray(steps) ? steps : []) {
@@ -890,15 +914,19 @@
     }
 
     const messagesDiv = document.getElementById('chat-messages');
-    const wrap = document.createElement('div');
-    wrap.className = 'mt-1 mb-2';
 
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'text-[10px] font-mono px-2 py-1 border-2 border-black bg-white hover:bg-[#ffeb3b] transition-colors';
+    // flex-1 и text-center: детали поиска делят строку с отметкой «ответ
+    // неправильный» поровну, как и остальные кнопки ряда действий
+    btn.className =
+      'flex-1 text-center text-[10px] font-mono px-2 py-1 border-2 border-black bg-white hover:bg-[#ffeb3b] transition-colors';
 
     const box = document.createElement('div');
-    box.className = 'hidden mt-1 border-l-4 border-black bg-white/70 p-2 text-[11px] text-gray-700 font-mono';
+    // Бокс деталей повторяет ширину ряда кнопок: бокс на всю ленту рядом с узким
+    // рядом выглядит чужим блоком
+    const rowWidth = rowEl && rowEl.classList.contains('max-w-md') ? 'max-w-md' : 'max-w-xs';
+    box.className = `hidden mt-1 mb-2 border-l-4 border-black bg-white/70 p-2 text-[11px] text-gray-700 font-mono ${rowWidth}`;
 
     for (const line of lines) {
       const row = document.createElement('div');
@@ -917,9 +945,21 @@
       scrollChatToBottom();
     });
 
-    wrap.appendChild(btn);
-    wrap.appendChild(box);
-    messagesDiv.appendChild(wrap);
+    if (rowEl) {
+      rowEl.appendChild(btn);
+      // Бокс кладём в ряд (order-1 + w-full) между отметками и «Написать
+      // Ильшату»: детали раскрываются сразу под кнопкой деталей, а кнопка
+      // выхода на человека остаётся нижней кромкой блока сообщения
+      box.classList.add('order-1', 'w-full');
+      rowEl.appendChild(box);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.className = 'mt-1 mb-2';
+      wrap.appendChild(btn);
+      wrap.appendChild(box);
+      messagesDiv.appendChild(wrap);
+    }
+
     scrollChatToBottom();
   }
 
@@ -951,18 +991,23 @@
 
     addMessage(data.answer, 'bot', data.createdAt, ctx);
 
-    // Отметка о неправильном ответе стоит под каждым ответом бота, а выход на
-    // человека - только там, где ассистент не нашёл ответа: под нормальным
-    // ответом это лишняя кнопка, а не выход из тупика
-    addAnswerActions(question, data.answer, !grounded);
-
+    // Сначала медиа-блоки ответа, потом кнопки под ними: отметка о
+    // неправильном ответе и детали поиска не должны разбивать связку
+    // «пузырь - кадр - плеер"
     if (clips.length) {
       addVideoClips(clips, ctx);
     }
 
     addMusicPlayers(tracks);
 
-    addAnswerMeta(data.steps, data.sources, ctx);
+    // Отметка о неправильном ответе стоит под каждым ответом бота, а выход на
+    // человека - только там, где ассистент не нашёл ответа: под нормальным
+    // ответом это лишняя кнопка, а не выход из тупика
+    const actionsRow = addAnswerActions(question, data.answer, !grounded);
+
+    // Мета встаёт в тот же ряд, что и отметка: кнопки деталей и «Ответ
+    // неправильный» - одна линия, бокс деталей раскрывается сразу под ней
+    addAnswerMeta(data.steps, data.sources, ctx, actionsRow);
 
     // Возврат к ассистенту закрывает участие человека: галка снова прячется,
     // пока следующий ответ не упрётся в корпус
@@ -1182,18 +1227,52 @@
   }
 
   /**
+   * Ссылка считается своей, если ведёт на тот же хост или на site15.ru (включая
+   * поддомены): свои ссылки открываются в той же вкладке, внешние - в новой.
+   * Относительные пути (/projects/rucken) тоже свои: базой служит текущий origin.
+   */
+  function isOwnSiteUrl(href) {
+    try {
+      const url = new URL(href, window.location.origin);
+
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+
+      const host = url.hostname;
+
+      return host === window.location.hostname || host === 'site15.ru' || host.endsWith('.site15.ru');
+    } catch {
+      return false;
+    }
+  }
+
+  /**
    * Минимальный markdown для ответов бота: LLM выдаёт **жирный**, списки,
    * `код` и ссылки, а без рендера пользователь видит голые звёздочки.
    * Работаем по уже экранированному тексту, поэтому HTML из ответа в DOM не
    * попадает; ссылки пропускаем только http(s), чтобы javascript: не стал href.
+   * Одна замена покрывает и markdown-ссылки [текст](url), и голые URL: модель
+   * чаще печатает адрес текстом, и без автолинковки он остаётся некликабельным.
+   * Адреса site15.ru ловятся и без схемы («site15.ru/projects/rucken») - промпт
+   * именно так и велит модели цитировать страницы.
    */
   function renderInline(text, ctx) {
+    const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>"']+|(?:www\.)?site15\.ru[^\s<>"']*)/g;
     const html = text
       .replace(/`([^`\n]+)`/g, '<code class="bg-black/10 px-1">$1</code>')
       .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline decoration-2">$1</a>');
+      .replace(LINK_RE, (match, label, mdUrl, bareUrl) => {
+        const raw = mdUrl || bareUrl;
+        // Хвостовая пунктуация предложения не принадлежит ссылке: «...на странице
+        // site15.ru/projects/rucken.» - точка в адрес не входит
+        const clean = label ? raw : raw.replace(/[.,;:!?)]+$/, '');
+        const display = label || clean;
+        // Без схемы адрес ведёт на http-страницу чужого домена: добавляем https://
+        const href = /^https?:\/\//.test(clean) ? clean : `https://${clean}`;
+        const attrs = isOwnSiteUrl(href) ? '' : ' target="_blank" rel="noopener noreferrer"';
+
+        return `<a href="${href}"${attrs} class="underline decoration-2 break-all">${display}</a>`;
+      });
 
     // Метки подставляем в последнюю очередь: к этому моменту теги уже собраны,
     // и замена правит только текст между ними
@@ -1277,9 +1356,13 @@
     while (match) {
       const before = match.index > 0 ? text[match.index - 1] : '';
       const after = text[match.index + match[0].length] || '';
+      const prefix = text.slice(0, match.index);
+      // Конец диапазона «01:08:44–01:08:49» ведёт в то же место, что и начало:
+      // отдельной кнопкой он только забивал бы список кадров
+      const rangeEnd = /\d{1,2}(?::\d{2}){1,2}\s*[-–—]\s*$/.test(prefix);
 
       // Не рвём адреса вида «host:8080/01:23» и не режем длинные метки по частям
-      if (!/[\d/:.\-]/.test(before) && !/[\d/:]/.test(after)) {
+      if (!rangeEnd && !/[\d/:.\-]/.test(before) && !/[\d/:]/.test(after)) {
         const seconds = timecodeToSeconds(match[0]);
         const clip = resolveClip(ctx, match[0], seconds, mentionedPart(ctx, text.slice(0, match.index)));
 
@@ -1337,17 +1420,18 @@
    * остаётся текстом: мёртвая кнопка хуже некликабельного текста.
    */
   function resolveClip(ctx, raw, seconds, part) {
-    const exact = seconds == null ? null : ctx.clips.find((clip) => Number(clip.seconds) === seconds);
-
-    if (exact) {
-      return exact;
-    }
-
-    if (ctx.clips.length >= MAX_ANSWER_CLIPS) {
+    if (seconds == null) {
       return null;
     }
 
     const num = part != null ? part : onlyPart(ctx.clips);
+    const exact = ctx.clips.find(
+      (clip) => Number(clip.seconds) === seconds && (num == null || Number(clip.partNum) === num),
+    );
+
+    if (exact) {
+      return exact;
+    }
 
     if (num == null) {
       return null;
@@ -1389,6 +1473,7 @@
     let list = null;
     let inCode = false;
     let codeLines = [];
+    let codeTitle = '';
 
     const closeList = () => {
       if (list) {
@@ -1402,12 +1487,21 @@
 
       if (line.startsWith('```')) {
         if (inCode) {
-          out.push(`<pre class="my-2 bg-[#0a0a0a] text-white p-2 text-xs overflow-x-auto whitespace-pre">${codeLines.join('\n')}</pre>`);
+          // Блок с заголовком (```Текст песни) - не код, а большой текст для
+          // ответа (текст песни, длинная цитата): рисуем выделенной карточкой
+          const title = codeTitle || '';
+          codeTitle = '';
+          out.push(
+            title
+              ? `<div class="my-2 border-2 border-black bg-[#f5f5f5] p-3 whitespace-pre-wrap break-words text-[13px] leading-relaxed"><p class="font-bold mb-1">${escapeHtml(title)}</p>${codeLines.join('\n')}</div>`
+              : `<pre class="my-2 bg-[#0a0a0a] text-white p-2 text-xs overflow-x-auto whitespace-pre">${codeLines.join('\n')}</pre>`,
+          );
           codeLines = [];
           inCode = false;
         } else {
           closeList();
           inCode = true;
+          codeTitle = line.slice(3).trim();
         }
         continue;
       }
@@ -1448,7 +1542,11 @@
     }
 
     if (inCode && codeLines.length) {
-      out.push(`<pre class="my-2 bg-[#0a0a0a] text-white p-2 text-xs overflow-x-auto whitespace-pre">${codeLines.join('\n')}</pre>`);
+      out.push(
+        codeTitle
+          ? `<div class="my-2 border-2 border-black bg-[#f5f5f5] p-3 whitespace-pre-wrap break-words text-[13px] leading-relaxed"><p class="font-bold mb-1">${escapeHtml(codeTitle)}</p>${codeLines.join('\n')}</div>`
+          : `<pre class="my-2 bg-[#0a0a0a] text-white p-2 text-xs overflow-x-auto whitespace-pre">${codeLines.join('\n')}</pre>`,
+      );
     }
     closeList();
 
@@ -1823,21 +1921,27 @@
   /**
    * Ряд действий под ответом. Отметка «ответ неправильный» стоит под каждым
    * ответом бота, а «Написать Ильшату» - только там, где ассистент не нашёл
-   * ответа. Обе кнопки в одном контейнере: две отдельные строки с отрицательным
-   * margin наезжали бы друг на друга.
+   * ответа. Ряд живёт по ширине блока сообщения (пузырь и медиа-карточки -
+   * max-w-xs/max-w-md), а не на всю ленту: две отметки заполняют свою строку
+   * равномерно (flex-1), а «Написать Ильшату» через order-last + w-full встаёт
+   * нижней строкой на всю ширину того же блока
    */
   function addAnswerActions(question, botAnswer, escalate) {
     const messagesDiv = document.getElementById('chat-messages');
     const wrap = document.createElement('div');
-    // Под пузырём ответа и по его левому краю: посередине ленты кнопка выглядит
-    // как часть экрана, а не как продолжение конкретного ответа
-    wrap.className = '-mt-2 mb-4 flex flex-wrap gap-2';
+    // Под медиа-блоками ответа и по его левому краю: посередине ленты кнопка
+    // выглядит как часть экрана, а не как продолжение конкретного ответа.
+    // Отступ совпадает с mt-2 карточек кадров и плееров; ширина - как у пузыря
+    // ответа: ответы с ```-блоком рисуются шире обычными max-w-xs
+    const hasBlock = /```/.test(botAnswer || '');
+    wrap.className = `mt-2 mb-4 flex flex-wrap gap-2 w-full ${hasBlock ? 'max-w-md' : 'max-w-xs'}`;
 
     const feedback = document.createElement('button');
     feedback.type = 'button';
-    // Мелкая и нейтральная: это служебная отметка, а не призыв писать человеку
+    // Мелкая и нейтральная: это служебная отметка, а не призыв писать человеку.
+    // flex-1 растягивает отметку и детали поиска на всю строку поровну
     feedback.className =
-      'text-[10px] font-mono px-2 py-1 border-2 border-black bg-white hover:bg-[#ffeb3b] transition-colors';
+      'flex-1 text-center text-[10px] font-mono px-2 py-1 border-2 border-black bg-white hover:bg-[#ffeb3b] transition-colors';
     feedback.textContent = '👎 Ответ неправильный';
     feedback.addEventListener('click', () => sendFeedback(botAnswer, feedback));
 
@@ -1846,7 +1950,10 @@
     if (escalate) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'text-xs px-3 py-1 bg-[#ff7eb6] border-2 border-black hover:bg-[#ffeb3b] transition-colors';
+      // order-last отправляет её за отметки (детали поиска добавляются позже в тот же ряд),
+      // w-full растягивает на всю ширину ленты - кнопка встаёт нижней строкой
+      btn.className =
+        'order-last w-full text-xs px-3 py-1.5 bg-[#ff7eb6] border-2 border-black hover:bg-[#ffeb3b] transition-colors';
       btn.textContent = '🙋 Написать Ильшату';
       // Кнопку собираем DOM'ом, а не строкой с onclick: вопрос и ответ бота идут в
       // атрибут, и одна кавычка в тексте ломала разметку всей реплики
@@ -1857,6 +1964,10 @@
 
     messagesDiv.appendChild(wrap);
     scrollChatToBottom();
+
+    // Ряд возвращается: кнопка деталей поиска встаёт в него и оказывается
+    // в одну линию с отметкой «Ответ неправильный»
+    return wrap;
   }
 
   /**
