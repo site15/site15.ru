@@ -5,7 +5,9 @@ tmp
 .env
 .nx
 .gitignore
-*.md
+# Root *.md must stay in build context: nx copies them via the server build
+# asset glob "*.md" (apps/server/project.json) for chat project knowledge;
+# missing matches make webpack fail with "unable to locate '/app/*.md' glob".
 *.webm
 **/*.webm
 dist
