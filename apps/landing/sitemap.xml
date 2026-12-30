@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://site15.ru/</loc>
-        <lastmod>2025-12-29</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -79,8 +79,62 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://site15.ru/videos/part-1.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-2.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-3.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-4.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-5.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-6.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-7.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-8.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://site15.ru/videos/part-9.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://site15.ru/music/autumn-exe.html</loc>
-        <lastmod>2026-11-01</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
