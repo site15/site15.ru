@@ -363,6 +363,81 @@ export class MusicAlbumsService {
       tracks: [{ n: 1, title: 'Без дә бар', duration: '3:07', bpm: 122 }],
       tagline: 'Татарская вокальная музыка: сгенерировано через ИИ, отобрано и собрано вручную.',
     },
+    {
+      slug: 'wake',
+      label: 'Альбом',
+      shortTitle: 'Wake',
+      techTags: 'Lo-fi soul · Instrumental · Tatar folk',
+      title: 'Wake',
+      artist: 'EndyKaufman',
+      releaseKind: 'album',
+      imprint: MusicAlbumsService.LABEL.name,
+      projectAlias: null,
+      projectNote: null,
+      artistSlug: null,
+      // Темп и тональности остаются в tracks[].bpm: по ним фон не выбирают.
+      description:
+        'Лоу-фай soul без пения: 12 инструментальных треков, 26 минут. Электропиано, тёплый бас, мягкие ударные, а сверху татарский слой - курай ведёт припев, баян отвечает. Это музыка для долгих часов за клавиатурой: под неё пишут код, учатся и дочитывают вечер. Начало тихое, середина подвижная, финал снова стихает.',
+      facts: '12 треков · 26 минут',
+      releaseDate: '2026-12-29',
+      coverUrl: './music/wake/cover.jpg',
+      detailUrl: './music/wake.html',
+      embeds: [
+        {
+          provider: 'yandex',
+          label: 'Яндекс Музыка',
+          embedUrl: 'https://music.yandex.ru/iframe/#/album/45746882',
+          href: 'https://music.yandex.ru/album/45746882',
+          height: 560,
+        },
+        {
+          provider: 'spotify',
+          label: 'Spotify',
+          embedUrl: 'https://open.spotify.com/embed/album/7eIgsZ2YOCHxHUC3hAbowt',
+          href: 'https://open.spotify.com/album/7eIgsZ2YOCHxHUC3hAbowt',
+          height: 560,
+        },
+        {
+          provider: 'soundcloud',
+          label: 'SoundCloud',
+          embedUrl:
+            'https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fendykaufman%2Fsets%2Fwake' +
+            '&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false' +
+            '&show_user=true&show_reposts=false&show_teaser=false',
+          href: 'https://soundcloud.com/endykaufman/sets/wake',
+          height: 540,
+        },
+      ],
+      // В links - витрины, которые не встают плеером; YouTube Music у этого
+      // релиза адресом не подтверждена, поэтому её карточки нет.
+      links: [
+        { label: 'VK Музыка', href: 'https://vk.ru/music/album/-2000708561_30708561_f9c39e2adaab423935' },
+        { label: 'Apple Music', href: 'https://music.apple.com/us/album/wake/6852982090' },
+        { label: 'Deezer', href: 'https://www.deezer.com/ru/album/1179197091' },
+        { label: 'Звук', href: 'https://zvuk.com/release/54699273' },
+        { label: 'MTS Music', href: 'https://music.mts.ru/artist/26871345/albums/45746882' },
+        { label: 'Amazon Music', href: 'https://music.amazon.co.uk/albums/B0HY25SCH4' },
+        { label: 'Qobuz', href: 'https://www.qobuz.com/ca-en/album/wake-endykaufman/himo5l4pusxrs' },
+        { label: 'Все витрины (band.link)', href: 'https://band.link/EKWake' },
+      ],
+      // Длительности - колонка «Длит.» листа music/wake/metadata.md (ffprobe по
+      // WAV пакета), BPM - свёрнутый замер сайдкаров источника.
+      tracks: [
+        { n: 1, title: 'Soul Waking', duration: '2:32', bpm: 71 },
+        { n: 2, title: 'Native Light', duration: '2:27', bpm: 75 },
+        { n: 3, title: 'Open Sky', duration: '2:22', bpm: 77 },
+        { n: 4, title: 'Steady Power', duration: '1:36', bpm: 83 },
+        { n: 5, title: 'Come Dance', duration: '2:22', bpm: 89 },
+        { n: 6, title: 'Tulips', duration: '3:25', bpm: 91 },
+        { n: 7, title: 'Volga Soul', duration: '2:02', bpm: 96 },
+        { n: 8, title: 'Sunward', duration: '1:53', bpm: 99 },
+        { n: 9, title: 'Spark', duration: '1:22', bpm: 107 },
+        { n: 10, title: 'Whole Heart', duration: '1:24', bpm: 92 },
+        { n: 11, title: 'Calm', duration: '2:45', bpm: 76 },
+        { n: 12, title: 'Wake Reprise', duration: '1:52', bpm: 72 },
+      ],
+      tagline: MusicAlbumsService.LABEL.tagline,
+    },
   ];
 
   /**
