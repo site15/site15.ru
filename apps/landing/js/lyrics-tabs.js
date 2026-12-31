@@ -11,7 +11,9 @@
  * Разметка: контейнер `[data-lyrics]` c `data-lyrics-slug`, кнопки
  * `[data-lyrics-tab]` и панели `[data-lyrics-panel]` с одинаковыми значениями.
  * Выбор запоминается на весь сайт (один ключ на все страницы), а не на релиз:
- * набрав один раз латиницу, посетитель читает песни в ней.
+ * набрав один раз латиницу, посетитель читает песни в ней. Поэтому клик
+ * переключает все блоки страницы, а не тот, по которому кликнули: на странице
+ * альбома блоков пять, и половина текстов осталась бы в старом написании.
  */
 (function () {
     'use strict';
@@ -61,7 +63,7 @@
             tab.addEventListener('click', function () {
                 var name = tab.getAttribute('data-lyrics-tab');
                 storageSet(STORAGE_KEY, name);
-                show(box, name);
+                showAll(name);
             });
         });
 
@@ -75,7 +77,14 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-lyrics]'), initBox);
     }
 
-    window.__lyricsTabs = { init: init, show: show };
+    /** Применяет вкладку ко всем блокам текста на странице. */
+    function showAll(name) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-lyrics]'), function (box) {
+            show(box, name);
+        });
+    }
+
+    window.__lyricsTabs = { init: init, show: show, showAll: showAll };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);

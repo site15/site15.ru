@@ -21,6 +21,8 @@
 
     var STORAGE_PREFIX = 'site15:music:';
     var DEFAULT_HEIGHT = 520;
+    /** Высота заглушки вместо плеера: под один текст, без пустоты под ним. */
+    var EMPTY_HEIGHT = 180;
 
     function storageGet(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -66,9 +68,17 @@
     function mountPlayer(config, embed) {
         config.holder.innerHTML = '';
         if (!embed) {
+            // Два разных пустых случая: площадка выбрана, но iframe под неё не
+            // настроен, - и релиз без встраиваемых площадок вовсе (свой плеер
+            // появится вместе с адресами витрин). Текст второй строки читатель
+            // видит на месте плеера, поэтому он про релиз, а не про настройку.
+            var empty = !config.embeds.length;
             config.holder.innerHTML =
                 '<div class="absolute inset-0 flex items-center justify-center text-white font-mono text-sm px-4 text-center">' +
-                'Плеер для этой площадки не настроен - откройте релиз по ссылке ниже.</div>';
+                (empty
+                    ? 'Плеера пока нет - релиз ещё не лежит на площадках.'
+                    : 'Плеер для этой площадки не настроен - откройте релиз по ссылке ниже.') +
+                '</div>';
             return;
         }
         var iframe = document.createElement('iframe');
@@ -173,7 +183,19 @@
      */
     function initMusicCard(card) {
         var config = currentConfig(card);
-        if (!config || !config.embeds.length) return;
+        if (!config) return;
+
+        // У релиза без embeds нечего переключать, но старый iframe в карточке
+        // оставлять нельзя: сайдбар мог только что показать другой релиз.
+        if (!config.embeds.length) {
+            mountPlayer(config, null);
+            config.holder.style.height = EMPTY_HEIGHT + 'px';
+            var emptyBadge = card.querySelector('[data-music-badge]');
+            if (emptyBadge) emptyBadge.classList.add('hidden');
+            var emptyReset = card.querySelector('[data-music-reset]');
+            if (emptyReset) emptyReset.classList.add('hidden');
+            return;
+        }
 
         bindCardControls(card);
 

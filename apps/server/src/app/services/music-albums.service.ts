@@ -438,6 +438,84 @@ export class MusicAlbumsService {
       ],
       tagline: MusicAlbumsService.LABEL.tagline,
     },
+    {
+      slug: 'sine-kottam',
+      label: 'Альбом',
+      shortTitle: 'Сине көттем',
+      techTags: 'Orchestral · Tatar vocal · ballads',
+      title: 'Сине көттем',
+      artist: 'Йорт Кояшы',
+      releaseKind: 'album',
+      imprint: MusicAlbumsService.LABEL.name,
+      projectAlias: 'Yort Qoyaşı',
+      projectNote: 'Пять баллад об одном расстоянии: кто-то его проходит, кто-то ждёт.',
+      artistSlug: 'yort-qoyasy',
+      // Описание - русский блок §«Тексты наружу» релизного листа, сокращённый до
+      // карточки. Чужих витрин здесь нет и быть не может: релиз в них ещё не лежит.
+      description:
+        'Первый альбом группы Йорт Кояшы: пять татарских баллад, 25 минут, и все пять держатся одной дороги. Кто-то уходит с неба к своему, кто-то возвращается к той, которая помогла первой, двое идут друг к другу через испытания, двое бегут по чужой земле, а птица получает волю и летит на родину. Ждёт в каждой песне другой человек, идёт - один и тот же. Финал самый тихий: последняя песня тише той, с которой началась.',
+      facts: '5 треков · 25 минут',
+      // Дата из поля `Release Date/Time` листа (31.12.2026); фактическая выкладка
+      // на площадках наступит позже - плееры и витрины встанут вместе с адресами.
+      releaseDate: '2026-12-31',
+      coverUrl: './music/sine-kottam/cover.jpg',
+      detailUrl: './music/sine-kottam.html',
+      // Адреса §Площадки листа от 31.12.2026: релиз `Live`, витрины подтверждены
+      // пробой смены (Apple и Deezer - API, остальные - словом Endy). SoundCloud
+      // в листе не заведён, поэтому сета нет ни здесь, ни на странице.
+      embeds: [
+        {
+          provider: 'yandex',
+          label: 'Яндекс Музыка',
+          embedUrl: 'https://music.yandex.ru/iframe/#/album/45751625',
+          href: 'https://music.yandex.ru/album/45751625',
+          height: 560,
+        },
+        {
+          provider: 'spotify',
+          label: 'Spotify',
+          embedUrl: 'https://open.spotify.com/embed/album/2ImFnpFwnmLGmyVS1Iw9TZ',
+          href: 'https://open.spotify.com/album/2ImFnpFwnmLGmyVS1Iw9TZ',
+          height: 560,
+        },
+        {
+          provider: 'deezer',
+          label: 'Deezer',
+          embedUrl: 'https://widget.deezer.com/widget/dark/album/1179353681',
+          href: 'https://www.deezer.com/album/1179353681',
+          height: 400,
+        },
+        {
+          provider: 'apple',
+          label: 'Apple Music',
+          embedUrl: 'https://embed.music.apple.com/us/album/6853066977',
+          href: 'https://music.apple.com/us/album/6853066977',
+          height: 400,
+        },
+      ],
+      links: [
+        { label: 'VK Музыка', href: 'https://vk.ru/music/album/-2000712838_30712838_e71f6018ff0e5cf189' },
+        { label: 'Звук', href: 'https://zvuk.com/release/54704030' },
+        { label: 'MTS Music', href: 'https://music.mts.ru/artist/27033085/albums/45751625' },
+        { label: 'Qobuz', href: 'https://www.qobuz.com/ca-en/album/-/x5z0rc5d6aly7' },
+        { label: 'Amazon Music', href: 'https://music.amazon.co.uk/albums/B0HY32WTB6' },
+        {
+          label: 'YouTube Music',
+          href: 'https://www.youtube.com/playlist?list=OLAK5uy_lip8Zf73mNbCho2Plx-fSGi9BUstgEueo',
+        },
+        { label: 'Все витрины (band.link)', href: 'https://band.link/SineKottem' },
+      ],
+      // Длительности - колонка «Длит.» трек-листа листа (ffprobe по mp3 источника,
+      // сумма 1544,304 с = 25:44). Колонок `BPM` и `Тональность` в листе нет.
+      tracks: [
+        { n: 1, title: 'Зөһрә йолдызы', duration: '5:48' },
+        { n: 2, title: 'Тылсымлы боҗра', duration: '4:37' },
+        { n: 3, title: 'Алпамша һәм Сандугач', duration: '4:59' },
+        { n: 4, title: 'Етем һәм явыз хан', duration: '5:19' },
+        { n: 5, title: 'Сандугач', duration: '5:01' },
+      ],
+      tagline: 'Татарская вокальная музыка: сгенерировано через ИИ, отобрано и собрано вручную.',
+    },
   ];
 
   /**
