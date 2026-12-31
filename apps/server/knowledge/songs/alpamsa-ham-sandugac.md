@@ -3,7 +3,7 @@
 **Artist:** Йорт Кояшы
 **Slug:** yort-qoyasy
 **Album:** Сине көттем - альбом группы Йорт Кояшы, 5 треков, 25 минут, вышел 31 декабря 2026
-**Page:** https://site15.ru/music/sine-kottam#text-3
+**Page:** https://site15.ru/music/alpamsa-ham-sandugac - своя страница песни: текст в четырёх написаниях, перевод и сказка-носитель
 
 ## О чём песня
 
